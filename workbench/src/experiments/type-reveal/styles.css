@@ -1,0 +1,109 @@
+.type-demo {
+  width: 340px;
+  max-width: 100%;
+  padding: 29px 25px;
+  background: #20271d;
+  border: 1px solid #3b4934;
+  border-radius: 8px;
+  color: var(--signal);
+  font:
+    10px Inter,
+    Arial,
+    sans-serif;
+}
+.type-eyebrow {
+  font: 7px monospace;
+  letter-spacing: 1.5px;
+  color: #b7c1a9;
+  display: flex;
+  justify-content: space-between;
+}
+.type-words {
+  display: block;
+  margin: 35px 0 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font:
+    500 38px/0.98 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: -2px;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.type-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+.type-word {
+  display: inline-block;
+  white-space: pre-wrap;
+  animation: word-rise 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.type-blur {
+  animation-name: word-blur;
+}
+.type-fade {
+  animation-name: word-fade;
+}
+.type-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #46523b;
+  padding-top: 14px;
+  font: 6px monospace;
+  letter-spacing: 1px;
+  color: #b7c1a9;
+}
+.type-footer button {
+  border: 0;
+  background: none;
+  color: var(--signal);
+  padding: 5px;
+  cursor: pointer;
+}
+.type-demo button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+.type-demo[data-reduced="true"] .type-word {
+  animation: none;
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes word-blur {
+  from {
+    filter: blur(8px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+@keyframes word-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-word {
+    animation: none;
+  }
+}

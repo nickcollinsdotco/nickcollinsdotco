@@ -1,0 +1,146 @@
+.signal-demo {
+  width: 320px;
+  max-width: 100%;
+  background: #1b1a20;
+  color: #eeedf2;
+  padding: 22px;
+  border: 1px solid #36323e;
+  box-shadow:
+    0 16px 40px #0003,
+    inset 0 1px #ffffff08;
+  font:
+    11px/1.5 Inter,
+    Arial,
+    sans-serif;
+}
+.signal-demo * {
+  box-sizing: border-box;
+}
+.signal-demo header,
+.signal-demo header > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.signal-demo header {
+  justify-content: space-between;
+  color: #bfbbc7;
+  font-size: 10px;
+}
+.signal-badge {
+  font-size: 9px;
+  background: #2b2832;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.signal-number {
+  font-size: 35px;
+  letter-spacing: -1.3px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 25px;
+  font-variant-numeric: tabular-nums;
+}
+.signal-number > span {
+  font-size: 9px;
+  letter-spacing: 0;
+  color: var(--signal);
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.signal-demo p {
+  color: #a5a0af;
+  margin: 0;
+}
+.signal-demo p span {
+  color: #a5a0af;
+}
+.signal-chart {
+  display: flex;
+  gap: 3px;
+  height: 94px;
+  margin-top: 30px;
+  align-items: end;
+  border-bottom: 1px solid #49424e;
+}
+.signal-chart button {
+  padding: 0;
+  border: 0;
+  background: none;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: end;
+  cursor: pointer;
+  min-width: 0;
+}
+.signal-chart button i {
+  width: 100%;
+  min-height: 4px;
+  background: var(--signal);
+  border-radius: 2px 2px 0 0;
+  transition:
+    height 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 150ms ease;
+}
+.signal-chart button[aria-pressed="true"] {
+  border-bottom: 2px solid #fff;
+}
+.signal-chart button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+.signal-axis {
+  display: flex;
+  justify-content: space-between;
+  color: #a09aa9;
+  font: 8px monospace;
+  margin-top: 8px;
+}
+.signal-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 25px 0 18px;
+}
+.signal-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.signal-summary span {
+  font-size: 9px;
+  color: #a6a0b0;
+}
+.signal-summary b {
+  font-weight: 500;
+  font-size: 17px;
+}
+.signal-summary small {
+  font-size: 10px;
+  color: #a6a0b0;
+  margin-left: 3px;
+}
+.signal-demo footer {
+  border-top: 1px solid #35303d;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: #c3bdcd;
+}
+.signal-demo footer i {
+  height: 4px;
+  width: 4px;
+  background: var(--signal);
+  border-radius: 50%;
+}
+.signal-demo footer > span {
+  margin-left: auto;
+  color: #a5a0af;
+}
+.signal-demo[data-reduced="true"] * {
+  transition: none;
+}

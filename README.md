@@ -97,3 +97,9 @@ I like working close to engineering and increasingly build the things I design.
 *nickcollinsdotco*
 
 -->
+
+## Workbench
+
+A runnable component playground now lives in [workbench/](./workbench/README.md): live React experiments, editable controls, saved variations, source, and an idea notebook.
+
+Run `npm ci` and `npm run dev` from that directory. See the [build roadmap](./workbench/ROADMAP.md) for the path toward an automated interaction lab.
