@@ -18,6 +18,6 @@ Or copy its folder into `~/.claude/skills/`.
 
 ## Also worth a look
 
-- [alexcollins/skills](https://github.com/alexcollins/skills): my brother's set. A grill → spec → build → review flow, plus `design-contract` (DESIGN.md and tokens gated by the build), `polish` and `motion`. I use his `agent-conventions`, `design-contract` and `diff-review`.
+- [alexcollins/skills](https://github.com/alexcollins/skills): A grill → spec → build → review flow, plus `design-contract` (DESIGN.md and tokens gated by the build), `polish` and `motion`. I use his `agent-conventions`, `design-contract` and `diff-review`.
 
 MIT licensed: see [LICENSE](LICENSE). Published from my private skills repo; changes made here get overwritten. Issues and suggestions welcome.
