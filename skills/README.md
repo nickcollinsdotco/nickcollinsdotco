@@ -16,4 +16,4 @@ Or copy its folder into `~/.claude/skills/`.
 | [`preview`](preview/SKILL.md) | Publish a standalone HTML prototype to a public Vercel link to send to someone, after leak checks, and record it in a private index. Also revokes, renews, deletes and lists those links. |
 | [`design-sweep`](design-sweep/SKILL.md) | Weekly design-record sweep. Finds the week's design rounds (2+ concept options, a pick or drop) from the capture log, in-the-moment notes and saved sessions, gives the user one tick-list, and records only the ticked rounds as short entries in each project's design record. Also lists portfolio highlight candidates for the win skill. |
 
-Published from my private skills repo; changes made here get overwritten. Issues and suggestions welcome.
+MIT licensed: see [LICENSE](LICENSE). Published from my private skills repo; changes made here get overwritten. Issues and suggestions welcome.
