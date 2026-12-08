@@ -83,8 +83,8 @@ The comparison uses the committed Framer fold and full-page captures and local C
 | Page | 390 px, light and dark | 1440 px, light and dark |
 | --- | --- | --- |
 | Orbital | Status, single-line title, summary and rounded image follow the reference order. The approved CMS entry list replaces the held original thumbnail. The scaffold navigation changes the gap above the badge. | Title and summary share a baseline above the lead. Introductory copy and credits occupy adjacent columns. The shell's width cap pulls both columns inward and changes the summary wrap. |
-| Orbital Rule Engine | The single-line title and compact summary lead into an uncropped approved rule-builder image. The visible rule view differs from Framer's held thumbnail. | The wide header has the same hierarchy. The replacement lead and the two-column gallery change the image sequence and page height. The retained body includes the imported challenge and results copy. |
-| Orbital Design System | The title breaks over two lines. The approved documentation screen replaces the held thumbnail, changing the prominent image below the summary. | The title uses the 72 px token. The narrower shell changes its spacing relative to the summary. Only the five cleared source images appear. |
+| Orbital Rule Engine | The single-line title and compact summary lead into an uncropped approved rule-builder image. The visible rule view differs from Framer's held thumbnail. | The wide header has the same hierarchy. The base shell wraps the title onto two lines. The replacement lead and the two-column gallery change the image sequence and page height. The retained body includes the imported challenge and results copy. |
+| Orbital Design System | The title breaks over two lines. The approved documentation screen replaces the held thumbnail, changing the prominent image below the summary. | The title uses the 72 px token. The narrower shell wraps the title onto two lines and moves the summary inward. Only the five cleared source images appear. |
 
 The migration omits the private team names and unapproved images. The template shows the available category and adds explicit deep-dive, overview and adjacent-study links. Skilling combines two live pages. Skiller Whale has no timeline. The fixture has no Framer equivalent.
 
@@ -93,3 +93,18 @@ The migration omits the private team names and unapproved images. The template s
 The base shell constrains the body to 70 rem. The reference uses 40 px desktop gutters. The shell owner should provide the case-study main slot with the fluid page gutter and available viewport width. The shell also owns the canonical URL, skip link, footer, theme control and any head slot for a project-specific social image.
 
 There is no dedicated status token for a shipped case study or breakpoint token. The status dot uses the semantic accent and the layout uses the documented 700 and 1025 px Framer boundaries. Frame geometry and image candidates are independent of type tokens. The disclosure, comparison and gallery add no motion. The existing block props are sufficient for the fixture and current content. For future narrated videos, a captions-track URL and language would allow a native subtitle track.
+
+## Measurements
+
+Three-run mobile Lighthouse medians were 1127.3 ms LCP for Orbital and 1202.3 ms for Rule Engine. Both recorded 0.0000 CLS. The latter used the standard case-study mobile profile with Rule Engine as its representative.
+
+These are unique WebP bytes selected by Chromium at DPR 1 after scrolling through each entire page. The lead and a repeated figure count once when they use the same URL. Cold above-the-fold transfer is smaller.
+
+| Page | 390 px | 1440 px |
+| --- | ---: | ---: |
+| Orbital | 20,180 | 123,916 |
+| Rule Engine | 92,502 | 396,680 |
+| Design System | 26,450 | 173,956 |
+| Skilling | 69,762 | 493,276 |
+| Skiller Whale | 12,620 | 63,222 |
+| Editor fixture | 27,920 | 91,710 |
