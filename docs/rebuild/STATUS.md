@@ -4,7 +4,7 @@ Updated 2026-12-08 · orchestrator: Fable 5.2
 
 ## Now: Phase 0, capture
 
-Base SHA for Phase 0 delegates: see the latest "Preflight" commit on `rebuild/integration` (recorded below once pushed).
+Base SHA for Phase 0 delegates: `52a8a70` on `rebuild/integration` (branched from `origin/main` `86c21dd`).
 
 ## Needs Nick
 
@@ -26,9 +26,9 @@ Base SHA for Phase 0 delegates: see the latest "Preflight" commit on `rebuild/in
 
 | Task | Owner | State |
 |---|---|---|
-| Export + manifest | Astra | starting |
-| Component source dump | Astra | starting |
-| Screenshot harness + captures | Sonnet, then Astra | starting |
+| Export + manifest | Astra · medium | running |
+| Component source dump | Astra · low | running |
+| Screenshot harness | Sonnet · medium | running; Astra runs the full capture after |
 
 ## Next
 
