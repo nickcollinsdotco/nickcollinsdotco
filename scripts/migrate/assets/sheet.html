@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Playground contact sheet</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f5f4f0;
+        --card: #fff;
+        --ink: #212421;
+        --dim: #585c58;
+        --line: #c4c6bf;
+        --accent: #263cac;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #171918;
+          --card: #222523;
+          --ink: #f3f3eb;
+          --dim: #b3b8b2;
+          --line: #515751;
+          --accent: #c6d3ff;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1800px;
+        padding: clamp(16px, 3vw, 48px);
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        margin-bottom: 1.6rem;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 1rem;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 4rem);
+        letter-spacing: -0.055em;
+        line-height: 1.05;
+        margin: 0.3em 0;
+      }
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      select,
+      button,
+      textarea {
+        font: inherit;
+        background: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+      select,
+      button {
+        padding: 0.55em 0.85em;
+        min-height: 44px;
+      }
+      button {
+        background: var(--ink);
+        color: var(--card);
+        cursor: pointer;
+      }
+      output {
+        color: var(--dim);
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+        gap: 18px;
+      }
+      article {
+        min-width: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 8/5;
+        object-fit: contain;
+        background: var(--paper);
+      }
+      .body {
+        padding: 16px;
+      }
+      small,
+      .slug {
+        font-family: ui-monospace, monospace;
+        font-size: 0.81rem;
+      }
+      small {
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      h2 {
+        font-size: 1.32rem;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        margin: 0.45em 0 0.1em;
+      }
+      p {
+        margin: 0.35em 0;
+        color: var(--dim);
+        font-size: 0.875rem;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .keep {
+        display: flex;
+        align-items: center;
+        gap: 0.45em;
+        margin-top: 12px;
+        border-top: 1px solid var(--line);
+        min-height: 44px;
+        cursor: pointer;
+      }
+      input {
+        width: 19px;
+        height: 19px;
+        accent-color: var(--accent);
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        resize: vertical;
+        margin-top: 0.25em;
+        padding: 0.5em;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Playground contact sheet</h1>
+      <div class="tools">
+        <label
+          >Show
+          <select id="filter">
+            <option value="all">All items</option>
+            <option value="video">Video</option>
+            <option value="featured">Featured</option>
+            <option value="hidden">Hidden</option>
+            <option value="unchecked">Unchecked</option>
+          </select></label
+        >
+        <button id="download" type="button">Download keep-list.json</button
+        ><output id="count" aria-live="polite"></output>
+      </div>
+    </header>
+    <main><!-- entries --></main>
+    <script>
+      const cards = [...document.querySelectorAll("article")];
+      const filter = document.querySelector("#filter");
+      const key = "playground-contact-sheet:v1";
+      let saved;
+      try {
+        saved = JSON.parse(localStorage.getItem(key));
+      } catch {}
+      const decisions = new Map(
+        (Array.isArray(saved) ? saved : [])
+          .filter((v) => v && typeof v === "object")
+          .map((v) => [v.slug, v]),
+      );
+      function entries() {
+        return cards.map((card) => ({
+          slug: card.dataset.slug,
+          title: card.querySelector("h2").textContent,
+          keep: card.querySelector("input").checked,
+          note: card.querySelector("textarea").value,
+        }));
+      }
+      function refresh() {
+        let visible = 0,
+          kept = 0;
+        for (const card of cards) {
+          const checked = card.querySelector("input").checked;
+          if (checked) kept++;
+          card.hidden = !(
+            filter.value === "all" ||
+            (filter.value === "video" && card.dataset.type === "video") ||
+            (filter.value === "unchecked" && !checked) ||
+            card.dataset[filter.value] === "true"
+          );
+          if (!card.hidden) visible++;
+        }
+        document.querySelector("#count").textContent =
+          visible + " shown · " + kept + " of " + cards.length + " kept";
+      }
+      for (const card of cards) {
+        const decision = decisions.get(card.dataset.slug);
+        if (typeof decision?.keep === "boolean")
+          card.querySelector("input").checked = decision.keep;
+        if (typeof decision?.note === "string")
+          card.querySelector("textarea").value = decision.note;
+      }
+      document.querySelector("main").addEventListener("input", (event) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(entries()));
+        } catch {}
+        if (event.target.type === "checkbox") {
+          refresh();
+          if (event.target.closest("article").hidden) filter.focus();
+        }
+      });
+      filter.addEventListener("change", refresh);
+      document.querySelector("#download").addEventListener("click", () => {
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify(entries(), null, 2)], {
+            type: "application/json",
+          }),
+        );
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "keep-list.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+      refresh();
+    </script>
+  </body>
+</html>
