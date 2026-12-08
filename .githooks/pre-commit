@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stealth-name guard. Patterns live outside the repo; see scripts/check-stealth.mjs.
+exec node "$(git rev-parse --show-toplevel)/scripts/check-stealth.mjs" --staged
