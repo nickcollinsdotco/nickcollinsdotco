@@ -4,6 +4,14 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D12 · Redirect and routing settings, from Sol's review of the redirect map
+Sol confirmed the 46 rows and found three blockers, now being fixed in PR #5.
+- **Status codes.** 308 for permanent moves in production, matching what Framer serves today for `/invoice` and the apex. On the Gate A preview, moves that still need Nick's confirmation answer 307, so nothing is cached as permanent while it can change.
+- **Trailing slashes.** Cloudflare `html_handling: "drop-trailing-slash"`; Astro `trailingSlash: "never"` with `build.format: "file"`. Framer answers `/about/` with a 308, and Cloudflare's automatic redirect is a 307, so each known page and redirect source gets an explicit slash alias. Aliases of moved URLs go straight to the final destination.
+- **`/404` must answer 404.** With a root `404.html`, Cloudflare serves the literal path `/404` with a 200. The fix is an exact rewrite of `/404` and `/404.html` to a reserved path that never exists, which makes Cloudflare serve the 404 page with a 404 status. Reproduced against Cloudflare's source, not yet on a deployment: GET and HEAD are checked on the preview before Gate A.
+- **`/robots.txt` and `/sitemap.xml` keep their URLs.** The generated sitemap index is published at `/sitemap.xml`. Non-production hosts disallow everything.
+- Card redirects to `/projects#<slug>` are supported by `_redirects` (fragments are allowed in destinations). 25 rules before aliases, against a limit of 2,000.
+
 ### D11 · Schemas locked, with these differences from PLAN.md's sketch (Nick can veto)
 `apps/site/src/content/schema.ts`. Written against Astro 7.4 (Zod 4), Keystatic core 0.6.10 and `@keystatic/astro` 6.0.0, which declares Astro 5–7 as peers. Differences, each forced by the tools or by accessibility:
 - **Slug.** For MDX collections the file name is the slug; there's no `slug` field to drift. For the aggregate JSON files the key is `id`, because Astro's file loader requires that name.
