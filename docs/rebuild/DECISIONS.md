@@ -4,6 +4,26 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D11 · Schemas locked, with these differences from PLAN.md's sketch (Nick can veto)
+`apps/site/src/content/schema.ts`. Written against Astro 7.4 (Zod 4), Keystatic core 0.6.10 and `@keystatic/astro` 6.0.0, which declares Astro 5–7 as peers. Differences, each forced by the tools or by accessibility:
+- **Slug.** For MDX collections the file name is the slug; there's no `slug` field to drift. For the aggregate JSON files the key is `id`, because Astro's file loader requires that name.
+- **Aggregate files are `{ "items": [...] }`**, the shape a Keystatic singleton writes. The round trip confirms it.
+- **Case-study role is `study`** (`overview` / `deep-dive` / `standalone`) and a deep dive's parent is `overview`. `role` stays Nick's role on the project, as in PLAN.md.
+- **Added:** `alt` on playground items (axe needs it), `seo` overrides, and three small files PLAN.md implies but doesn't name: `site.json` (the single Availability field, headline, sub-line), `experience.json` (work and education on /about) and `stack.json`.
+- **Stealth rows are a strict union.** A redacted row has a codename, a mask and a status, and the build fails if it carries a `name`, `url` or `oneLiner`. If D9 is confirmed this loosens to allow a name.
+- **`team` is free text for roles and head counts.** The schema can't detect a person's name, so the migration drops Framer's Team field and reviews catch the rest.
+- **`shared`** isn't defined here. It's private-repo content and is specified in Phase 5.
+- **MDX bodies contain only registered components, no `import` lines and no raw HTML.** Keystatic rejects both. Components reach the body through the renderer.
+- The image-reference mechanism for JSON collections (Astro's `image()` helper against a file-loader collection and Keystatic's stored paths) is the one open point. The round trip settles it; field names don't change either way.
+
+### D10 · Images in Git, normalised; video and GIFs handled separately
+The public image set is 253 originals, 168 MB: case studies 12 MB, other projects 23 MB, playground 132 MB. Of the playground weight, 108 MB is 10 animated GIFs and 75 MB is images over 2,400 px.
+- Case-study and card images go into Git as they are, next to their MDX, as PLAN.md says.
+- Playground images are normalised at migration: long edge capped at 2,400 px and re-encoded. Originals stay in `MIGRATE_OUT`.
+- The 10 animated GIFs become muted, looping video with a poster, under the same "posters only until play" rule as video.
+- Video (6 files, 83 MB, plus the converted GIFs) needs the public R2 bucket, which needs Nick's OK. Until then the preview links the existing Framer URLs and the Gate A report says so. Two playground videos have no poster; one is generated at migration.
+- Result: no R2 for images, and roughly 60–70 MB of images in the repo instead of 168 MB. Committed media can't be removed from a public history, so the bulk migration PR lists every file for review before merge.
+
 ### D9 · Stealth policy change: PENDING Nick's direct confirmation (**ASK**)
 Relayed from another thread, not yet confirmed by Nick in the orchestrator thread: the secret is the product and its description, not the name. If confirmed: names may appear in the repo, captures and site; the guard's pattern file drops to descriptions only; the home captures are published after checking that no description is readable; description text is scrubbed from `framer/` on the integration branch; the live Framer site is left alone. PLAN.md's Privacy section and the `sideProject` schema (`redacted` rows store no name) get updated to match. Not applied yet: it loosens a privacy rule in a public repo and can't be reversed after a push.
 

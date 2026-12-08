@@ -2,7 +2,7 @@
 
 Updated 2026-12-08 · orchestrator: Fable 5.2
 
-## Now: Phase 0, capture
+## Now: Phase 0 closing, Phase 1 started
 
 Current integration SHA: see branch tip (was `8bc954f` before the parity export) on `rebuild/integration` (branched from `origin/main` `86c21dd`). Delegates branch from the tip at launch.
 
@@ -10,6 +10,9 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 
 1. **Stealth policy: confirm in the orchestrator thread.** Another thread relayed an answer on your behalf: only the product and its description are secret, names can ship, relax the guard to descriptions only, home captures can be published. That reverses PLAN.md's Privacy rule and can't be undone once pushed, so I haven't acted on a relay. Reply "confirmed" here and I apply it (D9). Until then the guard blocks names and descriptions and the home captures stay private.
 2. **Codename order** S1–S3 (D7). Confirm or reorder.
+2b. **Playground keep list.** Open `MIGRATE_OUT/contact-sheet/index.html`, untick what should be archived, download `keep-list.json` into `MIGRATE_OUT/contact-sheet/`. Not urgent: everything public is kept through Gate A.
+2c. **The CV PDF.** The site links a Dropbox share page. Drop the file you want at `MIGRATE_OUT/cv.pdf`.
+2d. **Schema and media decisions D10 and D11.** Logged for veto; I'm proceeding on them.
 2a. **INVENTORY decisions.** 9 questions in `INVENTORY.md`. Most wait for Gate A. Sooner is useful for #2 (three hidden project pages are reachable by URL today, one of them Tradeify) and #3 (names visible inside product screenshots).
 3. **Cloudflare preview project.** OK to create one Worker on `workers.dev` for the Gate A preview? Needs an API token; I'll ask through the secure card when it's time.
 4. **Zone export** from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`. Not urgent; required before the cutover plan. Mail notes are in `MIGRATE_OUT/PRIVATE_NOTES.md`.
@@ -23,6 +26,9 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 - Hosting: Workers Static Assets (D5).
 - Delegate accounts: TDFY for Claude and Codex.
 - Export + manifest merged (PR #4, Astra): 30 projects, 171 playground items, 10 side projects, 1,053 asset URLs, 45 old URLs. Rerunnable and deterministic; output is private.
+- Asset inventory merged (PR #6, Astra): 1,053 URLs accounted for, 909 files hashed, playground contact sheet built (private). Media handling decided in D10.
+- Redirect map drafted (PR #5, Astra): 46 rows. In review by Sol.
+- Zod schemas locked (D11): `apps/site/src/content/schema.ts`.
 - `INVENTORY.md` written: the 5 case studies, a proposed split of the other 24 rows, 9 decisions for Gate A, and the conflicts with their handling.
 - Component source dump (Astra): all 15 Framer code files in `MIGRATE_OUT/components/` with hashes and a usage table. Live pages use only 5 of them: the side-projects list and terminal loader (home), the video player (playground), the dither veil and scroll progress bar (about, projects). This also proves a delegate can read Framer.
 - Codex provider error resolved (stale files in T3's Codex home were moved aside outside this thread). Both Astra tasks relaunched with the same briefs.
@@ -33,18 +39,18 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 
 | Task | Owner | State |
 |---|---|---|
-| Asset hashes + playground contact sheet | Astra · medium | running (base `6c9328b`) |
-| Redirect map draft | Astra · medium | running; Sol reviews it after |
+| Redirect map review | Sol · high | running (PR #5 waits on it) |
+| Astro + Keystatic scaffold and Orbital round trip | Sol · high | starting |
 
 ## Next
 
-1. Sol reviews the redirect map.
-2. Fold the asset report into `INVENTORY.md` (images in Git or R2).
-3. Phase 1: schemas → scaffold (Sol) → Keystatic round trip on Orbital (Sol) → fan-out.
+1. Merge the redirect map after Sol's review and fixes.
+2. Review the scaffold and the round-trip report. **Bulk migration does not start until the round trip passes.**
+3. Fan-out: CI + budgets (Sol), tokens v1 (Opus), migration by slug (Astra), Orbital v0 (Opus). Templates after tokens merge.
 
 ## Blocked
 
-- Nothing is waiting on a provider. Phase 1 starts when the redirect map is reviewed and the asset report is in.
+- Bulk migration, templates and the preview wait on the Keystatic round trip.
 - The privacy finding blocks Gate A, not Phase 0.
 
 ## After Gate A (planned, not started)
@@ -61,5 +67,5 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 | Phase | Runs | Notes |
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
-| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 4 Astra completed or running (component dump, export, assets, redirects) | |
+| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 4 Astra completed (component dump, export, assets, redirect draft); 2 Sol running (redirect review, scaffold); 1 lookup subagent (~177k tokens) | |
 | Phase 1 | | |

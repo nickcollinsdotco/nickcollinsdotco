@@ -78,7 +78,12 @@ Asset sizes and the redirect table are separate: `MIGRATE_OUT/assets/REPORT.md` 
 
 ## Media
 
-- 6 videos in total: 2 playground, 2 project thumbnails, 2 on `/about`. The video problem is much smaller than the plan assumed, so the public R2 bucket may not be needed for Gate A. Decided with the size report.
+- 6 videos in total (83 MB): 2 playground, 2 project thumbnails, 2 on `/about`. Both playground videos lack a poster.
+- 1,018 image URLs, 415 MB, 909 distinct files. The **public image set is 253 originals, 168 MB**: case studies 12 MB, other projects 23 MB, playground 132 MB.
+- 10 animated GIFs account for 108 MB of the playground. 89 playground images are over 2,400 px (75 MB).
+- Handling is D10 in `DECISIONS.md`: images in Git, playground normalised, GIFs converted to video, video on R2 once approved.
+- The contact sheet for the 171 playground items is at `MIGRATE_OUT/contact-sheet/index.html` (open it in a browser; tick, annotate, download `keep-list.json`).
+- The CV link is a Dropbox share page, not a file. I need the PDF itself for `/cv.pdf`.
 - Fonts: the project references 27 families. The rebuild keeps Open Sauce Sans and Geist Mono. The side-projects table uses Fragment Mono today; tokens v1 maps it to Geist Mono.
 
 ## Code components
