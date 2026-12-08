@@ -8,7 +8,6 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 
 ## Needs Nick
 
-0. **Codex (ChatGPT - TDFY) won't start delegates.** T3 fails with "Cannot create Codex shadow home entry 'db-backups' … already exists and is not a symlink". Every Astra, Sol and Terra task is paused until that stale folder is renamed. Exact fix is in the chat thread. I haven't switched accounts or models.
 1. **Privacy finding (stealth).** Details are in the chat thread and in `MIGRATE_OUT/PRIVATE_NOTES.md`, not here. Needs a decision before Gate A. It also decides whether the home captures can be published.
 2. **Codename order** S1–S3 (D7). Confirm or reorder.
 3. **Cloudflare preview project.** OK to create one Worker on `workers.dev` for the Gate A preview? Needs an API token; I'll ask through the secure card when it's time.
@@ -22,6 +21,7 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 - DNS and mail recorded read-only → `DNS.md`.
 - Hosting: Workers Static Assets (D5).
 - Delegate accounts: TDFY for Claude and Codex.
+- Codex provider error resolved (stale files in T3's Codex home were moved aside outside this thread). Both Astra tasks relaunched with the same briefs.
 - Live capture done: 90 of 90, 0 failed, both themes asserted. 14 routes exported to `docs/rebuild/parity/framer/` (168 WebP, 26 MB; see its `index.md`). The home page's 12 captures stay private pending the stealth decision. `/playground` is cut at 20,000 px.
 - Screenshot harness merged (PR #3, Sonnet): `scripts/parity/` with capture, compare and a gated public export. Theme switching asserted per capture. Sample captures reviewed.
 
@@ -29,8 +29,8 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 
 | Task | Owner | State |
 |---|---|---|
-| Export + manifest | Astra · medium | **paused**: Codex provider error at launch |
-| Component source dump | Astra · low | **paused**: same |
+| Export + manifest | Astra · medium | running (base `62c2c1c`) |
+| Component source dump | Astra · low | running |
 
 ## Next
 
@@ -40,9 +40,9 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 
 ## Blocked
 
-- Export, component dump, and everything downstream of the export (asset hashes, contact sheet, redirect map, INVENTORY, Phase 1): waiting on the Codex fix above.
+- Asset hashes, contact sheet, redirect map and INVENTORY wait on the export finishing. Nothing is waiting on a provider.
 - The privacy finding blocks Gate A, not Phase 0.
-- The delegate-side Framer probe is unproven until a Codex delegate starts. The orchestrator-side probe passed.
+- The delegate-side Framer probe is proven when the two running Codex delegates read Framer. The orchestrator-side probe passed.
 
 ## After Gate A (planned, not started)
 
@@ -58,5 +58,5 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 | Phase | Runs | Notes |
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
-| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3) | |
+| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 2 Astra relaunched | |
 | Phase 1 | | |
