@@ -147,12 +147,12 @@ details[open] .disclosure-sign::before { content: "−"; }
 .back-home, .more-projects { border-radius: var(--radius-m); padding: var(--space-m) var(--space-l); text-decoration: none; font-size: var(--font-size-label); }
 .missing .back-home { color: var(--color-surface); background: var(--color-text-secondary); }
 .more-projects { display: flex; align-items: center; gap: var(--space-m); width: fit-content; margin: var(--space-3xl) 0 0 auto; color: var(--color-text); background: var(--color-fill); }
-.split-section h2 { border-block-start: var(--border-width) solid var(--color-border-strong); padding-block-start: var(--space-2xl); color: var(--color-text-muted); }
+.split-section h2, .body-page.about h2 { border-block-start: var(--border-width) solid var(--color-border-strong); padding-block-start: var(--space-2xl); color: var(--color-text-muted); }
 .side-description { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-xs); }
 .side-description > span { text-transform: uppercase; }
 .home .side-description p { margin: 0; text-align: end; color: var(--color-text-muted); }
 .home td:last-child { padding-inline-end: 0; }
-.listing h1, .body-page.about h1 { text-wrap: initial; }
+.listing h1, .body-page.about h1, .body-page.stack h1 { text-wrap: initial; }
 .body-page.about > p { color: var(--color-text-secondary); }
 .body-page.about > p strong { color: var(--color-text); }
 @media (min-width: 64.0625rem) {
