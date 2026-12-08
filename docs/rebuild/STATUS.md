@@ -40,7 +40,8 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 | Task | Owner | State |
 |---|---|---|
 | Redirect map review | Sol · high | running (PR #5 waits on it) |
-| Astro + Keystatic scaffold and Orbital round trip | Sol · high | starting |
+| Astro + Keystatic scaffold and Orbital round trip | Sol · high | running (base `5cc20be`) |
+| Orbital v0 draft | Opus · high | running. Output is private (`MIGRATE_OUT/v0/orbital/`) until you approve it |
 
 ## Next
 
@@ -67,5 +68,5 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 | Phase | Runs | Notes |
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
-| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 4 Astra completed (component dump, export, assets, redirect draft); 2 Sol running (redirect review, scaffold); 1 lookup subagent (~177k tokens) | |
+| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 4 Astra completed (component dump, export, assets, redirect draft); 2 Sol running (redirect review, scaffold); 1 Opus running (Orbital v0); 1 lookup subagent (~177k tokens) | |
 | Phase 1 | | |
