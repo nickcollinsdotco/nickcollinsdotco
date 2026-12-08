@@ -8,6 +8,7 @@ Base SHA for Phase 0 delegates: `52a8a70` on `rebuild/integration` (branched fro
 
 ## Needs Nick
 
+0. **Codex (ChatGPT - TDFY) won't start delegates.** T3 fails with "Cannot create Codex shadow home entry 'db-backups' … already exists and is not a symlink". Every Astra, Sol and Terra task is paused until that stale folder is renamed. Exact fix is in the chat thread. I haven't switched accounts or models.
 1. **Privacy finding (stealth).** Details are in the chat thread and in `MIGRATE_OUT/PRIVATE_NOTES.md`, not here. Needs a decision before Gate A.
 2. **Codename order** S1–S3 (D7). Confirm or reorder.
 3. **Cloudflare preview project.** OK to create one Worker on `workers.dev` for the Gate A preview? Needs an API token; I'll ask through the secure card when it's time.
@@ -26,8 +27,8 @@ Base SHA for Phase 0 delegates: `52a8a70` on `rebuild/integration` (branched fro
 
 | Task | Owner | State |
 |---|---|---|
-| Export + manifest | Astra · medium | running |
-| Component source dump | Astra · low | running |
+| Export + manifest | Astra · medium | **paused**: Codex provider error at launch |
+| Component source dump | Astra · low | **paused**: same |
 | Screenshot harness | Sonnet · medium | running; Astra runs the full capture after |
 
 ## Next
@@ -38,7 +39,9 @@ Base SHA for Phase 0 delegates: `52a8a70` on `rebuild/integration` (branched fro
 
 ## Blocked
 
-Nothing is blocked yet. The privacy finding blocks Gate A, not Phase 0.
+- Export, component dump, and everything downstream of the export (asset hashes, contact sheet, redirect map, INVENTORY, Phase 1): waiting on the Codex fix above.
+- The privacy finding blocks Gate A, not Phase 0.
+- The delegate-side Framer probe is unproven until a Codex delegate starts. The orchestrator-side probe passed.
 
 ## After Gate A (planned, not started)
 
@@ -54,5 +57,5 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 | Phase | Runs | Notes |
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
-| Phase 0 | | |
+| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet running | |
 | Phase 1 | | |
