@@ -1,33 +1,22 @@
 ---
+import { getEntry } from "astro:content";
 import Layout from "../components/Layout.astro";
 import ProjectList from "../components/ProjectList.astro";
+import History from "../components/History.astro";
 import { listedProjects, sideProjects, siteSettings } from "../content/site-data";
-
-const [site, projects, side] = await Promise.all([siteSettings(), listedProjects(), sideProjects()]);
+const [site, projects, side, about] = await Promise.all([siteSettings(), listedProjects(), sideProjects(), getEntry("pages", "about")]);
 ---
 <Layout title={site.headline}>
-  <h1>{site.headline}</h1>
-  <p>{site.subline}</p>
-  <p>{site.availability}</p>
-  <section>
-    <h2>Case studies</h2>
-    <ProjectList projects={projects.filter(({ data }) => data.kind === "case-study")} />
-  </section>
-  <section>
-    <h2>Project cards</h2>
-    <ProjectList projects={projects.filter(({ data }) => data.kind === "card")} />
-  </section>
-  <section>
-    <h2>Side projects</h2>
-    <ul>
-      {side.map((project) => project.redacted ? (
-        <li>{project.mask}</li>
-      ) : (
-        <li>
-          {project.url ? <a href={project.url}>{project.name}</a> : project.name}
-          <p>{project.oneLiner} · {project.status}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <div class="home">
+    <section class="hero"><h1>Hi, I'm {site.name.split(" ")[0]} 👋</h1><p>{site.headline}<br />{site.subline}</p><small>{site.availability}</small></section>
+    <section><h2>Side Projects</h2><table aria-label="Side projects"><tbody>
+      {side.map(row => row.redacted ? <tr><td colspan="2">{row.mask}</td></tr> : <tr>
+        <td><span class="pill" data-status={row.status}>{row.status}</span></td>
+        <td>{row.url ? <a href={row.url}>{row.name}</a> : row.name}<p>{row.oneLiner}</p></td>
+      </tr>)}
+    </tbody></table></section>
+    <section><h2>Recent Projects</h2><ProjectList projects={projects.filter(({data}) => data.featured)} featured /></section>
+    {about && <section class="teaser"><h2>About</h2><p>{about.data.summary}</p><a href="/about">About me ↗</a></section>}
+    <section><h2>Work Experience</h2><History kind="work" /></section>
+  </div>
 </Layout>

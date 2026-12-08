@@ -1,0 +1,10 @@
+---
+import { getCollection } from "astro:content";
+interface Props { kind: "work" | "education" }
+const entries = (await getCollection("experience", ({ data }) => data.kind === Astro.props.kind)).sort((a,b) => a.data.order - b.data.order);
+---
+<div class="history">{entries.map(({ data }) => <article>
+  <div><h3>{data.organisation}</h3><span>{data.title}</span></div>
+  <small>{data.start} – {data.end}</small>
+  <p>{data.summary}</p>
+</article>)}</div>
