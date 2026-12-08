@@ -14,14 +14,8 @@
   {
     "check": "touch:target-size",
     "page": "*",
-    "reason": "Inline links in the unstyled header, footer and lists, and the SkimDeep summary, are under 24 px tall.",
+    "reason": "The one-letter X link in the header is 12 px wide; the lab link in the Embed caption is 18 px tall.",
     "owner": "tokens and templates"
-  },
-  {
-    "check": "axe:target-size",
-    "page": "/projects/orbital",
-    "reason": "The unstyled SkimDeep summary is under 24 px tall and too close to its neighbours.",
-    "owner": "tokens"
   },
   {
     "check": "axe:heading-order",
