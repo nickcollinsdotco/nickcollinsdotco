@@ -21,6 +21,7 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 - DNS and mail recorded read-only → `DNS.md`.
 - Hosting: Workers Static Assets (D5).
 - Delegate accounts: TDFY for Claude and Codex.
+- Component source dump (Astra): all 15 Framer code files in `MIGRATE_OUT/components/` with hashes and a usage table. Live pages use only 5 of them: the side-projects list and terminal loader (home), the video player (playground), the dither veil and scroll progress bar (about, projects). This also proves a delegate can read Framer.
 - Codex provider error resolved (stale files in T3's Codex home were moved aside outside this thread). Both Astra tasks relaunched with the same briefs.
 - Live capture done: 90 of 90, 0 failed, both themes asserted. 14 routes exported to `docs/rebuild/parity/framer/` (168 WebP, 26 MB; see its `index.md`). The home page's 12 captures stay private pending the stealth decision. `/playground` is cut at 20,000 px.
 - Screenshot harness merged (PR #3, Sonnet): `scripts/parity/` with capture, compare and a gated public export. Theme switching asserted per capture. Sample captures reviewed.
@@ -30,7 +31,6 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 | Task | Owner | State |
 |---|---|---|
 | Export + manifest | Astra · medium | running (base `62c2c1c`) |
-| Component source dump | Astra · low | running |
 
 ## Next
 
@@ -42,7 +42,6 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 
 - Asset hashes, contact sheet, redirect map and INVENTORY wait on the export finishing. Nothing is waiting on a provider.
 - The privacy finding blocks Gate A, not Phase 0.
-- The delegate-side Framer probe is proven when the two running Codex delegates read Framer. The orchestrator-side probe passed.
 
 ## After Gate A (planned, not started)
 
@@ -58,5 +57,5 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 | Phase | Runs | Notes |
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
-| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 2 Astra relaunched | |
+| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 2 Astra relaunched (component dump completed) | |
 | Phase 1 | | |
