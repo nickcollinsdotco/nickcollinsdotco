@@ -111,6 +111,9 @@ body { overflow-wrap: anywhere; }
 .category { text-transform: uppercase; }
 .body-page.about > p { max-inline-size: calc(var(--space-5xl) * 2 + var(--space-4xl)); }
 .body-page.contact { min-block-size: calc(100svh - var(--space-3xl)); padding-block-start: var(--space-5xl); }
+/* Live page-top offsets differ by page: measured from the captures. */
+.body-page.stack { padding-block-start: var(--space-3xl); }
+@media (min-width: 48rem) and (max-width: 64.06rem) { .body-page.about { padding-block-start: var(--space-3xl); } }
 .body-page.contact a { font-size: var(--font-size-lead); }
 .body-page h2 { margin-block-start: var(--space-4xl); }
 .tools { list-style: none; padding: 0; grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -179,6 +182,8 @@ details[open] .disclosure-sign::before { content: "−"; }
   .hero { padding: var(--space-3xl) 0 0; }
   .hero h1 { font-size: var(--font-size-title); }
   .body-page, .home, .listing, .body-page.contact { padding-block: var(--space-3xl); }
+  .listing { padding-block-start: var(--space-4xl); }
+  .body-page.contact { padding-block-start: calc(var(--space-3xl) * 2); }
   .side-description { display: grid; }
   .home .side-description p { text-align: start; }
   .home td:first-child { width: var(--space-3xl); }
