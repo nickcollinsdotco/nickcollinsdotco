@@ -4,7 +4,7 @@ Updated 2026-12-08 · orchestrator: Fable 5.2
 
 ## Now: Phase 0, capture
 
-Base SHA for Phase 0 delegates: `52a8a70` on `rebuild/integration` (branched from `origin/main` `86c21dd`).
+Current integration SHA: `a7f9f26` on `rebuild/integration` (branched from `origin/main` `86c21dd`). Delegates branch from the tip at launch.
 
 ## Needs Nick
 
@@ -22,6 +22,7 @@ Base SHA for Phase 0 delegates: `52a8a70` on `rebuild/integration` (branched fro
 - DNS and mail recorded read-only → `DNS.md`.
 - Hosting: Workers Static Assets (D5).
 - Delegate accounts: TDFY for Claude and Codex.
+- Screenshot harness merged (PR #3, Sonnet): `scripts/parity/` with capture, compare and a gated public export. Theme switching asserted per capture. Sample captures reviewed.
 
 ## In progress
 
@@ -29,7 +30,7 @@ Base SHA for Phase 0 delegates: `52a8a70` on `rebuild/integration` (branched fro
 |---|---|---|
 | Export + manifest | Astra · medium | **paused**: Codex provider error at launch |
 | Component source dump | Astra · low | **paused**: same |
-| Screenshot harness | Sonnet · medium | running; Astra runs the full capture after |
+| Full live capture (90 shots: 15 routes × 3 widths × 2 themes) | orchestrator runs the script (D8) | running, ~20 min, output to `MIGRATE_OUT` only |
 
 ## Next
 
@@ -57,5 +58,5 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 | Phase | Runs | Notes |
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
-| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet running | |
+| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3) | |
 | Phase 1 | | |

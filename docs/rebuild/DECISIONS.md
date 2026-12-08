@@ -4,6 +4,9 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D8 · Orchestrator runs the capture command
+PLAN.md routes the full screenshot run to Astra. Codex is down (see STATUS), and the run is one resumable command with no judgment in it, so the orchestrator started it rather than leave parity idle. No model was substituted for any authored work. Captures land in `MIGRATE_OUT/parity/`; the orchestrator reviews the home captures before any public export. Live findings from the harness: `/projects/steelhat` doesn't exist (the slug is `steelhat-studio`); `skilling-onboarding-2.0`, `skilling-trader` and `skiller-whale` are live but not in the sitemap, and `skilling-trader` is `noindex`.
+
 ### D7 · Stealth codenames assigned in home-table order
 S1, S2, S3 follow the order of the stealth rows in the home page's side-projects table. The map lives in `MIGRATE_OUT/stealth-map.json` until the private repo exists. **ASK:** Nick confirms or reorders.
 
