@@ -14,7 +14,9 @@
     "test": "node --test tests/*.test.mjs",
     "roundtrip": "node tests/roundtrip.mjs",
     "budgets": "node scripts/budgets.mjs",
-    "lighthouse": "node scripts/lighthouse.mjs"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "test:e2e:selftest": "node tests/e2e/selftest.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.6",
@@ -24,6 +26,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@astrojs/react": "7.1.9",
+    "@axe-core/playwright": "4.14.1",
     "@keystatic/astro": "6.0.0",
     "@keystatic/core": "0.6.10",
     "@types/node": "24.19.4",
