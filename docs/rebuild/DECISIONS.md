@@ -4,6 +4,9 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D16 · Parity fix round overrides three template departures
+The Templates work declared three departures from the live site that I've reversed after reviewing the capture pairs, because Gate A is a parity gate and each one read as a regression: project cards truncated the summary at 60 characters behind a popover (now the full summary at every width, as live); the 404 panel was shortened and lost its two sentences (restored); the home hero kept a viewport-height area for an effect that isn't built (sized to content until `FX_ASCII.md` arrives). The category label on cards stays as declared. **Taste: Nick can veto any of the three.**
+
 ### D15 · Nick: keep all nine flagged project images (2026-12-08)
 An independent review of the 58 images in the projects migration flagged nine that show a person's name or an "internal" label, and one with ID-document thumbnails too small to read. Nick's answer: keep them all. PR #12 merged as it was. The 12 screenshots the importer itself withheld, and the `instaslots` card, stay out until Nick supplies cleared versions or says otherwise. The per-image list stays private.
 

@@ -2,7 +2,7 @@
 
 Updated 2026-12-08 · orchestrator: Fable 5.2
 
-## Now: Phase 1. Site is preview-ready bar the parity review; preview waits on your Cloudflare OK
+## Now: Phase 1. Parity fix round running; preview waits on it and on your Cloudflare OK
 
 Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Delegates branch from the tip at launch.
 
@@ -19,6 +19,9 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 2e. **Work history (Gate A).** The live site shows Armstrong Operations as 2022 to today and has no Tradeify entry, while the availability line says Senior Design Engineer @ Tradeify. Give Armstrong an end date and add a Tradeify row, or leave as is? Also at Gate A: the education text has two typos ("Poltical") I've kept as the source has them; the eight "What I'm known for" labels stay in the home template unless you want them editable. Headline and subline follow PLAN.md's positioning, not the live "Product Designer" wording.
 2f. **Tokens (Gate A, taste).** Four either/ors in `TOKENS.md`: footer current-page link muted or accent; BETA dot `#2B4BFF` or the accent blue; case-study meta labels uppercase mono or 14px muted sans as live; "Back to top" at the 72px title size or its own 80px step. One I've applied for you to veto (D14): light-mode muted text is 57% instead of 50%, so small text passes contrast.
 2g. **Projects (Gate A).** `instaslots`: supply a clean image, approve a redaction, or drop the card. The 12 withheld screenshots (Orbital 4, Rule Engine 5, Design System 2, Instaslots 1): supply cleared versions or leave them out. 30 images have placeholder alt text (list in `MIGRATION_PROJECTS.md`). Two thumbnail videos still load from Framer's CDN.
+2h. **Schema additions to close content gaps (schema, so I ask).** The live site has three things the locked schema can't hold: Stack tool icons, company logos in work history, and the Skills list on the three Orbital case studies. OK to add an optional `icon` to stack items, `logo` to experience items and `skills` (list of strings) to projects, then migrate them? Until then Stack ships as text tiles.
+2i. **A crop in branch history (privacy, your call).** The parity delegate's first commit on `rebuild/p1-parity-qa` (`883f593`, public, draft PR #17) included a small crop (about 370 px wide) showing the live Orbital thumbnail, which the importer holds for identifiable version history. It was removed in the next commit and never reached `rebuild/integration`; text in it is not legible at that size and the same image is on the live site today. Options: leave it; or I replace the branch with a clean one and delete the old branch and PR (GitHub may keep the old commit reachable by hash for a while). Say which.
+2j. **Calls I made in the fix round (D16), veto if you disagree.** Mobile project cards show the full summary as live (the excerpt with a popover is gone); the 404 gets its full-height panel and two sentences back; the empty hero is sized to its content until the ASCII effect exists.
 2a. **INVENTORY decisions.** 9 questions in `INVENTORY.md`. Most wait for Gate A. Sooner is useful for #2 (three hidden project pages are reachable by URL today, one of them Tradeify) and #3 (names visible inside product screenshots).
 3. **Cloudflare preview project.** OK to create one Worker, `nickcollins-site-preview`, on `workers.dev` for the Gate A preview? No DNS, domain or zone change. The URL is public but sends `noindex` and `Disallow: /`. Needs your account ID and a one-hour token with only Account → Workers Scripts → Write; I'll ask through the secure card once you say yes. Steps in `DEPLOY_PREVIEW.md`. Say if you'd rather run the upload yourself.
 5. **`docs/rebuild/FX_ASCII.md` is missing.** PLAN.md points to it for the ASCII hero effect (exact files and steps, the vendored DialKit build). It isn't in the repo. Drop it and the `fx/` files somewhere I can read, or say where they live. The hero effect waits on it; nothing else does.
@@ -58,14 +61,15 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 
 | Task | Owner | State |
 |---|---|---|
-| Parity QA | Terra · high | first pass came back incomplete (scores for all 60 capture sets, but most pairs not looked at). Sent back to finish: every pair opened, each difference classed as defect, intended or content gap, evidence crops, top-ten list, verdict. Draft PR #17 |
+| Parity fix round | Astra · medium | running (base `aa91a41`). 19 fixes from the parity review and my own pass over the capture pairs: brand link colour, card pills and text, full card summaries on mobile, home section layout, side-project rows, history as disclosure cards, About heading and prose colour, Stack tiles, case-study header at tablet, 404 panel and its two sentences |
+| Parity report | Terra · high | second pass (draft PR #17): 6 defects with evidence, 7 intended departures, 5 content-gap groups. Type, gutter and dark-theme audits not done. Not merging it: I rerun the capture and finish the report after the fix round |
 | D13 shapes | Sol · high | done, draft PR #8. Waiting on your yes |
 | Orbital v0 draft | Opus · high | done, reviewed. Waiting on your skim-approval (Needs Nick 0). Stays private until then |
 
 ## Next
 
-1. Review and merge the finished parity report (PR #17).
-2. Fix round for the parity defects worth fixing before the preview.
+1. Review and merge the parity fix round.
+2. Recapture, rerun the comparison and finish the parity report for Gate A.
 3. On your D13 yes: merge PR #8, then migrate the playground (171 items, media per D10), labs and side projects.
 4. On your Orbital approval: the other four v0 drafts (Opus).
 5. The preview deploy on your OK, then Gate A.
