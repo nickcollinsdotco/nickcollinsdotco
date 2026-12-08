@@ -146,11 +146,11 @@ export const CARD_SLUGS = [
 // ---------------------------------------------------------------------------
 
 const playgroundMedia = (image: Image) =>
-  z.discriminatedUnion("type", [
-    z.strictObject({ type: z.literal("image"), src: image() }),
-    /** Posters only until play. The poster is required. */
-    z.strictObject({ type: z.literal("video"), src: z.url({ protocol: /^https$/ }), poster: image() }),
-  ]);
+  z.strictObject({
+    /** A still image, or the poster when video is supplied. */
+    src: image(),
+    video: z.url({ protocol: /^https$/ }).optional(),
+  });
 
 export const playgroundItemSchema = (image: Image) =>
   z.strictObject({
@@ -175,43 +175,37 @@ export const playgroundItemSchema = (image: Image) =>
 
 const sideProjectStatus = z.enum(["live", "beta", "alpha", "wip"]);
 
-/**
- * A stealth side project ships only its mask. The object is strict on purpose: a `name`,
- * `url` or `oneLiner` key on a redacted row fails the build. The codename map lives in
- * the private repo.
- */
-export const sideProjectSchema = z.discriminatedUnion("redacted", [
-  z.strictObject({
-    id: slug,
-    redacted: z.literal(false),
-    name: z.string().min(1),
-    status: sideProjectStatus,
-    url: z.url({ protocol: /^https$/ }).optional(),
-    oneLiner: z.string().min(1).max(120),
-    order: z.number().int().nonnegative(),
-  }),
-  z.strictObject({
-    id: z.enum(["s1", "s2", "s3"]),
-    redacted: z.literal(true),
-    codename: z.enum(["S1", "S2", "S3"]),
-    /** What the row shows instead of text. Generated, never derived from the real name. */
-    mask: z.string().min(1).max(40),
-    status: z.literal("stealth"),
-    order: z.number().int().nonnegative(),
-  }),
-]);
+export const sideProjectSchema = z.strictObject({
+  id: slug,
+  name: z.string().min(1),
+  status: sideProjectStatus,
+  url: z.url({ protocol: /^https$/ }).optional(),
+  oneLiner: z.string().min(1).max(120),
+  order: z.number().int().nonnegative(),
+});
+
+/** Separate file and strict keys keep names, descriptions and addresses out of stealth rows. */
+export const stealthProjectSchema = z.strictObject({
+  id: z.enum(["s1", "s2", "s3"]),
+  codename: z.enum(["S1", "S2", "S3"]),
+  /** What the row shows instead of text. Generated, never derived from the real name. */
+  mask: z.string().min(1).max(40),
+  order: z.number().int().nonnegative(),
+});
 
 // ---------------------------------------------------------------------------
 // Labs: one MDX file per slug in src/content/labs/. Curated showcase entries that
 // link or embed lab.nickcollins.co. Used from the bake-off (fixtures) onward.
 // ---------------------------------------------------------------------------
 
-const labEntry = z.discriminatedUnion("type", [
-  /** A component in this repo, loaded on click or when in view. */
-  z.strictObject({ type: z.literal("island"), component: z.string().min(1) }),
-  z.strictObject({ type: z.literal("iframe"), src: z.url({ protocol: /^https$/ }) }),
-  z.strictObject({ type: z.literal("url"), href: z.url({ protocol: /^https$/ }) }),
-]);
+const labUrl = z.url({ protocol: /^https$/ });
+const labEntry = z.strictObject({
+  type: z.enum(["island", "iframe", "url"]),
+  target: z.string().min(1),
+}).refine(({ type, target }) => type === "island" || labUrl.safeParse(target).success, {
+  path: ["target"],
+  message: "An iframe or URL target needs an HTTPS address",
+});
 
 export const labSchema = (image: Image) =>
   z.strictObject({
@@ -223,7 +217,11 @@ export const labSchema = (image: Image) =>
     presets: z.array(z.strictObject({ id: slug, label: z.string().min(1), query: z.string().optional() })).default([]),
     entry: labEntry,
     tags: z.array(z.string().min(1)).default([]),
-    date: z.iso.date(),
+    date: z.preprocess((value) => {
+      if (!(value instanceof Date) || !Number.isFinite(value.getTime())) return value;
+      const iso = value.toISOString();
+      return iso.endsWith("T00:00:00.000Z") ? iso.slice(0, 10) : value;
+    }, z.iso.date()),
     summary: z.string().min(1).max(240),
     /** Poster first: the entry loads only after it. */
     poster: z.strictObject({ src: image(), alt: z.string() }),
@@ -285,5 +283,7 @@ export const stackItemSchema = z.strictObject({
 
 export type Visibility = z.infer<typeof visibility>;
 export type ProjectStatus = z.infer<typeof projectStatus>;
-export type SideProject = z.infer<typeof sideProjectSchema>;
+export type SideProject =
+  | (z.infer<typeof sideProjectSchema> & { redacted: false })
+  | (z.infer<typeof stealthProjectSchema> & { redacted: true; status: "stealth" });
 export type Site = z.infer<typeof siteSchema>;

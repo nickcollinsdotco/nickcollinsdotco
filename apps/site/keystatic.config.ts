@@ -3,6 +3,8 @@ import { block, repeating, wrapper } from "@keystatic/core/content-components";
 
 const content = "src/content";
 const projectDirectory = `${content}/projects`;
+const labDirectory = `${content}/labs`;
+const playgroundDirectory = `${content}/playground`;
 
 const required = (label: string, max?: number) => fields.text({
   label,
@@ -165,6 +167,33 @@ export default config({
       format: { contentField: "body" },
       schema: { title: title(), summary: required("Summary", 240), seo: seo(), body: body(`${content}/pages`) },
     }),
+    labs: collection({
+      label: "Labs",
+      slugField: "title",
+      path: `${labDirectory}/*/`,
+      format: { contentField: "body" },
+      schema: {
+        title: title(),
+        kind: select("Kind", ["experiment", "tool", "component", "external"], "external"),
+        visibility: visibility(),
+        question: required("Question", 160),
+        presets: fields.array(fields.object({
+          id: id(),
+          label: required("Label"),
+          query: text("Query"),
+        }), { label: "Presets", itemLabel: (value) => value.fields.label.value }),
+        entry: fields.object({
+          type: select("Type", ["island", "iframe", "url"], "url"),
+          target: required("Target"),
+        }, { label: "Entry" }),
+        tags: tags(),
+        date: fields.date({ label: "Date", validation: { isRequired: true } }),
+        summary: required("Summary", 240),
+        poster: fields.object({ src: image("Image", labDirectory), alt: alt() }, { label: "Poster" }),
+        seo: seo(),
+        body: body(labDirectory),
+      },
+    }),
   },
   singletons: {
     site: singleton({
@@ -210,6 +239,55 @@ export default config({
           url: https("URL"),
           order: number("Order"),
         }), { label: "Items", itemLabel: (value) => value.fields.name.value }),
+      },
+    }),
+    sideProjects: singleton({
+      label: "Side projects",
+      path: `${content}/side-projects`,
+      format: "json",
+      schema: {
+        items: fields.array(fields.object({
+          id: id(),
+          name: required("Name"),
+          status: select("Status", ["live", "beta", "alpha", "wip"], "wip"),
+          url: https("URL"),
+          oneLiner: required("One-liner", 120),
+          order: number("Order"),
+        }), { label: "Items", itemLabel: (value) => value.fields.name.value }),
+      },
+    }),
+    stealthProjects: singleton({
+      label: "Stealth projects",
+      path: `${content}/stealth-projects`,
+      format: "json",
+      schema: {
+        items: fields.array(fields.object({
+          id: select("ID", ["s1", "s2", "s3"], "s1"),
+          codename: select("Codename", ["S1", "S2", "S3"], "S1"),
+          mask: required("Mask", 40),
+          order: number("Order"),
+        }), { label: "Items", itemLabel: (value) => value.fields.codename.value }),
+      },
+    }),
+    playground: singleton({
+      label: "Playground",
+      path: `${content}/playground`,
+      format: "json",
+      schema: {
+        items: fields.array(fields.object({
+          id: id(),
+          title: required("Title"),
+          alt: alt(),
+          project: fields.relationship({ label: "Project", collection: "projects" }),
+          media: fields.object({
+            src: image("Still image", playgroundDirectory),
+            video: https("Video URL"),
+          }, { label: "Media" }),
+          featured: fields.checkbox({ label: "Featured" }),
+          visibility: select("Visibility", ["public", "delisted"], "public"),
+          order: number("Order"),
+          keep: fields.checkbox({ label: "Keep", defaultValue: true }),
+        }), { label: "Items", slugField: "id", itemLabel: (value) => value.fields.title.value }),
       },
     }),
   },

@@ -7,7 +7,7 @@ const { lab } = Astro.props;
 const entry = await getEntry("labs", lab);
 if (!entry || entry.data.visibility === "delisted") throw new Error(`Unknown lab "${lab}" in Embed`);
 const { title, question, poster, entry: link } = entry.data;
-const href = link.type === "url" ? link.href : link.type === "iframe" ? link.src : undefined;
+const href = link.type === "island" ? undefined : link.target;
 ---
 <figure data-lab={lab}>
   <Image src={poster.src} alt={poster.alt} width={Math.min(640, poster.src.width)} format="webp" />
