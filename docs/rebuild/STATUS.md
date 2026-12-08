@@ -10,7 +10,7 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 
 0. **Orbital v0: skim-approve.** Private at `MIGRATE_OUT/v0/orbital/` (`orbital.mdx`, `approval-note.md`). Skim path about 210 words, full page about 790. No metrics, because the sources have none. Five one-word answers needed: status (shipped / wip); role title (owner / lead); publish "150+ tools", which appears only in the hidden drafts (yes / no); thumbnail shows a colleague's name (keep / redact / swap); team (counts / as is). The player shown in `Image 3` is a placeholder persona with an `example.com` address, so I've treated it as demo data. The note also lists 18 inferred sentences to confirm, 2 of them low confidence. Approval unblocks the other four drafts and, after Gate A, the bake-off.
 0b. **Schema: approve three reshaped fields (D13).** The first Keystatic round trip failed: the editor can't open or save the three either/or shapes (side projects, lab entry, playground media). My fix removes the either/or instead of changing editor: lab entry becomes `{ type, target }`; playground media becomes `{ src, video? }`; side projects split into a public file and a masked file that has no field able to hold a name or description. Nothing about projects or case studies changes. Yes / no? **Proven: all three round-trip in Keystatic (draft PR #8), and a 171-row playground file loads in 3.2 s and saves a one-row edit in 0.6 s.** It merges only on your yes. Playground, labs and side-project migration wait on it.
-0a. **Merges into `rebuild/integration`: say if you want them held.** Your global rules say nothing is merged without your go. The kickoff has delegates open PRs into the integration branch and leaves integration to me, so I've read the kickoff as that go and merged PRs #3 to #7 and #9 to #13 after review. Nothing goes to `main`. Reply "hold merges" and each one waits for your OK instead.
+0a. **Merges into `rebuild/integration`: say if you want them held.** Your global rules say nothing is merged without your go. The kickoff has delegates open PRs into the integration branch and leaves integration to me, so I've read the kickoff as that go and merged PRs #3 to #7 and #9 to #14 after review. Nothing goes to `main`. Reply "hold merges" and each one waits for your OK instead.
 1. **Stealth policy: confirm in the orchestrator thread.** Another thread relayed an answer on your behalf: only the product and its description are secret, names can ship, relax the guard to descriptions only, home captures can be published. That reverses PLAN.md's Privacy rule and can't be undone once pushed, so I haven't acted on a relay. Reply "confirmed" here and I apply it (D9). Until then the guard blocks names and descriptions and the home captures stay private.
 2. **Codename order** S1–S3 (D7). Confirm or reorder.
 2b. **Playground keep list.** Open `MIGRATE_OUT/contact-sheet/index.html`, untick what should be archived, download `keep-list.json` into `MIGRATE_OUT/contact-sheet/`. Not urgent: everything public is kept through Gate A.
@@ -46,21 +46,22 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 - Tokens v1 merged (PR #11, Opus): 105 Framer colour styles reduced to 10 palette values and 19 semantic tokens; 22 text styles to 13 sizes; space, radius and motion scales; both themes from one definition, following the visitor's setting with a `data-theme` override. Only 19 of the 105 colours are used on live pages. Open Sauce Sans 400/500/700 and Geist Mono 400 self-hosted, 41 KB in total, both SIL OFL. Still 0 bytes of JS. See `TOKENS.md` for the mapping, contrast table and where the plan's facts differ from the live CSS.
 - End-to-end suite merged (PR #13, Sonnet): smoke, indexing rules, axe in both themes and reduced motion, keyboard, touch targets and an offline link check, on every built page, in CI. Known failures it found, for the templates task: canonical URLs end in `.html`; no skip link; some link targets under 24 px. See `E2E.md`.
 - Projects migration merged (PR #12, Astra): 25 entries (5 case studies, 20 cards), 58 images, 40 MB, by a rerunnable script. Case-study bodies are the live pages' own copy; Team names dropped. All 25 save byte-identical through Keystatic. `instaslots` is held (its only image shows a partial personal email), and 12 other source images were withheld by the importer. An independent pass over all 58 committed images flagged 9 showing a name or an internal label; Nick kept them all (D15). See `MIGRATION_PROJECTS.md`.
+- Templates A merged (PR #14, Astra): shell (skip link, nav, theme toggle, footer, canonical, Open Graph), home, projects index, About, Contact, Stack, 404. 11 pages. The only script is the 957-byte theme toggle (331 bytes Brotli). The end-to-end suite now has zero known failures. Left out because the content isn't in files yet: portrait, photo strip, tool icons, playground, "What I'm known for", hero effect. See `TEMPLATES.md`.
 - Screenshot harness merged (PR #3, Sonnet): `scripts/parity/` with capture, compare and a gated public export. Theme switching asserted per capture. Sample captures reviewed.
 
 ## In progress
 
 | Task | Owner | State |
 |---|---|---|
-| Templates A: shell, home, projects index, about, contact, stack, 404 | Astra · medium | running (base `b7ba0bd`). Fidelity against the Framer screenshots, tokens only, one tiny theme-toggle script |
+| Site plumbing | Sol · high | running (base `74f6e9d`). `_redirects` and `_headers` generated from the redirect map, real 404 with nearest match, sitemap, robots, RSS, `security.txt`, and the written runbook for the first preview deploy. Deploys nothing |
 | Templates B: case-study page and the nine MDX blocks | Astra · medium | running (base `b7ba0bd`). No JavaScript |
 | D13 shapes | Sol · high | done, draft PR #8. Waiting on your yes |
 | Orbital v0 draft | Opus · high | done, reviewed. Waiting on your skim-approval (Needs Nick 0). Stays private until then |
 
 ## Next
 
-1. Review and merge the two template PRs.
-2. Then: redirects, canonical host, OG and meta, RSS, the real 404, `security.txt`, analytics.
+1. Review and merge Templates B and the plumbing PR.
+2. Then parity QA (Terra) against the Framer captures.
 3. On your D13 yes: merge PR #8, then migrate the playground (171 items, media per D10), labs and side projects.
 4. On your Orbital approval: the other four v0 drafts (Opus).
 5. Parity QA (Terra), then the preview and Gate A.
