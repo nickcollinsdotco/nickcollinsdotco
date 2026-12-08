@@ -317,15 +317,23 @@ async function orbitalChecks(page) {
     await open(page, projectUrl);
     const labels = gallery.getByText("Figure", { exact: true });
     await gallery.scrollIntoViewIfNeeded();
-    await labels.first().click();
-    const start = await labels.first().boundingBox();
-    const end = await labels.last().boundingBox();
-    assert.ok(start && end);
-    await page.mouse.move(start.x + 35, start.y + start.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(start.x + 35, start.y + start.height / 2 + 12, { steps: 4 });
-    await page.mouse.move(end.x + 35, end.y + end.height - 2, { steps: 12 });
-    await page.mouse.up();
+    const unsaved = page.getByText("Unsaved", { exact: true });
+    for (let attempt = 0; attempt < 3 && !await unsaved.isVisible(); attempt++) {
+      await labels.first().click();
+      const start = await labels.first().boundingBox();
+      const end = await labels.last().boundingBox();
+      const x = start.x + 35;
+      await page.mouse.move(x, start.y + start.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(x, start.y + start.height / 2 + 12, { steps: 4 });
+      const dropY = end.y + end.height - 2 + attempt * 5;
+      await page.mouse.move(x, dropY, { steps: 12 });
+      await page.mouse.move(x + 1, dropY);
+      await page.mouse.up();
+      await unsaved.waitFor({ timeout: 1500 }).catch((error) => {
+        if (error.name !== "TimeoutError") throw error;
+      });
+    }
     await save(page);
     const edited = await readFile(join(content, orbitalFile), "utf8");
     const pattern = /(?<=<Gallery>\n)[\s\S]*?(?=    <\/Gallery>)/;
