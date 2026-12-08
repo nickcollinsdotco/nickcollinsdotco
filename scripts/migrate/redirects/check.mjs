@@ -1,65 +1,108 @@
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { setTimeout as delay } from "node:timers/promises";
-import { apex, canonicalHost, collisions, docs, inventory } from "./build.mjs";
+import { apex, canonicalHost, collisions, docs, inventory, missing, needsAlias, templatePath } from "./build.mjs";
+import { probe } from "./probe.mjs";
 
 const map = JSON.parse(readFileSync(new URL("redirect-map.json", docs)));
+const { manifest, hash } = inventory();
 
-function completeness() {
-  const { manifest, hash } = inventory();
-  const oldPaths = manifest.urls.map(r => r.path);
-  const expected = new Set([...oldPaths, apex]);
-  const seen = new Set();
-  const errors = [];
-  if (hash !== map.generatedFrom) errors.push("Manifest digest changed");
-  for (const r of map.rows) {
-    if (!expected.has(r.path) || seen.has(r.path)) errors.push("Unexpected or duplicate: " + r.path);
-    seen.add(r.path);
-    for (const to of [r.to, r.alternative?.to].filter(Boolean)) {
-      const url = new URL(to, canonicalHost);
-      if (url.origin !== canonicalHost) continue;
-      const dest = map.rows.find(row => row.path === url.pathname);
-      if (!(dest?.disposition === "keep" || (!dest && map.newRoutes.some(route => route.path === url.pathname)))) {
-        errors.push(`Invalid destination: ${r.path} → ${to}`);
-      }
+function completeness(candidate) {
+  assert.equal(candidate.generatedFrom, hash, "Manifest digest changed");
+  assert.deepEqual(candidate.templates.map(t => t.path), [templatePath]);
+  const rows = new Map(candidate.rows.map(r => [r.path, r]));
+  assert.equal(rows.size, candidate.rows.length, "Duplicate row");
+  const expected = new Set([apex, "/404/", "/404.html", "/robots.txt", "/sitemap.xml"]);
+  for (const entry of manifest.urls) {
+    if (entry.path === templatePath) continue;
+    expected.add(entry.path);
+    const row = rows.get(entry.path);
+    assert.ok(row, "Missing " + entry.path);
+    for (const field of ["state", "liveStatus", "inSitemap", "noindex"]) {
+      assert.equal(row[field], entry[field], entry.path + " " + field);
     }
   }
-  for (const path of expected) if (!seen.has(path)) errors.push("Missing: " + path);
-  for (const r of map.newRoutes) {
-    if (collisions(r.path, oldPaths).length || r.collisions.length) errors.push("Route collision: " + r.path);
+  const reservations = candidate.newRoutes;
+  assert.ok(reservations.some(r => r.path === missing && r.served === false), "Missing fallback reservation");
+  for (const route of reservations) {
+    const others = reservations.filter(r => r !== route).map(r => r.path);
+    assert.ok(!collisions(route.path, [...rows.keys(), ...others]).length && !route.collisions.length, "Route collision " + route.path);
   }
-  if (errors.length) throw Error(errors.join("\n"));
-  console.log(`${oldPaths.length} inventory entries + apex = ${seen.size} rows. Targets and ${map.newRoutes.length} reservations pass.`);
+  for (const path of [...expected]) {
+    const row = rows.get(path);
+    assert.ok(row && !row.alias, "Missing base row " + path);
+    if (!needsAlias(row)) continue;
+    expected.add(path + "/");
+    const alias = rows.get(path + "/");
+    assert.ok(alias?.alias === true && alias.aliasOf === path && alias.disposition === "redirect", "Missing alias " + path);
+    assert.equal(alias.to, row.to ?? path);
+    assert.equal(alias.status, row.to ? row.status : 308);
+    assert.equal(alias.previewStatus, row.previewStatus);
+  }
+  assert.deepEqual(new Set(rows.keys()), expected);
+  for (const path of ["/404", "/404.html", "/404/"]) {
+    const row = rows.get(path);
+    assert.equal(row.verify, "preview");
+    assert.equal(row.disposition, path === "/404/" ? "redirect" : "gone");
+  }
+  for (const r of rows.values()) {
+    switch (r.disposition) {
+      case "redirect":
+        assert.ok(r.to && [307, 308].includes(r.status) && r.mechanism === (r.path === apex ? "cloudflare-rule" : "_redirects"), "Incomplete redirect " + r.path);
+        if (r.needsConfirmation) assert.equal(r.previewStatus, 307);
+        for (const to of [r.to, r.alternative?.to].filter(Boolean)) {
+          const url = new URL(to, canonicalHost);
+          if (url.origin !== canonicalHost) {
+            assert.ok(["/invoice", "/invoice/"].includes(r.path) && url.href === "https://invoice.nickcollins.co/");
+          } else if (r.path === "/404/") {
+            assert.equal(to, "/404");
+          } else {
+            assert.ok(rows.get(url.pathname)?.disposition === "keep" ||
+              reservations.some(route => route.path === url.pathname && route.served === true), "Invalid destination " + to);
+          }
+        }
+        break;
+      case "keep":
+        assert.ok(r.mechanism && r.status === 200, "Incomplete keep " + r.path);
+        break;
+      case "gone":
+        assert.ok(r.status === 404 && r.to === missing && r.rewriteStatus === 200 && r.mechanism === "_redirects", "Invalid fallback");
+        break;
+      case "never-public":
+        assert.ok(r.status === 404 && r.state === "draft", "Invalid draft");
+        break;
+      case "pending-nick":
+        assert.ok(r.state === "hidden" && r.needsConfirmation && r.note, "Incomplete decision");
+        break;
+      default: throw Error("Unknown disposition at " + r.path);
+    }
+  }
 }
 
-async function probe(base) {
-  const production = [new URL(canonicalHost).hostname, new URL(apex).hostname].includes(base.hostname);
-  const results = [];
-  let requested = false;
-  for (const r of map.rows) {
-    const url = new URL(r.path, base);
-    if ((production && r.state === "draft") || (!production && r.path === apex)) {
-      results.push({ path: r.path, result: "SKIP", observed: production ? "Framer draft" : "Production hostname rule" });
-      continue;
-    }
-    if (requested) await delay(1000);
-    requested = true;
-    try {
-      const response = await fetch(url, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(15000) });
-      const location = response.headers.get("location");
-      const actual = location === null ? null : new URL(location, url).href;
-      const expected = r.to ? new URL(r.to, url).href : null;
-      const result = !r.status ? "OPEN" : response.status === r.status && actual === expected ? "PASS" : "FAIL";
-      results.push({ path: r.path, result, observed: [response.status, location].filter(Boolean).join(" "),
-        expected: [r.status, r.to].filter(Boolean).join(" ") });
-    } catch (error) {
-      results.push({ path: r.path, result: "FAIL", observed: error.cause?.message ?? error.message });
-    }
+function selfTest() {
+  const cases = [
+    ["missing destination", (m, r) => delete r.to],
+    ["unserved destination", (m, r) => { r.to = "/studio"; }],
+    ["missing status", (m, r) => delete r.status],
+    ["manifest state mismatch", (m, r) => { r.state = "hidden"; }],
+    ["duplicate reservation", m => m.newRoutes.push({ ...m.newRoutes[0] })],
+    ["missing row", m => m.rows.splice(0, 1)],
+    ["redirect chain", (m, r) => { r.to = "/invoice"; }],
+    ["route collision", m => { m.newRoutes[0].path = "/about"; }],
+  ];
+  for (const [label, mutate] of cases) {
+    const copy = structuredClone(map);
+    const row = copy.rows.find(r => r.path === "/portfolio");
+    mutate(copy, row);
+    // Keep the slash alias consistent so the destination checks are exercised.
+    if (row.to) copy.rows.find(r => r.aliasOf === row.path).to = row.to;
+    assert.throws(() => completeness(copy), undefined, label);
+    console.log("Rejected " + label);
   }
-  console.table(results);
-  if (results.some(r => r.result === "FAIL")) process.exitCode = 1;
 }
 
-const [mode, base, ...extra] = process.argv.slice(2);
-if (mode === "--completeness" && !base) completeness();
-else if (mode === "--base" && base && !extra.length) await probe(new URL(base));
-else throw Error("Use --completeness or --base <url>");
+const [mode, base, flag, env, ...extra] = process.argv.slice(2);
+completeness(map);
+if (mode === "--completeness" && !base) console.log("Manifest, rows, aliases, destinations and reservations pass.");
+else if (mode === "--self-test" && !base) selfTest();
+else if (mode === "--base" && base && flag === "--env" && ["framer", "preview", "production"].includes(env) && !extra.length) await probe(map, new URL(base), env);
+else throw Error("Use --completeness, --self-test or --base <url> --env framer|preview|production");

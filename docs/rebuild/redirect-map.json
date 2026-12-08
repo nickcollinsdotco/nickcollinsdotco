@@ -1,6 +1,24 @@
 {
   "generatedFrom": "d8f87dca74805c6985e86c8a973b7c7ed3a23e9fb749059ca9d7969fa94e432b",
   "canonicalHost": "https://www.nickcollins.co",
+  "settings": {
+    "cloudflare": {
+      "html_handling": "drop-trailing-slash",
+      "not_found_handling": "404-page"
+    },
+    "astro": {
+      "trailingSlash": "never",
+      "build": {
+        "format": "file"
+      }
+    }
+  },
+  "templates": [
+    {
+      "path": "/projects/:Projects",
+      "note": "Framer CMS route template, with no concrete project or recorded live status."
+    }
+  ],
   "rows": [
     {
       "path": "/",
@@ -22,9 +40,31 @@
       "noindex": false,
       "kind": "system",
       "disposition": "gone",
+      "mechanism": "_redirects",
+      "to": "/__not-found",
+      "rewriteStatus": 200,
       "status": 404,
-      "note": "Exclude from the new sitemap. Serve the 404 page with HTTP 404.",
+      "verify": "preview",
       "rule": 4
+    },
+    {
+      "path": "/404.html",
+      "kind": "system",
+      "disposition": "gone",
+      "mechanism": "_redirects",
+      "to": "/__not-found",
+      "rewriteStatus": 200,
+      "status": 404,
+      "verify": "preview"
+    },
+    {
+      "path": "/404/",
+      "kind": "system",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/404",
+      "mechanism": "_redirects",
+      "verify": "preview"
     },
     {
       "path": "/about",
@@ -39,6 +79,16 @@
       "rule": 2
     },
     {
+      "path": "/about/",
+      "kind": "page",
+      "alias": true,
+      "aliasOf": "/about",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/about",
+      "mechanism": "_redirects"
+    },
+    {
       "path": "/contact",
       "state": "live",
       "liveStatus": 200,
@@ -49,6 +99,16 @@
       "status": 200,
       "mechanism": "astro-page",
       "rule": 2
+    },
+    {
+      "path": "/contact/",
+      "kind": "page",
+      "alias": true,
+      "aliasOf": "/contact",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/contact",
+      "mechanism": "_redirects"
     },
     {
       "path": "/home-backup",
@@ -75,6 +135,16 @@
       "rule": 3
     },
     {
+      "path": "/invoice/",
+      "kind": "redirect",
+      "alias": true,
+      "aliasOf": "/invoice",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "https://invoice.nickcollins.co/",
+      "mechanism": "_redirects"
+    },
+    {
       "path": "/playground",
       "state": "live",
       "liveStatus": 200,
@@ -85,6 +155,16 @@
       "status": 200,
       "mechanism": "astro-page",
       "rule": 2
+    },
+    {
+      "path": "/playground/",
+      "kind": "page",
+      "alias": true,
+      "aliasOf": "/playground",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/playground",
+      "mechanism": "_redirects"
     },
     {
       "path": "/portfolio",
@@ -100,6 +180,16 @@
       "rule": 3
     },
     {
+      "path": "/portfolio/",
+      "kind": "page",
+      "alias": true,
+      "aliasOf": "/portfolio",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects",
+      "mechanism": "_redirects"
+    },
+    {
       "path": "/projects",
       "state": "live",
       "liveStatus": 200,
@@ -112,15 +202,14 @@
       "rule": 2
     },
     {
-      "path": "/projects/:Projects",
-      "state": "live",
-      "liveStatus": null,
-      "inSitemap": false,
-      "noindex": null,
-      "kind": "system",
-      "disposition": "unresolved",
-      "note": "Framer CMS route template. No concrete project or recorded live status. Review before emitting any rule.",
-      "rule": 12
+      "path": "/projects/",
+      "kind": "page",
+      "alias": true,
+      "aliasOf": "/projects",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects",
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/alison-bethell-collins-design",
@@ -134,7 +223,20 @@
       "to": "/projects#alison-bethell-collins-design",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/alison-bethell-collins-design/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/alison-bethell-collins-design",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#alison-bethell-collins-design",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/armstrong-operations",
@@ -148,7 +250,20 @@
       "to": "/projects#armstrong-operations",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/armstrong-operations/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/armstrong-operations",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#armstrong-operations",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/deo-vr",
@@ -162,7 +277,20 @@
       "to": "/projects#deo-vr",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/deo-vr/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/deo-vr",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#deo-vr",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/dreamz",
@@ -176,7 +304,20 @@
       "to": "/projects#dreamz",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/dreamz/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/dreamz",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#dreamz",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/edv",
@@ -190,7 +331,20 @@
       "to": "/projects#edv",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/edv/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/edv",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#edv",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/hard-rock-bet",
@@ -204,7 +358,20 @@
       "to": "/projects#hard-rock-bet",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/hard-rock-bet/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/hard-rock-bet",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#hard-rock-bet",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/instaslots",
@@ -218,7 +385,20 @@
       "to": "/projects#instaslots",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/instaslots/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/instaslots",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#instaslots",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/kew-labs",
@@ -232,7 +412,20 @@
       "to": "/projects#kew-labs",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/kew-labs/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/kew-labs",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#kew-labs",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/new-century-education",
@@ -246,7 +439,20 @@
       "to": "/projects#new-century-education",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/new-century-education/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/new-century-education",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#new-century-education",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/orbital",
@@ -285,6 +491,16 @@
       "rule": 5
     },
     {
+      "path": "/projects/orbital-design-system/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/orbital-design-system",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/orbital-design-system",
+      "mechanism": "_redirects"
+    },
+    {
       "path": "/projects/orbital-long",
       "state": "hidden",
       "liveStatus": 200,
@@ -309,6 +525,26 @@
       "rule": 5
     },
     {
+      "path": "/projects/orbital-rule-engine/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/orbital-rule-engine",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/orbital-rule-engine",
+      "mechanism": "_redirects"
+    },
+    {
+      "path": "/projects/orbital/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/orbital",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/orbital",
+      "mechanism": "_redirects"
+    },
+    {
       "path": "/projects/pirateplay",
       "state": "live",
       "liveStatus": 200,
@@ -320,7 +556,20 @@
       "to": "/projects#pirateplay",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/pirateplay/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/pirateplay",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#pirateplay",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/redmenta",
@@ -334,6 +583,7 @@
       "to": "/projects#redmenta",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -348,7 +598,32 @@
       "to": "/projects#redmenta-ux-audit",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/redmenta-ux-audit/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/redmenta-ux-audit",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#redmenta-ux-audit",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
+    },
+    {
+      "path": "/projects/redmenta/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/redmenta",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#redmenta",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/revenuecat",
@@ -362,7 +637,20 @@
       "to": "/projects#revenuecat",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/revenuecat/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/revenuecat",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#revenuecat",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/skiller-whale",
@@ -377,6 +665,16 @@
       "rule": 5
     },
     {
+      "path": "/projects/skiller-whale/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/skiller-whale",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/skiller-whale",
+      "mechanism": "_redirects"
+    },
+    {
       "path": "/projects/skilling-design-system",
       "state": "live",
       "liveStatus": 200,
@@ -388,10 +686,23 @@
       "to": "/projects#skilling-design-system",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "alternative": {
         "to": "/projects/skilling"
       },
       "rule": 7
+    },
+    {
+      "path": "/projects/skilling-design-system/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/skilling-design-system",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#skilling-design-system",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/skilling-onboarding-2.0",
@@ -407,6 +718,16 @@
       "rule": 5
     },
     {
+      "path": "/projects/skilling-onboarding-2.0/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/skilling-onboarding-2.0",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/skilling",
+      "mechanism": "_redirects"
+    },
+    {
       "path": "/projects/skilling-rebrand",
       "state": "live",
       "liveStatus": 200,
@@ -418,10 +739,23 @@
       "to": "/projects#skilling-rebrand",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "alternative": {
         "to": "/projects/skilling"
       },
       "rule": 7
+    },
+    {
+      "path": "/projects/skilling-rebrand/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/skilling-rebrand",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#skilling-rebrand",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/skilling-trader",
@@ -437,6 +771,16 @@
       "rule": 5
     },
     {
+      "path": "/projects/skilling-trader/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/skilling-trader",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/skilling",
+      "mechanism": "_redirects"
+    },
+    {
       "path": "/projects/steelhat-studio",
       "state": "live",
       "liveStatus": 200,
@@ -448,7 +792,20 @@
       "to": "/projects#steelhat-studio",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/steelhat-studio/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/steelhat-studio",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#steelhat-studio",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/study-smarter",
@@ -462,7 +819,20 @@
       "to": "/projects#study-smarter",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/study-smarter/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/study-smarter",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#study-smarter",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/szs",
@@ -476,7 +846,20 @@
       "to": "/projects#szs",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/szs/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/szs",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#szs",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/the-entrepreneur",
@@ -490,7 +873,20 @@
       "to": "/projects#the-entrepreneur",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/the-entrepreneur/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/the-entrepreneur",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#the-entrepreneur",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/tradeify",
@@ -516,7 +912,20 @@
       "to": "/projects#vincent-demonchaux",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/vincent-demonchaux/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/vincent-demonchaux",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#vincent-demonchaux",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
     },
     {
       "path": "/projects/winny",
@@ -530,7 +939,28 @@
       "to": "/projects#winny",
       "mechanism": "_redirects",
       "needsConfirmation": "gate-a",
+      "previewStatus": 307,
       "rule": 6
+    },
+    {
+      "path": "/projects/winny/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/winny",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects#winny",
+      "mechanism": "_redirects",
+      "needsConfirmation": "gate-a",
+      "previewStatus": 307
+    },
+    {
+      "path": "/robots.txt",
+      "kind": "system",
+      "disposition": "keep",
+      "status": 200,
+      "mechanism": "static-file",
+      "note": "Production advertises https://www.nickcollins.co/sitemap.xml. Non-production hosts disallow everything."
     },
     {
       "path": "/sandbox/buena",
@@ -566,6 +996,14 @@
       "rule": 9
     },
     {
+      "path": "/sitemap.xml",
+      "kind": "system",
+      "disposition": "keep",
+      "status": 200,
+      "mechanism": "static-file",
+      "note": "Publish the generated sitemap index here and keep its referenced child files. Exclude /404, unlisted and delisted entries, and redirect sources."
+    },
+    {
       "path": "/stack",
       "state": "live",
       "liveStatus": 200,
@@ -576,6 +1014,16 @@
       "status": 200,
       "mechanism": "astro-page",
       "rule": 2
+    },
+    {
+      "path": "/stack/",
+      "kind": "page",
+      "alias": true,
+      "aliasOf": "/stack",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/stack",
+      "mechanism": "_redirects"
     },
     {
       "path": "/sw-palette",
@@ -607,56 +1055,67 @@
     {
       "path": "/projects/skilling",
       "note": "New case study",
+      "served": true,
       "collisions": []
     },
     {
       "path": "/labs",
       "note": "Lab index",
+      "served": true,
       "collisions": []
     },
     {
       "path": "/labs/<slug>",
       "note": "One lab",
+      "served": true,
       "collisions": []
     },
     {
       "path": "/colophon",
       "note": "Colophon",
+      "served": true,
       "collisions": []
     },
     {
       "path": "/cv.pdf",
       "note": "Self-hosted CV",
+      "served": true,
       "collisions": []
     },
     {
       "path": "/rss.xml",
       "note": "RSS",
-      "collisions": []
-    },
-    {
-      "path": "/sitemap.xml",
-      "note": "Retain the existing sitemap endpoint",
+      "served": true,
       "collisions": []
     },
     {
       "path": "/.well-known/security.txt",
       "note": "Security contact",
+      "served": true,
+      "collisions": []
+    },
+    {
+      "path": "/__not-found",
+      "note": "Reserved fallback target, must never exist in the build",
+      "served": false,
       "collisions": []
     },
     {
       "path": "/s/*",
       "note": "Worker only, outside the static build",
+      "served": false,
       "collisions": []
     },
     {
       "path": "/studio",
       "note": "Development only, HTTP 404 in production",
+      "served": false,
       "collisions": []
     },
     {
       "path": "/bakeoff",
       "note": "Preview only, excluded from production",
+      "served": false,
       "collisions": []
     }
   ]
