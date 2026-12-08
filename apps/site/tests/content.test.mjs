@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { test } from "node:test";
+import { brotliCompressSync } from "node:zlib";
 import { load } from "js-yaml";
 import ts from "typescript";
 import { parseItems } from "../src/content/aggregate.mjs";
@@ -31,7 +32,7 @@ function frozenSlugs(source, constant) {
   }));
 }
 
-test("all content builds under Zod with frozen slugs, canonical pages and only the theme script", async () => {
+test("all content builds under Zod with frozen slugs, canonical pages and approved inline scripts", async () => {
   await build();
   const schema = ts.createSourceFile("schema.ts", await readFile(join(content, "schema.ts"), "utf8"), ts.ScriptTarget.Latest);
   const caseStudies = frozenSlugs(schema, "CASE_STUDY_SLUGS");
@@ -57,8 +58,14 @@ test("all content builds under Zod with frozen slugs, canonical pages and only t
   for (const path of htmlFiles) {
     const html = await built(path);
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-    assert.equal(scripts.length, 1, path);
-    const [, attributes, source] = scripts[0];
+    assert.equal(scripts.length, path === "404.html" ? 2 : 1, path);
+    const [theme, nearest] = scripts;
+    if (nearest) {
+      assert.match(nearest[1], /id="nearest-match"/);
+      assert.doesNotMatch(nearest[1], /\bsrc=/);
+      assert.ok(brotliCompressSync(nearest[2]).length < 1000, path);
+    }
+    const [, attributes, source] = theme;
     assert.match(attributes, /id="theme-choice"/);
     assert.doesNotMatch(attributes, /\bsrc=/);
     assert.ok(Buffer.byteLength(source) < 2000, path);

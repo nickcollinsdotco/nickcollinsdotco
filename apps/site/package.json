@@ -43,6 +43,7 @@
     "playwright": "1.65.2",
     "react": "19.2.7",
     "react-dom": "19.2.7",
+    "sax": "1.6.1",
     "typescript": "6.0.3"
   }
 }

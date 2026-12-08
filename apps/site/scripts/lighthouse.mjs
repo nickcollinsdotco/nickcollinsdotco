@@ -1,5 +1,5 @@
 import { createReadStream } from "node:fs";
-import { appendFile, mkdir, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname } from "node:path";
 import { pipeline } from "node:stream/promises";
@@ -8,40 +8,57 @@ import { launch } from "chrome-launcher";
 import lighthouse from "lighthouse";
 import { contentType } from "mime-types";
 import { chromium } from "playwright";
-import { config, dist, normalisePath, pageRoute, readBuild, routeClass } from "./budgets.mjs";
+import { config, dist, readBuild, routeClass } from "./budgets.mjs";
+import { applyHeaders, assetResponse, parseHeaders, parseRedirects, redirectLocation } from "../src/integrations/asset-rules.mjs";
 
 export async function serveBuild(directory) {
   const { files, pages, errors } = await readBuild(directory);
   if (errors.length) throw new Error(errors.join("\n"));
-  const server = createServer(async (request, response) => {
-    if (request.method !== "GET" && request.method !== "HEAD") {
-      response.writeHead(405, { Allow: "GET, HEAD" }).end();
-      return;
-    }
+  const redirectsFile = files.get("/_redirects");
+  const headersFile = files.get("/_headers");
+  // Synthetic E2E builds without Cloudflare metadata keep their existing 404 behaviour.
+  const redirects = parseRedirects(redirectsFile ? await readFile(redirectsFile, "utf8")
+    : "/404 /__not-found 200\n/404.html /__not-found 200\n");
+  const headers = parseHeaders(headersFile ? await readFile(headersFile, "utf8") : "");
+  files.delete("/_redirects");
+  files.delete("/_headers");
 
-    let path;
-    let search;
+  const server = createServer(async (request, response) => {
+    let url;
     try {
-      const url = new URL(request.url, "http://localhost");
-      path = normalisePath(url.pathname);
-      search = url.search;
+      url = new URL(request.url, "http://localhost");
     } catch {
       response.writeHead(400).end();
       return;
     }
-
-    const route = path.endsWith("/") ? path.slice(0, -1) : pageRoute(path);
-    if (route !== "/404" && route !== path && pages.has(route)) {
-      response.writeHead(path.endsWith("/") ? 308 : 307, { Location: route + search }).end();
+    const respond = (status, fields = {}) =>
+      response.writeHead(status, applyHeaders(fields, headers, url.pathname));
+    const rule = redirects.get(url.pathname);
+    if (rule && rule.status !== 200) {
+      respond(rule.status, { location: redirectLocation(rule.to, url) }).end();
       return;
     }
 
-    const asset = route !== "/404" && (pages.get(path) ?? path);
-    const found = files.has(asset);
-    const file = files.get(found ? asset : pages.get("/404"));
-    response.writeHead(found ? 200 : 404, {
-      "Content-Type": contentType(file ? extname(file) : ".txt") || "application/octet-stream",
-      "Cache-Control": "no-store",
+    const target = rule ? new URL(rule.to, url).pathname : url.pathname;
+    const path = target.split("/").map(part => {
+      try { return decodeURIComponent(part); } catch { return part; }
+    }).join("/").replace(/\/{2,}/g, "/").split("/").map(encodeURIComponent).join("/");
+    const asset = assetResponse(path, files);
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      respond(405, { allow: "GET, HEAD" }).end();
+      return;
+    }
+    if (asset.location || path !== target && asset.file) {
+      const status = !redirectsFile && asset.location && path.endsWith("/") ? 308 : 307;
+      respond(status, { location: (asset.location ?? path) + url.search }).end();
+      return;
+    }
+
+    const file = files.get(asset.file);
+    respond(asset.status, {
+      "content-type": contentType(file ? extname(file) : ".txt") || "application/octet-stream",
+      ...(file && !request.headers.authorization && !request.headers.range
+        ? { "cache-control": "public, max-age=0, must-revalidate" } : {}),
     });
     if (request.method === "HEAD") response.end();
     else if (!file) response.end("Not found");

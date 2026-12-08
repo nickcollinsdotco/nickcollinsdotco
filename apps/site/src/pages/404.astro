@@ -2,5 +2,34 @@
 import Layout from "../components/Layout.astro";
 ---
 <Layout title="Page not found" noindex>
-  <section class="missing"><h1>404</h1><a href="/">Back Home</a><a href="/projects">Projects</a></section>
+  <section class="missing"><h1>404</h1><a href="/">Back Home</a><a href="/projects">Projects</a>
+    <a id="nearest-match-link" data-routes="" hidden></a>
+  </section>
+  <script is:inline id="nearest-match">
+    (() => {
+      const link = document.getElementById("nearest-match-link");
+      const path = location.pathname.replace(/\.html$|\/$/, "");
+      if (!link.dataset.routes || !path || path === "/404" || path.length > 200) return;
+      let closest;
+      let minimum = Infinity;
+      for (const [source, target] of JSON.parse(link.dataset.routes)) {
+        let row = Array.from({ length: source.length + 1 }, (_, index) => index);
+        for (let i = 0; i < path.length; i++) {
+          const next = [i + 1];
+          for (let j = 0; j < source.length; j++) {
+            next.push(Math.min(row[j + 1] + 1, next[j] + 1, row[j] + (path[i] !== source[j])));
+          }
+          row = next;
+        }
+        if (row.at(-1) < minimum) {
+          minimum = row.at(-1);
+          closest = target;
+        }
+      }
+      if (!closest) return;
+      link.href = closest;
+      link.textContent = "Did you mean " + closest + "?";
+      link.hidden = false;
+    })();
+  </script>
 </Layout>
