@@ -1,0 +1,80 @@
+/*
+ * fonts.css: self-hosted faces for nickcollins.co.
+ *
+ * Open Sauce Sans 1.478 (marcologous/Open-Sauce-Fonts) and Geist Mono 1.900
+ * (vercel/geist-font v1.9.2), both SIL OFL 1.1 with no Reserved Font Name.
+ * Subset to Latin with fontTools, WOFF2 only. Licences sit beside the files.
+ * Sources and the subset command: docs/rebuild/TOKENS.md, "Fonts".
+ *
+ * Each family has a metric-matched local fallback, so the swap from the
+ * fallback to the web font doesn't move the layout. The overrides come from
+ * the fonts' own hhea metrics and their English-weighted average advance
+ * width against Arial and Courier New.
+ */
+
+@font-face {
+  font-family: "Open Sauce Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/open-sauce-sans/open-sauce-sans-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Open Sauce Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/open-sauce-sans/open-sauce-sans-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Open Sauce Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/open-sauce-sans/open-sauce-sans-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/geist-mono/geist-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched fallbacks. Open Sauce Sans sets about 10% wider than Arial. */
+@font-face {
+  font-family: "Open Sauce Sans Fallback";
+  font-weight: 100 600;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 109.98%;
+  ascent-override: 90.93%;
+  descent-override: 21.55%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Open Sauce Sans Fallback";
+  font-weight: 700 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  size-adjust: 109.98%;
+  ascent-override: 90.93%;
+  descent-override: 21.55%;
+  line-gap-override: 0%;
+}
+
+/* Geist Mono and Courier New share a 0.6em advance, so only the vertical metrics move. */
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
+  size-adjust: 100%;
+  ascent-override: 100.52%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}

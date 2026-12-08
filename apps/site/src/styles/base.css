@@ -1,0 +1,296 @@
+/*
+ * base.css: reset and element defaults, built on tokens.css.
+ *
+ * Elements only: no classes, no layout. Everything sits inside :where() so it
+ * has zero specificity and any template style wins without a fight.
+ */
+
+/* ── Reset ─────────────────────────────────────────────────────────── */
+
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre) {
+  margin: 0;
+}
+
+:where(img, picture, video, canvas, svg) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(iframe) {
+  border: 0;
+}
+
+:where([hidden]:not([hidden="until-found"])) {
+  display: none !important;
+}
+
+/* ── Document ──────────────────────────────────────────────────────── */
+
+:where(html) {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+:where(body) {
+  min-block-size: 100dvh;
+  font-size: var(--font-size-body);
+  /* em tracking computes where it's declared, so it's restated wherever the size changes */
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Flow: one rhythm for running text, the 24px gap between paragraphs on /about */
+:where(p, ul, ol, dl, blockquote, pre, table, details, figure, hr) {
+  margin-block: 0;
+}
+
+:where(p, ul, ol, dl, blockquote, pre, table, details, figure, hr) + :where(*) {
+  margin-block-start: var(--space-l);
+}
+
+:where(p) {
+  text-wrap: pretty;
+}
+
+/* ── Headings ──────────────────────────────────────────────────────── */
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+:where(h1) { font-size: var(--font-size-heading); }
+:where(h2) { font-size: var(--font-size-subheading); }
+:where(h3) { font-size: var(--font-size-lead); letter-spacing: var(--tracking-normal); }
+:where(h4, h5, h6) { font-size: var(--font-size-item); line-height: var(--leading-normal); letter-spacing: var(--tracking-normal); }
+
+:where(*) + :where(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: var(--space-2xl);
+}
+
+:where(h1, h2, h3, h4, h5, h6) + :where(*) {
+  margin-block-start: var(--space-m);
+}
+
+/* ── Inline text ───────────────────────────────────────────────────── */
+
+:where(a) {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+:where(a:hover) {
+  color: var(--color-text);
+}
+
+:where(strong, b) {
+  font-weight: var(--font-weight-bold);
+}
+
+:where(small) {
+  font-size: var(--font-size-small);
+  letter-spacing: var(--tracking-tight);
+}
+
+:where(code, kbd, samp, pre) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  letter-spacing: var(--tracking-tight);
+}
+
+:where(:not(pre) > code, kbd) {
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-fill);
+}
+
+:where(pre) {
+  overflow-x: auto;
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  background-color: var(--color-fill);
+  line-height: var(--leading-relaxed);
+}
+
+:where(mark) {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+:where(abbr[title]) {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+}
+
+::selection {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+/* ── Focus ─────────────────────────────────────────────────────────── */
+
+:where(:focus-visible) {
+  outline: var(--border-width-focus) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ── Lists and definitions ─────────────────────────────────────────── */
+
+:where(ul, ol) {
+  padding-inline-start: 1.25em;
+}
+
+:where(li) + :where(li) {
+  margin-block-start: var(--space-2xs);
+}
+
+/* Definition terms read as the site's mono labels */
+:where(dt) {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-s);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+:where(dd) + :where(dt) {
+  margin-block-start: var(--space-s);
+}
+
+:where(blockquote) {
+  padding-inline-start: var(--space-m);
+  border-inline-start: var(--border-width) solid var(--color-border-strong);
+  font-size: var(--font-size-lead);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+}
+
+:where(hr) {
+  block-size: 0;
+  border: 0;
+  border-block-start: var(--border-width) solid var(--color-border-strong);
+}
+
+/* ── Figures ───────────────────────────────────────────────────────── */
+
+:where(figure) {
+  margin-inline: 0;
+}
+
+:where(figcaption) {
+  margin-block-start: var(--space-xs);
+  font-size: var(--font-size-caption);
+  line-height: var(--leading-relaxed);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-secondary);
+}
+
+/* ── Disclosure ────────────────────────────────────────────────────── */
+
+:where(summary) {
+  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+}
+
+:where(details[open] > summary) {
+  margin-block-end: var(--space-s);
+}
+
+/* ── Tables ────────────────────────────────────────────────────────── */
+
+:where(table) {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(caption) {
+  padding-block-end: var(--space-xs);
+  text-align: start;
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+}
+
+:where(th, td) {
+  padding: var(--space-xs) var(--space-s) var(--space-xs) 0;
+  border-block-end: var(--border-width) solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+:where(th) {
+  font-weight: var(--font-weight-medium);
+}
+
+:where(thead th) {
+  border-block-end-color: var(--color-border-strong);
+}
+
+/* ── Form controls: legible, not designed ──────────────────────────── */
+
+:where(input, button, select, textarea) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+  padding: var(--space-xs) var(--space-s);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background-color: var(--color-surface);
+}
+
+:where(textarea) {
+  resize: vertical;
+}
+
+:where(::placeholder) {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+:where(button) {
+  cursor: pointer;
+}
+
+:where(input, select, textarea, progress, meter) {
+  accent-color: var(--color-accent);
+}
+
+:where(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────── */
+
+/* Tokens already collapse; this catches anything that doesn't use them. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
