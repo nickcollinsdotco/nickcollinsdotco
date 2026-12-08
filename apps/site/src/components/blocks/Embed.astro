@@ -1,18 +1,17 @@
 ---
-import { Image } from "astro:assets";
+import StudyImage from "./StudyImage.astro";
 import { getEntry } from "astro:content";
-
 interface Props { lab: string }
 const { lab } = Astro.props;
 const entry = await getEntry("labs", lab);
 if (!entry || entry.data.visibility === "delisted") throw new Error(`Unknown lab "${lab}" in Embed`);
 const { title, question, poster, entry: link } = entry.data;
-const href = link.type === "url" ? link.href : link.type === "iframe" ? link.src : undefined;
+const href = link.type === "url" ? link.href : link.type === "iframe" ? link.src : `/labs/${lab}`;
 ---
 <figure data-lab={lab}>
-  <Image src={poster.src} alt={poster.alt} width={Math.min(640, poster.src.width)} format="webp" />
-  <figcaption>
-    {href ? <a href={href}>{title}</a> : <strong>{title}</strong>}
+  <a href={href}>
+    <StudyImage src={poster.src} alt={poster.alt} />
+    <strong>{title}</strong>
     <p>{question}</p>
-  </figcaption>
+  </a>
 </figure>
