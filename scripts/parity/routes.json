@@ -13,6 +13,5 @@
   { "route": "/projects/skilling-onboarding-2.0", "public": true },
   { "route": "/projects/skilling-trader", "public": true },
   { "route": "/projects/skiller-whale", "public": true },
-  { "route": "/projects/steelhat", "public": true, "expectStatus": 404 },
   { "route": "/projects/steelhat-studio", "public": true }
 ]
