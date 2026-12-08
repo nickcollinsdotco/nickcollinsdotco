@@ -1,0 +1,10 @@
+---
+interface Props {
+  summary?: string;
+}
+const { summary = "Read the detail" } = Astro.props;
+---
+<details>
+  <summary>{summary}</summary>
+  <slot />
+</details>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  choice?: string;
+}
+const { title, choice } = Astro.props;
+---
+<section>
+  <h2>{title}</h2>
+  {choice && <p><strong>Choice.</strong> {choice}</p>}
+  <slot />
+</section>

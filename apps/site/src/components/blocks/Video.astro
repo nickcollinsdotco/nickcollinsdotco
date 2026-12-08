@@ -1,0 +1,18 @@
+---
+import { getImage } from "astro:assets";
+import { blockImage } from "./image";
+
+interface Props {
+  src: string;
+  poster: string;
+  caption?: string;
+}
+const { src, poster, caption } = Astro.props;
+const image = await blockImage(poster);
+const still = await getImage({ src: image, width: Math.min(1200, image.width), format: "webp" });
+---
+<figure>
+  <video src={src} poster={still.src} width={still.attributes.width} height={still.attributes.height}
+    aria-label={caption ?? "Project video"} controls playsinline preload="none"></video>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

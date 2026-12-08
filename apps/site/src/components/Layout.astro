@@ -1,0 +1,44 @@
+---
+import { siteSettings } from "../content/site-data";
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const site = await siteSettings();
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {site.name}</title>
+    <meta name="description" content={description ?? site.description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <a href="/">{site.name}</a>
+        <a href="/projects">Projects</a>
+        {site.links.map(({ href, label }) => <a href={href}>{label}</a>)}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <p>{site.availability}</p>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  body { max-inline-size: 70rem; margin-inline: auto; padding-inline: 1rem; overflow-wrap: anywhere; }
+  img, video { max-inline-size: 100%; block-size: auto; }
+  figure { margin-inline: 0; }
+  nav a + a { margin-inline-start: .5em; }
+</style>

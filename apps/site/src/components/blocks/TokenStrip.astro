@@ -1,0 +1,9 @@
+---
+interface Props {
+  tokens: { name: string; value: string }[];
+}
+const { tokens } = Astro.props;
+---
+<dl aria-label="Tokens">
+  {tokens.map(({ name, value }) => <div><dt>{name}</dt><dd><code>{value}</code></dd></div>)}
+</dl>
