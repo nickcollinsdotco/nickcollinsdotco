@@ -1,3 +1,74 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "armstrong-operations",
+      "kind": "work",
+      "organisation": "Armstrong Operations",
+      "title": "Product Design Lead",
+      "start": "2022",
+      "end": "present",
+      "summary": "Led design for Orbital, a mission-critical internal platform spanning payments, data, localisation, CMS, and operations across multiple regulated brands. Built a token-driven design system embedded directly into production with engineering, creating a stable foundation for scale, governance, and long-term maintenance across five products.",
+      "order": 1
+    },
+    {
+      "id": "skilling",
+      "kind": "work",
+      "organisation": "Skilling",
+      "title": "Product Design Lead",
+      "start": "2018",
+      "end": "2022",
+      "summary": "Joined early and led product design through rapid growth from ~10 to 100+ employees. Rebuilt the core trading platform end-to-end across web and mobile, shipping onboarding, wallets, dashboards, and discovery features for a global user base, while establishing a design system that held together across multiple rebrands.",
+      "order": 2
+    },
+    {
+      "id": "creative-space",
+      "kind": "work",
+      "organisation": "Creative Space",
+      "title": "Product Design / Art Director",
+      "start": "2017",
+      "end": "2021",
+      "summary": "Led product design and creative direction across branding, product, and marketing for a fast-paced strategy studio. Owned client work from concept to delivery, translating business goals into clear positioning and shippable outcomes under tight timelines.",
+      "order": 3
+    },
+    {
+      "id": "gaming-innovation-group-gig",
+      "kind": "work",
+      "organisation": "Gaming Innovation Group (GiG)",
+      "title": "Product Designer",
+      "start": "2017",
+      "end": "2018",
+      "summary": "Worked across multiple consumer-facing casino platforms in a high-output, multi-brand environment, contributing to UI, brand, and exploratory UX across both live products and early-stage initiatives.",
+      "order": 4
+    },
+    {
+      "id": "gametech-ltd",
+      "kind": "work",
+      "organisation": "Gametech Ltd.",
+      "title": "Product Designer",
+      "start": "2015",
+      "end": "2017",
+      "summary": "Started as a junior designer and progressed to leading product design across three core web and mobile products, working directly with engineering to modernise interfaces and interaction patterns as the company scaled toward IPO.",
+      "order": 5
+    },
+    {
+      "id": "kings-college-london",
+      "kind": "education",
+      "organisation": "King's College London",
+      "title": "BA International Relations",
+      "start": "2010",
+      "end": "2014",
+      "summary": "EU Law and International Relations, Political theory, Philosophy, Environmental Risk, Global Governance, Spanish Cinema.\n\nRepresentative to student committee for European Studies and Spanish. KCL ThinkTank.",
+      "order": 6
+    },
+    {
+      "id": "universidad-complutense-de-madrid",
+      "kind": "education",
+      "organisation": "Universidad Complutense de Madrid",
+      "title": "ERASMUS",
+      "start": "2012",
+      "end": "2013",
+      "summary": "Poltical Sciences, Poltical Theory, Economics, Philosophy, International Relations, Basque & Catalan Nationalism.",
+      "order": 7
+    }
+  ]
 }
