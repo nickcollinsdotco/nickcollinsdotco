@@ -44,8 +44,7 @@ jobs:
       - run: npm run budgets
       - run: npx playwright install --with-deps chromium
       - run: npm run lighthouse
-      - name: End-to-end suite (enable after the suite lands)
-        if: ${{ false }}
+      - name: End-to-end suite
         run: npm run test:e2e
       - name: Upload site reports
         if: ${{ !cancelled() }}
@@ -56,4 +55,6 @@ jobs:
             apps/site/dist-report/budgets.json
             apps/site/dist-report/budgets.md
             apps/site/dist-report/lighthouse.json
+            apps/site/dist-report/e2e.json
+            apps/site/dist-report/e2e.md
           if-no-files-found: ignore
