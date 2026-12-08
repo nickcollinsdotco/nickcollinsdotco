@@ -2,7 +2,7 @@
 
 Updated 2026-12-08 · orchestrator: Fable 5.2
 
-## Now: Phase 1. Parity fix round running; preview waits on it and on your Cloudflare OK
+## Now: Phase 1. Parity fixes merged; final parity report running; preview waits on your Cloudflare OK
 
 Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Delegates branch from the tip at launch.
 
@@ -57,19 +57,19 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 - Site plumbing merged (PR #16, Sol): `_redirects` (62 rules; preview 42 × 307 and 18 × 308, production 60 × 308) and `_headers` (preview-wide `noindex`, CSP with hashes for the two inline scripts, no framing, long cache for fonts and built assets) generated at build; real 404 with a nearest-match link; sitemap index, RSS of case studies, `robots.txt` per environment, `security.txt`. 36 tests, budgets and e2e pass. `/playground` (D13) and the `instaslots` anchor (D15) are named exceptions that fail the build once resolved. See `PLUMBING.md`, `DEPLOY_PREVIEW.md`.
 - Parity fix 1: project cards have their status dot back (accent colour, as live).
 
+- Parity fix round merged (PR #18, Astra, plus two follow-ups of mine): 19 fixes checked against the live captures at three widths. Brand link colour, card pills and text, full card summaries on mobile, More Projects button, home sections in two columns, one-line side-project rows, history as disclosure cards, About heading, prose colour and section headings, Stack layout (icons still missing, Needs Nick 2h), case-study header at tablet, 404 panel with its two sentences. Suite green.
+
 ## In progress
 
 | Task | Owner | State |
 |---|---|---|
-| Parity fix round | Astra · medium | running (base `aa91a41`). 19 fixes from the parity review and my own pass over the capture pairs: brand link colour, card pills and text, full card summaries on mobile, home section layout, side-project rows, history as disclosure cards, About heading and prose colour, Stack tiles, case-study header at tablet, 404 panel and its two sentences |
-| Parity report | Terra · high | second pass (draft PR #17): 6 defects with evidence, 7 intended departures, 5 content-gap groups. Type, gutter and dark-theme audits not done. Not merging it: I rerun the capture and finish the report after the fix round |
+| Parity report | Terra · high | final pass running (base `761e9b7`, clean branch `rebuild/p1-parity-report`): recapture, rerun the comparison, verify the fixes, finish the type, layout, wrap and dark-theme audits. Replaces draft PR #17, which won't be merged |
 | D13 shapes | Sol · high | done, draft PR #8. Waiting on your yes |
 | Orbital v0 draft | Opus · high | done, reviewed. Waiting on your skim-approval (Needs Nick 0). Stays private until then |
 
 ## Next
 
-1. Review and merge the parity fix round.
-2. Recapture, rerun the comparison and finish the parity report for Gate A.
+1. Review and merge the final parity report; fix anything it still finds.
 3. On your D13 yes: merge PR #8, then migrate the playground (171 items, media per D10), labs and side projects.
 4. On your Orbital approval: the other four v0 drafts (Opus).
 5. The preview deploy on your OK, then Gate A.
