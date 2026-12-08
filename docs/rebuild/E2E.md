@@ -37,6 +37,8 @@ The self-test builds a tiny synthetic site with one planted defect per rule fami
 
 If `axe:color-contrast` reports dark text against white, give `html` or `body` an explicit `background`: axe cannot see the browser's dark canvas.
 
+Link heights follow font metrics, so touch results can differ by a few pixels between Windows and the Linux runner. CI is the reference: set targets with a minimum size rather than relying on line height.
+
 ## Known failures
 
 [`known-failures.json`](../../apps/site/tests/e2e/known-failures.json) holds `{ check, page, reason, owner }`. `check` is `<check>:<rule>`, `page` is a route or `*`.

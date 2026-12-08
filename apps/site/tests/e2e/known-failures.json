@@ -14,7 +14,7 @@
   {
     "check": "touch:target-size",
     "page": "*",
-    "reason": "The one-letter X link in the header is 12 px wide; the lab link in the Embed caption is 18 px tall.",
+    "reason": "The X link in the header is 12 px wide and the Embed caption link 18 px tall; with Linux font metrics the header, footer and list links are also 22 px tall.",
     "owner": "tokens and templates"
   },
   {
