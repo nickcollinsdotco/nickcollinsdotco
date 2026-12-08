@@ -189,7 +189,10 @@ async function capture(
     // tsx wraps named functions in `__name()`, which doesn't exist in the page.
     await context.addInitScript("globalThis.__name = (fn) => fn;");
     // The site's theme switcher persists here and overrides prefers-color-scheme.
-    await context.addInitScript((value) => localStorage.setItem("currentToggleState", value), theme);
+    await context.addInitScript((value) => {
+      localStorage.setItem("currentToggleState", value);
+      localStorage.setItem("theme", value);
+    }, theme);
     await context.route(BLOCKED, (route) => route.abort("blockedbyclient"));
     const page = await context.newPage();
     const pending = new Set<unknown>();
@@ -253,7 +256,12 @@ async function capture(
       ...(result.truncated ? { clip: { x: 0, y: 0, width, height: MAX_HEIGHT } } : {}),
     });
 
-    const body = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const body = await page.evaluate(() => {
+      const colour = getComputedStyle(document.body).backgroundColor;
+      return colour === "rgba(0, 0, 0, 0)"
+        ? getComputedStyle(document.documentElement).backgroundColor
+        : colour;
+    });
     const sampled = edgeLuminance(full);
     result.background = { body, sampledLuminance: Number(sampled.toFixed(3)) };
     assertTheme(theme, body, sampled);
