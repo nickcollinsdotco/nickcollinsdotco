@@ -3,6 +3,7 @@
   padding-block: var(--space-5xl) var(--space-3xl);
   overflow-wrap: anywhere;
 }
+#main > .case-study { padding-inline: var(--space-gutter); }
 .study-status {
   display: inline-flex;
   align-items: center;
@@ -50,13 +51,16 @@
 }
 .case-study :is(aside dl, .token-strip) { display: flex; flex-wrap: wrap; gap: var(--space-l); }
 .case-study :is(aside, .token-strip) dt { margin-block-end: var(--space-xs); }
-.case-study summary { min-block-size: var(--space-l); }
+.case-study summary { display: list-item; min-block-size: var(--space-l); }
 .case-study summary::marker { color: var(--color-accent); }
 .case-study [data-lab] a { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
 .case-study [data-lab] p { margin: 0; color: var(--color-text-secondary); }
 .case-study > nav { display: flex; flex-wrap: wrap; gap: var(--space-xl); }
 .case-study nav a { display: grid; align-content: center; min-block-size: var(--space-l); margin: 0; }
 .case-study nav small { font-size: var(--font-size-label-s); color: var(--color-text-secondary); }
+@media (max-width: 699px) {
+  .case-study { padding-block-start: calc(var(--space-5xl) - var(--space-3xl)); }
+}
 @media (min-width: 700px) {
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery > :last-child:nth-child(odd) { grid-column: 1 / -1; }
