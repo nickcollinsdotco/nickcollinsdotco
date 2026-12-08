@@ -52,13 +52,15 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 
 | Task | Owner | State |
 |---|---|---|
+| Templates A: shell, home, projects index, about, contact, stack, 404 | Astra · medium | running (base `b7ba0bd`). Fidelity against the Framer screenshots, tokens only, one tiny theme-toggle script |
+| Templates B: case-study page and the nine MDX blocks | Astra · medium | running (base `b7ba0bd`). No JavaScript |
 | D13 shapes | Sol · high | done, draft PR #8. Waiting on your yes |
 | Orbital v0 draft | Opus · high | done, reviewed. Waiting on your skim-approval (Needs Nick 0). Stays private until then |
 
 ## Next
 
-1. Review and merge the four PRs as they land.
-2. Then, once the projects migration merges: templates per route against the tokens (Astra); redirects, canonical host, OG and meta, RSS, the real 404, `security.txt`, analytics.
+1. Review and merge the two template PRs.
+2. Then: redirects, canonical host, OG and meta, RSS, the real 404, `security.txt`, analytics.
 3. On your D13 yes: merge PR #8, then migrate the playground (171 items, media per D10), labs and side projects.
 4. On your Orbital approval: the other four v0 drafts (Opus).
 5. Parity QA (Terra), then the preview and Gate A.
