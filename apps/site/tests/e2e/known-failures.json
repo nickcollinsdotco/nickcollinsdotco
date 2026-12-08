@@ -16,11 +16,5 @@
     "page": "*",
     "reason": "The X link in the header is 12 px wide and the Embed caption link 18 px tall; with Linux font metrics the header, footer and list links are also 22 px tall.",
     "owner": "tokens and templates"
-  },
-  {
-    "check": "axe:heading-order",
-    "page": "/projects/orbital",
-    "reason": "The fixture MDX jumps from h2 to h4 inside SkimDeep.",
-    "owner": "content"
   }
 ]

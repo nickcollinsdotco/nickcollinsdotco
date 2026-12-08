@@ -3,15 +3,20 @@ title: Orbital
 kind: case-study
 study: overview
 draft: v0
-status: wip
-featured: false
-visibility: unlisted
+status: shipped
+featured: true
+visibility: public
 order: 1
 timeline:
   start: 2023-Q4
   end: 2026-Q1
 client: Armstrong Operations
-role: Embedded design owner
+role: >-
+  Designer embedded within an engineering-led team, responsible for UX strategy,
+  system architecture, and interaction models across the platform. Worked
+  closely with engineers, the CTO and other product stakeholders to resolve
+  constraints, align on data models, and ensure design decisions translated
+  reliably into production.
 platform: Desktop Web
 category: Product Design
 tags:
@@ -21,49 +26,55 @@ summary: >-
   In-house backend platform for operating and automating multi-brand casino
   businesses at scale.
 thumbnail:
-  src: /src/content/projects/orbital/thumbnail/src.png
-  alt: Orbital Market config
+  src: /src/content/projects/orbital/thumbnail/src.webp
+  alt: Orbital CMS entry list
 links: []
 seo: {}
 ---
-Fixture copy for the editor round trip. Not the case study.
+Orbital is an in-house backend platform built to run and automate complex, multi-brand casino operations, centralising users, wallets, payments, transactions, CRM, localisation, licensing, and promotional logic into a single operational core.
 
-<Rail role="Embedded design owner" timeline="2023-Q4 to 2026-Q1" stats={[{"value":"3","label":"Fixture gallery images"}]} />
+The system is organised around a set of core domains, including a rule engine, CMS, market configuration and localisation management, game orchestration driven by jurisdictional and regulatory rules, routing logic, user and permission management, and personalised operational dashboards.
 
-<Decision title="Fixture decision" choice="Use three gallery images.">
-  <SkimDeep summary="Read the fixture detail">
-    #### Context
+**I was the design owner for the platform, accountable for defining a scalable UX and system foundation that could support multiple brands, markets, and regulatory environments without hard-coded or market-specific implementations.**
 
-    This section exercises the editor.
+## Challenge
 
-    #### Options
+Orbital needed to support a wide range of products, brands, and regulatory requirements without becoming increasingly rigid or fragile over time. The risk was not scale itself, but the accumulation of ad-hoc solutions that would undermine clarity and changeability.
 
-    The fixture uses a gallery and a standalone figure.
+The challenge was to design a system that could absorb variation without exposing complexity or increasing delivery cost.
 
-    #### Evidence
+## Objectives
 
-    <Gallery>
-      <Figure src="/src/content/projects/orbital/entry-list.png" alt="Orbital CMS entry list" caption="CMS entry list showing bulk content management with market defaults and inherited fields applied at scale, enabling fast localisation and controlled publishing." />
+Design a flexible CMS and configuration foundation that balanced power with clarity.
 
-      <Figure src="/src/content/projects/orbital/thumbnail/src.png" alt="Orbital Market config" caption="Market configuration interface for defining countries, regions, languages, and currencies, with inherited fields cascading across entries to ensure consistent localisation and behaviour." />
+The system needed to be:
 
-      <Figure src="/src/content/projects/orbital/field-editor.png" alt="Orbital CMS editor" caption="CMS field editor view." />
-    </Gallery>
-  </SkimDeep>
-</Decision>
+* Intuitive for non-technical users
+* Composable at a structural level,
+* Resilient to new brands, markets, and workflows.
 
-<SkimDeep summary="Read the standalone figure">
-  ## Fixture figure
+  Design decisions prioritised long-term scalability and coherence over short-term optimisation.
 
-  This figure also appears in the gallery.
+## Approach
 
-  <Figure src="/src/content/projects/orbital/field-editor.png" alt="Orbital CMS editor" caption="CMS field editor view." />
-</SkimDeep>
+Design was developed directly within the frontend delivery process.
 
-<TokenStrip tokens={[{"name":"Fixture token","value":"example"}]} />
+Embedded in the frontend team, I participated in daily standups and planning, working alongside engineers as features moved from concept through implementation.
 
-<Compare before="/src/content/projects/orbital/entry-list.png" beforeAlt="Orbital CMS entry list" after="/src/content/projects/orbital/field-editor.png" afterAlt="Orbital CMS editor" />
+We formed a dedicated design and engineering task group to align on patterns, documentation, and workflows. This included producing code-aware specifications, shared documentation, and automation-friendly design assets that reduced friction between design intent and implementation.
 
-<Video src="https://framerusercontent.com/assets/ZGaahBBbFzJ0UYYyAHSgT2gAVXo.mp4" poster="/src/content/projects/orbital/thumbnail/src.png" caption="Steelhat Studio thumbnail video used as a fixture." />
+The approach prioritised alignment at the system level rather than handoff, ensuring design and code evolved together.
 
-<Embed lab="fixture-lab" />
+## Results
+
+Orbital was deployed internally as a modular, scalable platform capable of supporting diverse use cases without fragmentation.
+
+Design patterns and configuration models translated consistently into production, reducing rework and enabling teams to evolve the platform with confidence as complexity increased.
+
+<Figure src="/src/content/projects/orbital/thumbnail/src.webp" alt="Orbital CMS entry list" caption="CMS entry list showing bulk content management with market defaults and inherited fields applied at scale, enabling fast localisation and controlled publishing." />
+
+<Figure src="/src/content/projects/orbital/image-2.webp" alt="Orbital Rule builder" caption="Logic-based rule builder for event triggering and audience segmentation." />
+
+<Figure src="/src/content/projects/orbital/image-6.webp" alt="Orbital Market config" caption="Market configuration interface for defining countries, regions, languages, and currencies, with inherited fields cascading across entries to ensure consistent localisation and behaviour." />
+
+<Figure src="/src/content/projects/orbital/image-7.webp" alt="Orbital CMS editor" caption="CMS field editor view." />

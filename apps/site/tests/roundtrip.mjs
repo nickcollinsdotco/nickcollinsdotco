@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { copyFile, mkdir, readFile, rm, rmdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, readdir, rm, rmdir, writeFile } from "node:fs/promises";
 import net from "node:net";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 import { chromium } from "playwright";
-import { astro, build, built, content, git, site } from "./support.mjs";
+import { astro, build, built, content, git, pathsFrom, site } from "./support.mjs";
 
 const orbitalFile = "projects/orbital/index.mdx";
 const cardFile = "projects/steelhat-studio/index.mdx";
@@ -13,7 +13,8 @@ const labFile = "labs/fixture-lab/index.mdx";
 const labPoster = "labs/fixture-lab/poster/src.png";
 const uploadFile = "projects/orbital/roundtrip-upload.png";
 const editorImage = "projects/orbital/field-editor.png";
-const baseline = await readFile(join(content, orbitalFile), "utf8");
+const fixtures = join(site, "tests/fixtures");
+const baseline = await readFile(join(fixtures, orbitalFile), "utf8");
 const fixtureCard = join(content, "projects/steelhat-studio/thumbnail/src.png");
 const projectUrl = "collection/projects/item/orbital";
 const contentGitPath = (file) => `src/content/${file}`;
@@ -80,7 +81,6 @@ async function restoreAfter(files, check) {
       else await rm(path, { force: true });
     }
   }
-  await clean();
 }
 
 function button(scope, name) {
@@ -125,7 +125,10 @@ async function save(page) {
 }
 
 async function assertDiff(file, expected) {
-  const diff = await git("diff", "--no-ext-diff", "-U0", "--", contentGitPath(file));
+  const diff = await git("diff", "--no-index", "--no-ext-diff", "-U0", "--", join(fixtures, file), join(content, file)).catch((error) => {
+    if (error.code === 1) return error.stdout;
+    throw error;
+  });
   const lines = diff.split("\n").filter((line) => /^[+-](?![+-])/.test(line));
   assert.deepEqual(lines, expected, diff);
   console.log(lines.join("\n"));
@@ -174,17 +177,10 @@ async function items(file) {
   return JSON.parse(await readFile(join(content, file), "utf8")).items;
 }
 
-async function orbitalChecks(page) {
-  const gallery = editorBlock(page, "Gallery");
-  const entryCaption = "CMS entry list showing bulk content management with market defaults and inherited fields applied at scale, enabling fast localisation and controlled publishing.";
-  const editorCaption = "CMS field editor view.";
-  await build();
-  const initialHtml = await built("projects/orbital.html");
-  const initialGallery = galleryCaptions(initialHtml);
-
+async function noOpChecks(page) {
+  const slugs = (await readdir(join(content, "projects"))).sort();
   for (const [path, file] of [
-    [projectUrl, orbitalFile],
-    ["collection/projects/item/steelhat-studio", cardFile],
+    ...slugs.map((slug) => [`collection/projects/item/${slug}`, `projects/${slug}/index.mdx`]),
     ["singleton/site", "site.json"],
   ]) {
     await restoreAfter([file], async () => {
@@ -198,7 +194,8 @@ async function orbitalChecks(page) {
         return new DOMParser().parseFromString(html, "text/html").querySelector("pre").dataset.keystaticEntry;
       });
       const { files } = JSON.parse(encoded);
-      assert.deepEqual(Buffer.from(Object.values(files)[0], "base64url"), expected);
+      const serialised = Buffer.from(Object.values(files)[0], "base64url");
+      assert.equal(serialised.toString(), expected.toString(), file);
       await button(page, "Save").click();
       await page.getByText("Unsaved", { exact: true }).waitFor({ state: "hidden" });
       assert.deepEqual(await readFile(join(content, file)), expected);
@@ -206,6 +203,27 @@ async function orbitalChecks(page) {
     });
     console.log(`No-op save after tracked checkout: ${file}`);
   }
+
+}
+
+async function withFixtures(check) {
+  const files = (await pathsFrom(fixtures)).map((path) => relative(fixtures, path));
+  await restoreAfter(files, async () => {
+    for (const file of files) {
+      await mkdir(dirname(join(content, file)), { recursive: true });
+      await copyFile(join(fixtures, file), join(content, file));
+    }
+    await check();
+  });
+}
+
+async function orbitalChecks(page) {
+  const gallery = editorBlock(page, "Gallery");
+  const entryCaption = "CMS entry list showing bulk content management with market defaults and inherited fields applied at scale, enabling fast localisation and controlled publishing.";
+  const editorCaption = "CMS field editor view.";
+  await build();
+  const initialHtml = await built("projects/orbital.html");
+  const initialGallery = galleryCaptions(initialHtml);
 
   await restoreAfter([orbitalFile], async () => {
     const caption = "Gallery caption edited in the fixture.";
@@ -299,15 +317,23 @@ async function orbitalChecks(page) {
     await open(page, projectUrl);
     const labels = gallery.getByText("Figure", { exact: true });
     await gallery.scrollIntoViewIfNeeded();
-    await labels.first().click();
-    const start = await labels.first().boundingBox();
-    const end = await labels.last().boundingBox();
-    assert.ok(start && end);
-    await page.mouse.move(start.x + 35, start.y + start.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(start.x + 35, start.y + start.height / 2 + 12, { steps: 4 });
-    await page.mouse.move(end.x + 35, end.y + end.height - 2, { steps: 12 });
-    await page.mouse.up();
+    const unsaved = page.getByText("Unsaved", { exact: true });
+    for (let attempt = 0; attempt < 3 && !await unsaved.isVisible(); attempt++) {
+      await labels.first().click();
+      const start = await labels.first().boundingBox();
+      const end = await labels.last().boundingBox();
+      const x = start.x + 35;
+      await page.mouse.move(x, start.y + start.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(x, start.y + start.height / 2 + 12, { steps: 4 });
+      const dropY = end.y + end.height - 2 + attempt * 5;
+      await page.mouse.move(x, dropY, { steps: 12 });
+      await page.mouse.move(x + 1, dropY);
+      await page.mouse.up();
+      await unsaved.waitFor({ timeout: 1500 }).catch((error) => {
+        if (error.name !== "TimeoutError") throw error;
+      });
+    }
     await save(page);
     const edited = await readFile(join(content, orbitalFile), "utf8");
     const pattern = /(?<=<Gallery>\n)[\s\S]*?(?=    <\/Gallery>)/;
@@ -320,7 +346,7 @@ async function orbitalChecks(page) {
     const rendered = galleryCaptions(await built("projects/orbital.html"));
     assert.ok(rendered.indexOf(entryCaption) > 0 && rendered.includes(editorCaption));
     assert.deepEqual(rendered, after.map((line) => line.match(/caption="([^"]*)"/)[1]));
-    console.log(await git("diff", "-U0", "--", contentGitPath(orbitalFile)));
+
   });
 }
 
@@ -389,9 +415,12 @@ try {
     navigator.clipboard.write = async (items) => { window.roundtripClipboard = items; };
   });
   page.setDefaultTimeout(10000);
-  await orbitalChecks(page);
-  await stackChecks(page);
-  await compareCheck(await browser.newPage());
+  await noOpChecks(page);
+  await withFixtures(async () => {
+    await orbitalChecks(page);
+    await stackChecks(page);
+    await compareCheck(await browser.newPage());
+  });
   await clean();
   console.log("Orbital round trip passed. Content tree is clean.");
 } finally {

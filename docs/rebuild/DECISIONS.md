@@ -4,6 +4,9 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D15 · Nick: keep all nine flagged project images (2026-12-08)
+An independent review of the 58 images in the projects migration flagged nine that show a person's name or an "internal" label, and one with ID-document thumbnails too small to read. Nick's answer: keep them all. PR #12 merged as it was. The 12 screenshots the importer itself withheld, and the `instaslots` card, stay out until Nick supplies cleared versions or says otherwise. The per-image list stays private.
+
 ### D14 · Muted text is 57% in light mode, not Framer's 50% (Nick can veto)
 Framer's muted text is the text colour at 50% in both themes. In light mode that is 3.98:1 on white, which fails WCAG AA for small text such as nav links, and the quality bar is zero axe violations. Light mode is now 57% (5.10:1 on white, 4.62 on the footer panel, 4.81 on fills). Dark stays at 50% (5.28:1). It is the smallest change that passes and is one line in `tokens.css`. The alternative is to keep 50% and allow muted only on large text, which changes the nav instead. Opus's other four token questions are taste calls and wait for Gate A (`TOKENS.md`, last section).
 
