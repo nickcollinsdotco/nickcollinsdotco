@@ -10,7 +10,7 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). The 
 
 0. **Orbital v0: skim-approve.** Private at `MIGRATE_OUT/v0/orbital/` (`orbital.mdx`, `approval-note.md`). Skim path about 210 words, full page about 790. No metrics, because the sources have none. Five one-word answers needed: status (shipped / wip); role title (owner / lead); publish "150+ tools", which appears only in the hidden drafts (yes / no); thumbnail shows a colleague's name (keep / redact / swap); team (counts / as is). The player shown in `Image 3` is a placeholder persona with an `example.com` address, so I've treated it as demo data. The note also lists 18 inferred sentences to confirm, 2 of them low confidence. Approval unblocks the other four drafts and, after Gate A, the bake-off.
 0b. **Schema: approve three reshaped fields (D13).** The first Keystatic round trip failed: the editor can't open or save the three either/or shapes (side projects, lab entry, playground media). My fix removes the either/or instead of changing editor: lab entry becomes `{ type, target }`; playground media becomes `{ src, video? }`; side projects split into a public file and a masked file that has no field able to hold a name or description. Nothing about projects or case studies changes. Yes / no? **Proven: all three round-trip in Keystatic (draft PR #8), and a 171-row playground file loads in 3.2 s and saves a one-row edit in 0.6 s.** It merges only on your yes. Playground, labs and side-project migration wait on it.
-0a. **Merges into `rebuild/integration`: say if you want them held.** Your global rules say nothing is merged without your go. The kickoff has delegates open PRs into the integration branch and leaves integration to me, so I've read the kickoff as that go and merged PRs #3 to #7 and #9 after review. Nothing goes to `main`. Reply "hold merges" and each one waits for your OK instead.
+0a. **Merges into `rebuild/integration`: say if you want them held.** Your global rules say nothing is merged without your go. The kickoff has delegates open PRs into the integration branch and leaves integration to me, so I've read the kickoff as that go and merged PRs #3 to #7, #9 and #10 after review. Nothing goes to `main`. Reply "hold merges" and each one waits for your OK instead.
 1. **Stealth policy: confirm in the orchestrator thread.** Another thread relayed an answer on your behalf: only the product and its description are secret, names can ship, relax the guard to descriptions only, home captures can be published. That reverses PLAN.md's Privacy rule and can't be undone once pushed, so I haven't acted on a relay. Reply "confirmed" here and I apply it (D9). Until then the guard blocks names and descriptions and the home captures stay private.
 2. **Codename order** S1–S3 (D7). Confirm or reorder.
 2b. **Playground keep list.** Open `MIGRATE_OUT/contact-sheet/index.html`, untick what should be archived, download `keep-list.json` into `MIGRATE_OUT/contact-sheet/`. Not urgent: everything public is kept through Gate A.
@@ -40,13 +40,14 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). The 
 - Live capture done: 90 of 90, 0 failed, both themes asserted. 14 routes exported to `docs/rebuild/parity/framer/` (168 WebP, 26 MB; see its `index.md`). The home page's 12 captures stay private pending the stealth decision. `/playground` is cut at 20,000 px.
 - **Scaffold and the Orbital round trip merged (PR #7, Sol): PASS.** Astro 7.4.14 static, Keystatic in dev only, four pages, 0 bytes of JavaScript. Orbital, a card and the site settings save byte-identical through Keystatic; caption, upload, poster, lab reference and reorder edits each give a minimal diff. I reran check, build, tests and the Playwright round trip from a clean checkout: all pass. All nine MDX blocks have a saved form, and the three shapes the Orbital v0 draft uses open and save unchanged. D12 settings applied. One schema change: an empty timeline object reads as unset. See `ROUNDTRIP.md`.
 - Pages migration merged (PR #9, Astra): About, Contact and Stack copy, 5 jobs and 2 education entries, 42 tools, site settings with 4 profile links. All six files save byte-identical through Keystatic. Forms, the booking link and the CV share links are dropped. See `MIGRATION_PAGES.md`.
+- CI and budgets merged (PR #10, Sol): GitHub Actions on every PR touching the site, about 2 minutes, no secrets, read-only permissions, actions pinned by SHA. Fails on JS over 30 KB (standard) or 50 KB (case study, playground) Brotli, third-party scripts, images without alt, videos without a poster, and any `/s/`, `/keystatic`, `/studio` or `/bakeoff` path in the build. Lighthouse median of 3: home LCP 0.75 s, Orbital 1.13 s, CLS 0. See `CI.md`.
 - Screenshot harness merged (PR #3, Sonnet): `scripts/parity/` with capture, compare and a gated public export. Theme switching asserted per capture. Sample captures reviewed.
 
 ## In progress
 
 | Task | Owner | State |
 |---|---|---|
-| CI + budgets | Sol · high | running (base `786a807`). Workflow, JS byte budgets per route, Lighthouse median of 3 |
+| End-to-end suite | Sonnet · medium | running (base `048b894`). Smoke, axe in both themes, keyboard, touch targets, offline link check, driven by whatever is built |
 | Tokens v1 | Opus · high | running. Framer's styles reduced to about 20 semantic tokens, both themes, fonts, contrast report |
 | Migrate projects | Astra · medium | running. 21 cards and 5 case studies by script. Case-study bodies are the live pages' own copy, moved as-is. Team names dropped; every image checked for names before it's committed |
 | D13 shapes | Sol · high | done, draft PR #8. Waiting on your yes |
@@ -55,7 +56,7 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). The 
 ## Next
 
 1. Review and merge the four PRs as they land.
-2. Then: Playwright, axe and link check (Sonnet); templates per route against the tokens (Astra); redirects, canonical host, OG and meta, RSS, the real 404, `security.txt`, analytics.
+2. Then: templates per route against the tokens (Astra); redirects, canonical host, OG and meta, RSS, the real 404, `security.txt`, analytics.
 3. On your D13 yes: merge PR #8, then migrate the playground (171 items, media per D10), labs and side projects.
 4. On your Orbital approval: the other four v0 drafts (Opus).
 5. Parity QA (Terra), then the preview and Gate A.
@@ -83,4 +84,4 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
 | Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 4 Astra completed (component dump, export, assets, redirect draft); 1 Sol completed (redirect review); 1 Astra completed (redirect fixes); 1 Opus completed (Orbital v0); 1 lookup subagent (~177k tokens) | |
-| Phase 1 | 2 Sol completed (scaffold run 1: FAIL at the gate, report only; run 2: PASS, PRs #7 and #8); running: 1 Sol (CI), 1 Opus (tokens), 1 Astra (projects migration); 1 Astra completed (pages migration, PR #9) | |
+| Phase 1 | 2 Sol completed (scaffold run 1: FAIL at the gate, report only; run 2: PASS, PRs #7 and #8); 1 Sol completed (CI, PR #10); 1 Astra completed (pages migration, PR #9); running: 1 Opus (tokens), 1 Astra (projects migration), 1 Sonnet (end-to-end suite) | |
