@@ -1,0 +1,20 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Layout from "../components/Layout.astro";
+import HistoryHeading from "../components/HistoryHeading.astro";
+import { blocks } from "../components/blocks";
+export async function getStaticPaths() {
+  return (await getCollection("pages")).map(page => ({ params: { page: page.id }, props: { page } }));
+}
+interface Props { page: CollectionEntry<"pages"> }
+const { page } = Astro.props;
+const { data, id } = page;
+const { Content } = await render(page);
+const tools = id === "stack" ? (await getCollection("stack")).sort((a,b) => a.data.order - b.data.order) : [];
+---
+<Layout title={data.seo?.title ?? data.title} description={data.seo?.description ?? data.summary}>
+  <article class:list={["body-page", id]}>
+    <Content components={id === "about" ? { ...blocks, h2: HistoryHeading } : blocks} />
+    {id === "stack" && <ul class="tools">{tools.map(({ data }) => <li><strong>{data.name}</strong><span>{data.note}</span></li>)}</ul>}
+  </article>
+</Layout>

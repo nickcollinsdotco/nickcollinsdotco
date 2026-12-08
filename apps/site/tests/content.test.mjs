@@ -31,7 +31,7 @@ function frozenSlugs(source, constant) {
   }));
 }
 
-test("all content builds under Zod with frozen slugs, canonical pages and zero JavaScript", async () => {
+test("all content builds under Zod with frozen slugs, canonical pages and only the theme script", async () => {
   await build();
   const schema = ts.createSourceFile("schema.ts", await readFile(join(content, "schema.ts"), "utf8"), ts.ScriptTarget.Latest);
   const caseStudies = frozenSlugs(schema, "CASE_STUDY_SLUGS");
@@ -49,18 +49,27 @@ test("all content builds under Zod with frozen slugs, canonical pages and zero J
   const output = join(site, "dist");
   const dist = (await pathsFrom(output)).map((path) => relative(output, path).replaceAll("\\", "/"));
   const htmlFiles = dist.filter((path) => path.endsWith(".html"));
-  for (const path of ["index.html", "projects.html", "projects/orbital.html", "404.html"]) {
+  for (const path of ["index.html", "projects.html", "projects/orbital.html", "about.html", "stack.html", "contact.html", "404.html"]) {
     assert.ok(htmlFiles.includes(path), `Missing ${path}`);
   }
   assert.ok(dist.every((path) => !/(?:^|\/)(?:keystatic|api)(?:\/|\.|$)|\.(?:mjs|js)$/.test(path)));
+  let themeScript;
   for (const path of htmlFiles) {
     const html = await built(path);
-    assert.doesNotMatch(html, /<script\b|<astro-island\b|(?:href|src)="[^"]*\.(?:m?js)(?:[?"#])/i);
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    assert.equal(scripts.length, 1, path);
+    const [, attributes, source] = scripts[0];
+    assert.match(attributes, /id="theme-choice"/);
+    assert.doesNotMatch(attributes, /\bsrc=/);
+    assert.ok(Buffer.byteLength(source) < 2000, path);
+    themeScript ??= source;
+    assert.equal(source, themeScript, path);
+    assert.doesNotMatch(html, /\son\w+=|<astro-island\b|(?:href|src)="[^"]*\.(?:m?js)(?:[?"#])/i);
     assert.match(html, /rel="canonical" href="https:\/\/www\.nickcollins\.co\//);
   }
   const home = await built("index.html");
-  assert.match(home, /<li>████<\/li>/);
-  assert.doesNotMatch(home.match(/<section>\s*<h2>Side projects<\/h2>[\s\S]*?<\/section>/)[0], /s1|stealth|redacted/i);
+  assert.match(home, /<td colspan="2">████<\/td>/);
+  assert.doesNotMatch(home.match(/<table aria-label="Side projects">[\s\S]*?<\/table>/)[0], /s1|stealth|redacted/i);
   const listing = await built("projects.html");
   for (const card of cards) {
     assert.equal(listing.includes(`id="${card}"`), !Object.hasOwn(held, card), card);
@@ -69,7 +78,7 @@ test("all content builds under Zod with frozen slugs, canonical pages and zero J
     [...caseStudies].map((slug) => `projects/${slug}.html`).sort());
   let total = 0;
   for (const path of dist) total += (await stat(join(output, path))).size;
-  console.log(`Build: ${total} bytes, ${htmlFiles.length} HTML files, 0 JavaScript bytes`);
+  console.log(`Build: ${total} bytes, ${htmlFiles.length} HTML files, ${Buffer.byteLength(themeScript)} inline JavaScript bytes per page`);
 });
 
 test("Orbital import is byte-identical across runs", async () => {

@@ -1,50 +1,88 @@
 ---
 import { siteSettings } from "../content/site-data";
+import defaultImage from "../content/projects/orbital/thumbnail/src.webp";
 import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
+import "../styles/shell.css";
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  image?: string;
 }
-
-const { title, description, noindex = false } = Astro.props;
 const site = await siteSettings();
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description = site.description, noindex, image = defaultImage.src } = Astro.props;
+const path = Astro.url.pathname.replace(/(?:\/index)?\.html$|\/$/, "") || "/";
+const canonical = new URL(path, Astro.site);
+const pageTitle = `${title} · ${site.name}`;
+const links = [
+  ["Home", "/"], ["Projects", "/projects"], ["About", "/about"], ["Stack", "/stack"], ["Contact", "/contact"]
+];
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="white" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="black" />
+    <script is:inline id="theme-choice">
+      (() => {
+        const root = document.documentElement;
+        try {
+          const saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+        } catch {}
+        function chromeColour() {
+          document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+            if (root.dataset.theme) meta.content = root.dataset.theme === 'dark' ? 'black' : 'white';
+          });
+        }
+        chromeColour();
+        root.dataset.toggle = '';
+        document.addEventListener('click', event => {
+          if (!event.target.closest('#theme')) return;
+          const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          root.dataset.theme = dark ? 'light' : 'dark';
+          chromeColour();
+          try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        });
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" />
     <link rel="preload" href="/fonts/open-sauce-sans/open-sauce-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/open-sauce-sans/open-sauce-sans-500-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <title>{title} · {site.name}</title>
-    <meta name="description" content={description ?? site.description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {(noindex || import.meta.env.PUBLIC_NOINDEX === "true") && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {Object.entries({ title: pageTitle, description, image: new URL(image, Astro.site).href }).map(([key, value]) => (
+      <><meta property={`og:${key}`} content={value} /><meta name={`twitter:${key}`} content={value} /></>
+    ))}
   </head>
   <body>
-    <header>
-      <nav aria-label="Main">
-        <a href="/">{site.name}</a>
-        <a href="/projects">Projects</a>
-        {site.links.map(({ href, label }) => <a href={href}>{label}</a>)}
-      </nav>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/" aria-current={path === "/" ? "page" : undefined}><span class="mark" aria-hidden="true">◔ ◡ ◔</span>{site.name}<span class="role">{site.headline}</span></a>
+      <nav class="wide-nav" aria-label="Main">{links.map(([label, url]) => <a href={url} aria-current={path === url ? "page" : undefined}>{label}</a>)}</nav>
+      <button id="theme" type="button" aria-label="Switch colour theme">◐</button>
+      <details class="menu"><summary>Menu</summary><nav aria-label="Main">{links.map(([label, url]) => <a href={url} aria-current={path === url ? "page" : undefined}>{label}</a>)}</nav></details>
     </header>
-    <main><slot /></main>
-    <footer>
-      <p>{site.availability}</p>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="foot-grid">
+        <div class="profiles">{site.links.map(({ href, label }) => <a href={href}>{label}</a>)}</div>
+        <div><h2>Let's talk.</h2><a class="foot-email" href={`mailto:${site.email}`}>{site.email} ↗</a><p>{site.availability}</p>
+          <nav aria-label="Footer">{links.slice(1).map(([label, url]) => <a href={url} aria-current={path === url ? "page" : undefined}>{label}</a>)}</nav>
+        </div>
+      </div>
+      <div class="foot-base"><span>{site.name}</span><a href="#top">Back to top ↑</a></div>
     </footer>
   </body>
 </html>
-<style is:global>
-  body { max-inline-size: 70rem; margin-inline: auto; padding-inline: 1rem; overflow-wrap: anywhere; }
-  img, video { max-inline-size: 100%; block-size: auto; }
-  figure { margin-inline: 0; }
-  nav a + a { margin-inline-start: .5em; }
-</style>
