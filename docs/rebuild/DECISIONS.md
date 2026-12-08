@@ -1,0 +1,31 @@
+# Decisions and disagreements
+
+Newest first. Anything touching hosting, the lab, the schema, privacy or stealth content is marked **ASK** and waits for Nick. Everything else is logged and work continues.
+
+## 2026-12-08
+
+### D7 · Stealth codenames assigned in home-table order
+S1, S2, S3 follow the order of the stealth rows in the home page's side-projects table. The map lives in `MIGRATE_OUT/stealth-map.json` until the private repo exists. **ASK:** Nick confirms or reorders.
+
+### D6 · Stealth guard: local hooks, patterns outside the repo
+`scripts/check-stealth.mjs` plus `.githooks/pre-commit` and `pre-push`. Patterns are read from `MIGRATE_OUT/stealth-names.txt`, so no name, hash or hint lives in Git or CI. The hooks also block pushes to `main` and anything that isn't a named branch. `core.hooksPath=.githooks` is set in the shared repo config, so it applies to every worktree. Nick's main checkout has no `.githooks/` yet, so it runs no hooks there, same as before. Undo with `git config --unset core.hooksPath`. The orchestrator also runs `--range` on every PR before merging. CI skips the check by design: it can't hold the patterns.
+
+### D5 · Hosting: Workers Static Assets, not Pages
+Cloudflare's Pages docs (modified 2026-11-28) say: "For new static sites and full-stack applications, start with Cloudflare Workers." An assets-only Worker has no script, so requests are free and unbilled. Consequences:
+- No Astro adapter. `wrangler.jsonc` with `assets.directory = ./dist` and `not_found_handling = "404-page"` (a real 404 status).
+- `_redirects` (2,000 static + 100 dynamic) covers the redirect map, including `/invoice` to the external host. It can't match on hostname, so **apex → www stays a Cloudflare redirect rule**, set at cutover with Nick's OK.
+- 25 MiB per-file limit: video can't ship in `dist`. It goes to R2, as planned.
+- Preview URLs are public by default, so every non-production hostname sends `X-Robots-Tag: noindex`.
+- `html_handling` is pinned explicitly once the redirect map shows which trailing-slash form Framer serves.
+
+### D4 · Framer access is the CLI, not the MCP
+There's no Framer MCP in this environment and T3 gives delegates no MCP servers. `npx @framer/agent` works and is already authenticated: the probe read one Projects row (121 fields, 30 items) and one code-component source. PLAN.md's "MCP `api.files.read`" means `framer.getCodeFiles()` through the CLI. Read-only use only. Framer shows 15 code files, including `CMS_Video.tsx`, which PLAN.md doesn't list.
+
+### D3 · LCP gate is lab-measured
+"LCP ≤ 1.5 s median of 3 on a named mobile profile" is run as Lighthouse with simulated mobile throttling against the built site, median of 3 runs. Compressed JS bytes stay the hard, deterministic gate. Field data can't gate a PR.
+
+### D2 · Migration is a script; shards review it
+`scripts/migrate` turns the export into MDX and JSON deterministically and can be rerun. The per-slug shards review and fix that output; they don't hand-type content. This keeps the one-owner-per-file rule and removes a way for fields to be invented.
+
+### D1 · Cards have no page, so their old URLs redirect
+About 25 live `/projects/:slug` URLs become cards. Default disposition: 308 to `/projects#<slug>`. Listed per URL in the redirect map and confirmed at Gate A. **Schema-adjacent: Nick confirms at Gate A.**

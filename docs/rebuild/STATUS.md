@@ -1,0 +1,58 @@
+# Rebuild status
+
+Updated 2026-12-08 · orchestrator: Fable 5.2
+
+## Now: Phase 0, capture
+
+Base SHA for Phase 0 delegates: see the latest "Preflight" commit on `rebuild/integration` (recorded below once pushed).
+
+## Needs Nick
+
+1. **Privacy finding (stealth).** Details are in the chat thread and in `MIGRATE_OUT/PRIVATE_NOTES.md`, not here. Needs a decision before Gate A.
+2. **Codename order** S1–S3 (D7). Confirm or reorder.
+3. **Cloudflare preview project.** OK to create one Worker on `workers.dev` for the Gate A preview? Needs an API token; I'll ask through the secure card when it's time.
+4. **Zone export** from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`. Not urgent; required before the cutover plan. Mail notes are in `MIGRATE_OUT/PRIVATE_NOTES.md`.
+
+## Done
+
+- Preflight: `rebuild/integration` worktree from `origin/main` (`86c21dd`). Docs, glossary and ignore rules committed. Main checkout and `workbench/` edits untouched.
+- Stealth guard: hooks on commit and push; patterns live outside the repo (D6).
+- Framer probe: passed through the CLI (D4).
+- DNS and mail recorded read-only → `DNS.md`.
+- Hosting: Workers Static Assets (D5).
+- Delegate accounts: TDFY for Claude and Codex.
+
+## In progress
+
+| Task | Owner | State |
+|---|---|---|
+| Export + manifest | Astra | starting |
+| Component source dump | Astra | starting |
+| Screenshot harness + captures | Sonnet, then Astra | starting |
+
+## Next
+
+1. After the export: asset hashes + playground contact sheet (Astra), redirect map (Astra drafts, Sol reviews).
+2. `INVENTORY.md` (orchestrator).
+3. Phase 1: schemas → scaffold (Sol) → Keystatic round trip on Orbital (Sol) → fan-out.
+
+## Blocked
+
+Nothing is blocked yet. The privacy finding blocks Gate A, not Phase 0.
+
+## After Gate A (planned, not started)
+
+- **Phase 3, bake-off.** Needs Gate A and Nick's approval of the Orbital v0. Sol writes the brief with the lab fixtures and assigns three directions. Nick approves it before contestants start.
+- **Phase 4, apply and launch.** The winner's model builds the signature behaviours. Gate D. Cutover and the Framer cancellation each need their own OK.
+- **Phase 2, Studio.** After launch.
+- **Phase 5, labs and shared pages** behind Access.
+
+## Spend
+
+T3 doesn't report cost to the orchestrator, so this logs delegate runs and tokens where a run returns them.
+
+| Phase | Runs | Notes |
+|---|---|---|
+| Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
+| Phase 0 | | |
+| Phase 1 | | |
