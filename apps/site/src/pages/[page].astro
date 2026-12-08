@@ -15,6 +15,6 @@ const tools = id === "stack" ? (await getCollection("stack")).sort((a,b) => a.da
 <Layout title={data.seo?.title ?? data.title} description={data.seo?.description ?? data.summary}>
   <article class:list={["body-page", id]}>
     <Content components={id === "about" ? { ...blocks, h2: HistoryHeading } : blocks} />
-    {id === "stack" && <ul class="tools">{tools.map(({ data }) => <li><strong>{data.name}</strong><span>{data.note}</span></li>)}</ul>}
+    {id === "stack" && <ul class="tools">{tools.map(({ data }) => <li><span class="tool-name">{data.name}</span><span class="tool-category">{data.note}</span></li>)}</ul>}
   </article>
 </Layout>

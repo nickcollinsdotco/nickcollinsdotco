@@ -9,18 +9,13 @@ const { projects, featured = false } = Astro.props;
     const href = data.kind === "case-study" ? `/projects/${id}` : featured ? `/projects#${id}` : undefined;
     const source = data.thumbnail.poster ?? data.thumbnail.src;
     const Heading = featured ? "h3" : "h2";
-    const preview = data.summary.slice(0, 60).replace(/\s+\S*$/, "");
-    const hasPreview = data.summary.length > 60;
     return <article class="project" id={featured ? undefined : id}>
       <div class="thumbnail"><Image src={source} alt={data.thumbnail.alt} width={source.width} height={source.height}
         widths={[360, 640, 960, 1440].filter(width => width < source.width).concat(source.width)}
         sizes="(min-width: 64.0625rem) calc(50vw - clamp(1rem, 0.4429rem + 2.2857vw, 2.5rem) - 0.5rem), calc(100vw - 2 * clamp(1rem, 0.4429rem + 2.2857vw, 2.5rem))"
         format="webp" loading={!featured && i === 0 ? "eager" : "lazy"} /><span class="pill" data-status={data.status}>{data.status}</span></div>
       <div class="project-title"><Heading>{href ? <a href={href}>{data.title}</a> : data.title}</Heading></div>
-      <span class="category">{data.category}</span><p class:list={[hasPreview && "long-summary"]}>{data.summary}</p>
-      {hasPreview && <div class="compact-summary">{preview}<button type="button" popovertarget={`summary-${id}`} aria-label={`Read full summary of ${data.title}`}>…</button></div>}
+      <span class="category">{data.category}</span><p>{data.summary}</p>
     </article>;
   })}
 </div>
-
-{projects.filter(({data}) => data.summary.length > 60).map(({id, data}) => <aside popover id={`summary-${id}`} class="summary-popover"><h2>{data.title}</h2><p>{data.summary}</p><button type="button" popovertarget={`summary-${id}`} popovertargetaction="hide">Close</button></aside>)}

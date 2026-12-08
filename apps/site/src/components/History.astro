@@ -3,8 +3,12 @@ import { getCollection } from "astro:content";
 interface Props { kind: "work" | "education" }
 const entries = (await getCollection("experience", ({ data }) => data.kind === Astro.props.kind)).sort((a,b) => a.data.order - b.data.order);
 ---
-<div class="history">{entries.map(({ data }) => <article>
-  <div><h3>{data.organisation}</h3><span>{data.title}</span></div>
-  <small>{data.start} – {data.end}</small>
-  <p>{data.summary}</p>
-</article>)}</div>
+<div class="history">
+  {entries.map(({ data }, index) => <details open={Astro.props.kind === "work" && index === 0}>
+    <summary>
+      <span class="history-position"><span>{data.title}</span>{data.organisation}</span>
+      <span class="history-meta"><span aria-hidden="true" class="disclosure-sign"></span><small>{data.start} – {data.end}</small></span>
+    </summary>
+    <p>{data.summary}</p>
+  </details>)}
+</div>

@@ -70,6 +70,8 @@ Use the editor's existing block fields. The examples below use values from the O
 <Embed lab="fixture-lab" />
 ```
 
+The header uses the muted text token for its summary and a 14px mono status label on a 25% ink fill. With the 80px masthead, the badge starts at y=240 on phones, y=440 from 700 to 1024px, and y=320 above that band.
+
 ## Outline and images
 
 The page owns the sole `h1`. Begin a body section at `##`. Markdown can descend one rank at a time. At build time each Decision title takes the rank below the surrounding heading and its inner labels take the following rank, capped at HTML's `h6`. A top-level Decision therefore renders `h2` and its fixture's authored `#### Context` renders `h3`. The MDX saved by Keystatic keeps its original heading marks.
@@ -78,7 +80,7 @@ Astro emits WebP candidates at 360, 480, 720, 960, 1200 and up to 1600 pixels, b
 
 ## Framer comparison
 
-The comparison uses the committed Framer fold and full-page captures and local Chromium screenshots. The light and dark captures share geometry. The case study follows the OS theme through the semantic tokens. The comparison uses the integrated shell with its header, footer and fluid page gutters.
+The comparison uses private Framer fold and full-page captures and local Chromium screenshots. The light and dark captures share geometry. The case study follows the OS theme through the semantic tokens. The comparison uses the integrated shell with its header, footer and fluid page gutters.
 
 | Page | 390 px, light and dark | 1440 px, light and dark |
 | --- | --- | --- |
