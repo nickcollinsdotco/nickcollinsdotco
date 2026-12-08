@@ -2,20 +2,11 @@
   "items": [
     {
       "id": "spectral",
-      "redacted": false,
       "name": "Spectral",
       "status": "live",
       "url": "https://spctrl.tech",
       "oneLiner": "An independent side project.",
       "order": 1
-    },
-    {
-      "id": "s1",
-      "redacted": true,
-      "codename": "S1",
-      "mask": "████",
-      "status": "stealth",
-      "order": 2
     }
   ]
 }

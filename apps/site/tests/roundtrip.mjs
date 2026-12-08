@@ -24,7 +24,6 @@ async function clean() {
 }
 
 await clean();
-await git("checkout-index", "--force", "--", ...[orbitalFile, cardFile, "site.json"].map(contentGitPath));
 
 const socket = net.createServer();
 socket.listen(0, "127.0.0.1");
@@ -174,6 +173,28 @@ async function items(file) {
   return JSON.parse(await readFile(join(content, file), "utf8")).items;
 }
 
+async function noOpSave(page, path, file) {
+  await git("checkout-index", "--force", "--", contentGitPath(file));
+  await restoreAfter([file], async () => {
+    const expected = await readFile(join(content, file));
+    assert.ok(!expected.includes(13), `${file} must use LF after checkout-index`);
+    await open(page, path);
+    await button(page, "Copy entry").click();
+    const encoded = await page.evaluate(async () => {
+      const [item] = window.roundtripClipboard;
+      const html = await (await item.getType("text/html")).text();
+      return new DOMParser().parseFromString(html, "text/html").querySelector("pre").dataset.keystaticEntry;
+    });
+    const { files } = JSON.parse(encoded);
+    assert.equal(Buffer.from(Object.values(files)[0], "base64url").toString("utf8"), expected.toString("utf8"));
+    await button(page, "Save").click();
+    await page.getByText("Unsaved", { exact: true }).waitFor({ state: "hidden" });
+    assert.deepEqual(await readFile(join(content, file)), expected);
+    assert.equal(await git("diff", "--", contentGitPath(file)), "");
+  });
+  console.log(`No-op save after tracked checkout: ${file}`);
+}
+
 async function orbitalChecks(page) {
   const gallery = editorBlock(page, "Gallery");
   const entryCaption = "CMS entry list showing bulk content management with market defaults and inherited fields applied at scale, enabling fast localisation and controlled publishing.";
@@ -187,24 +208,7 @@ async function orbitalChecks(page) {
     ["collection/projects/item/steelhat-studio", cardFile],
     ["singleton/site", "site.json"],
   ]) {
-    await restoreAfter([file], async () => {
-      const expected = await readFile(join(content, file));
-      assert.ok(!expected.includes(13), `${file} must use LF after checkout-index`);
-      await open(page, path);
-      await button(page, "Copy entry").click();
-      const encoded = await page.evaluate(async () => {
-        const [item] = window.roundtripClipboard;
-        const html = await (await item.getType("text/html")).text();
-        return new DOMParser().parseFromString(html, "text/html").querySelector("pre").dataset.keystaticEntry;
-      });
-      const { files } = JSON.parse(encoded);
-      assert.deepEqual(Buffer.from(Object.values(files)[0], "base64url"), expected);
-      await button(page, "Save").click();
-      await page.getByText("Unsaved", { exact: true }).waitFor({ state: "hidden" });
-      assert.deepEqual(await readFile(join(content, file)), expected);
-      assert.equal(await git("diff", "--", contentGitPath(file)), "");
-    });
-    console.log(`No-op save after tracked checkout: ${file}`);
+    await noOpSave(page, path, file);
   }
 
   await restoreAfter([orbitalFile], async () => {
@@ -361,6 +365,197 @@ async function stackChecks(page) {
   });
 }
 
+async function selectOption(page, label, value) {
+  await button(page, label).click();
+  await page.getByRole("option", { name: value, exact: true }).click();
+}
+
+async function labChecks(page) {
+  const url = "collection/labs/item/fixture-lab";
+  await noOpSave(page, url, labFile);
+  await restoreAfter([labFile], async () => {
+    const before = await readFile(join(content, labFile), "utf8");
+    await open(page, url);
+    await selectOption(page, "url Type", "island");
+    await textbox(page, "Target").fill("RoundtripFixture");
+    await save(page);
+    const changed = await readFile(join(content, labFile), "utf8");
+    assert.equal(changed, before.replace("type: url\n  target: https://lab.nickcollins.co/", "type: island\n  target: RoundtripFixture"));
+    assert.match(changed, /\ndate: 2026-12-08\n/);
+    await build();
+    assert.match(await built("projects/orbital.html"), /data-lab="fixture-lab".*<strong>Fixture lab<\/strong>/s);
+    console.log("Lab type and target changed on two lines; the date stayed in Keystatic's unquoted form.");
+
+    await textbox(page, "Date").fill("2026-12-09");
+    await save(page);
+    assert.equal(await readFile(join(content, labFile), "utf8"), changed.replace("date: 2026-12-08", "date: 2026-12-09"));
+    await build();
+    console.log("The date field wrote an unquoted ISO date. Astro normalised it for Zod.");
+
+    await selectOption(page, "island Type", "iframe");
+    await save(page);
+    await build({ fails: /An iframe or URL target needs an HTTPS address/ });
+    console.log("An iframe with a component-name target fails the build.");
+  });
+}
+
+async function sideProjectChecks(page) {
+  const file = "side-projects.json";
+  const stealth = "stealth-projects.json";
+  const url = "singleton/sideProjects";
+  const stealthUrl = "singleton/stealthProjects";
+  await noOpSave(page, url, file);
+  await noOpSave(page, stealthUrl, stealth);
+
+  await restoreAfter([file], async () => {
+    await open(page, url);
+    await rowAdd(page, { ID: "roundtrip-side", Name: "Fixture side project", "One-liner": "Fixture summary.", Order: "3" });
+    await save(page);
+    await build();
+    assert.match(await built("index.html"), /Fixture side project/);
+    const dialog = await rowEdit(page, "Fixture side project");
+    await textbox(dialog, "One-liner").fill("Edited fixture summary.");
+    await button(dialog, "Done").click();
+    await save(page);
+    await build();
+    assert.match(await built("index.html"), /Edited fixture summary\./);
+    await rowMove(page, "Fixture side project", "Spectral");
+    await save(page);
+    await build();
+    const publicRows = await items(file);
+    assert.deepEqual(publicRows.map(({ id }) => id), ["roundtrip-side", "spectral"]);
+    assert.deepEqual(Object.keys(publicRows[0]), ["id", "name", "status", "oneLiner", "order"]);
+    const html = await built("index.html");
+    assert.ok(html.indexOf("Spectral") < html.indexOf("████") && html.indexOf("████") < html.indexOf("Fixture side project"));
+    console.log("Public side projects saved as plain rows. The site sorts both files by order.");
+  });
+
+  await restoreAfter([stealth, file], async () => {
+    await open(page, stealthUrl);
+    const dialog = await rowEdit(page, "S1");
+    assert.equal(await dialog.getByRole("textbox").count(), 2);
+    assert.equal(await textbox(dialog, "Mask").inputValue(), "████");
+    assert.equal(await textbox(dialog, "Order").inputValue(), "2");
+    await button(dialog, "Done").click();
+    const [mask] = await items(stealth);
+    await writeFile(join(content, stealth), JSON.stringify({ items: [{ ...mask, name: "Synthetic rejected field" }] }));
+    await build({ fails: /Unrecognized key.*name/i });
+    await writeFile(join(content, stealth), JSON.stringify({ items: [mask] }));
+
+    const [publicRow] = await items(file);
+    await writeFile(join(content, file), JSON.stringify({ items: [{ ...publicRow, id: mask.id }] }));
+    await build({ fails: /Duplicate side project ID "s1"/ });
+    await writeFile(join(content, file), JSON.stringify({ items: [{ ...publicRow, order: mask.order }] }));
+    await build({ fails: /Duplicate side project order 2/ });
+    console.log("Stealth UI has only Mask and Order text inputs. Name, shared IDs and shared orders fail the build.");
+  });
+}
+
+const playgroundFile = "playground.json";
+const playgroundUrl = "singleton/playground";
+const playgroundStill = (id) => `playground/items/${id}/media/src.png`;
+
+async function playgroundChecks(page) {
+  await noOpSave(page, playgroundUrl, playgroundFile);
+  const still = playgroundStill("fixture-image");
+  const route = join(site, "src/pages/roundtrip-playground.astro");
+  const routeName = "roundtrip-playground.html";
+  await writeFile(route, `---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+const items = await getCollection("playground");
+---
+{items.map(({ id, data }) => <div data-item={id}><Image src={data.media.src} alt={data.alt} width={320} format="webp" /></div>)}
+`, { flag: "wx" });
+
+  try {
+    await restoreAfter([playgroundFile, still], async () => {
+      await build();
+      const imageFrom = (html) => html.match(/data-item="fixture-image"[^>]*>\s*<img[^>]*src="([^"]+)"/)?.[1];
+      const firstImage = imageFrom(await built(routeName));
+      assert.match(firstImage, /^\/_astro\/.*\.webp$/);
+      await open(page, playgroundUrl);
+      const dialog = await rowEdit(page, "Fixture image");
+      const media = dialog.getByRole("group", { name: "Media" });
+      await upload(page, media, join(content, editorImage));
+      await button(dialog, "Done").click();
+      await save(page);
+      assert.equal(await git("diff", "--", contentGitPath(playgroundFile)), "");
+      assert.deepEqual(await readFile(join(content, still)), await readFile(join(content, editorImage)));
+      await build();
+      const image = imageFrom(await built(routeName));
+      assert.match(image, /^\/_astro\/.*\.webp$/);
+      assert.notEqual(image, firstImage);
+      assert.ok((await readFile(join(site, "dist", image))).length > 0);
+      console.log(`Playground replacement kept /${contentGitPath(still)} and emitted a new optimised WebP.`);
+    });
+  } finally {
+    await rm(route);
+  }
+}
+
+async function playgroundScale(page) {
+  const rows = Array.from({ length: 171 }, (_, i) => {
+    const number = String(i + 1).padStart(3, "0");
+    const id = `scale-${number}`;
+    return {
+      id,
+      title: `Synthetic fixture ${number}`,
+      alt: "",
+      media: { src: `/${contentGitPath(playgroundStill(id))}` },
+      featured: false,
+      visibility: "public",
+      order: i + 1,
+      keep: true,
+    };
+  });
+  const imagePaths = rows.map(({ id }) => playgroundStill(id));
+  try {
+    await restoreAfter([playgroundFile, ...imagePaths], async () => {
+      const fixture = await readFile(fixtureCard);
+      await Promise.all(imagePaths.map(async (relativePath) => {
+        const path = join(content, relativePath);
+        await mkdir(dirname(path), { recursive: true });
+        await writeFile(path, fixture);
+      }));
+      await writeFile(join(content, playgroundFile), JSON.stringify({ items: rows }, null, 2) + "\n");
+      const loadStarted = performance.now();
+      await open(page, playgroundUrl);
+      await button(page, "Drag Synthetic fixture 001").waitFor();
+      const loadMs = performance.now() - loadStarted;
+
+      const reorderStarted = performance.now();
+      await rowMove(page, "Synthetic fixture 002", "Synthetic fixture 001");
+      const reorderMs = performance.now() - reorderStarted;
+      const reorderSaveStarted = performance.now();
+      await save(page);
+      const reorderSaveMs = performance.now() - reorderSaveStarted;
+      assert.deepEqual(await items(playgroundFile), [rows[1], rows[0], ...rows.slice(2)]);
+      const before = await readFile(join(content, playgroundFile), "utf8");
+
+      const dialog = await rowEdit(page, "Synthetic fixture 002");
+      await textbox(dialog, "Title").fill("Synthetic fixture 002 edited");
+      await button(dialog, "Done").click();
+      const saveStarted = performance.now();
+      await save(page);
+      const editSaveMs = performance.now() - saveStarted;
+      const after = await readFile(join(content, playgroundFile), "utf8");
+      const oldLine = '      "title": "Synthetic fixture 002",';
+      const newLine = '      "title": "Synthetic fixture 002 edited",';
+      assert.equal(after, before.replace(oldLine, newLine));
+      const diffBytes = Buffer.byteLength(`-${oldLine}\n+${newLine}\n`);
+      console.log(`171 playground rows: load ${Math.round(loadMs)} ms, reorder ${Math.round(reorderMs)} ms, reorder save ${Math.round(reorderSaveMs)} ms, one-row save ${Math.round(editSaveMs)} ms, diff ${diffBytes} bytes (+1/-1 line), JSON ${Buffer.byteLength(before)} bytes.`);
+    });
+  } finally {
+    for (const relativePath of imagePaths) {
+      const media = dirname(join(content, relativePath));
+      for (const path of [media, dirname(media)]) await rmdir(path).catch((error) => {
+        if (error.code !== "ENOENT") throw error;
+      });
+    }
+  }
+}
+
 async function compareCheck(page) {
   await build();
   const doc = await built("projects/orbital.html");
@@ -389,6 +584,10 @@ try {
     navigator.clipboard.write = async (items) => { window.roundtripClipboard = items; };
   });
   page.setDefaultTimeout(10000);
+  await playgroundScale(page);
+  await labChecks(page);
+  await sideProjectChecks(page);
+  await playgroundChecks(page);
   await orbitalChecks(page);
   await stackChecks(page);
   await compareCheck(await browser.newPage());
