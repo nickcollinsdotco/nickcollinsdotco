@@ -1,5 +1,8 @@
 ---
 import { siteSettings } from "../content/site-data";
+import "../styles/fonts.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
 
 interface Props {
   title: string;
@@ -16,6 +19,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href="/fonts/open-sauce-sans/open-sauce-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/open-sauce-sans/open-sauce-sans-500-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title} · {site.name}</title>
     <meta name="description" content={description ?? site.description} />
     {noindex && <meta name="robots" content="noindex" />}
