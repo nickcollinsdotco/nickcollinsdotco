@@ -8,15 +8,16 @@ const [site, projects, side, about] = await Promise.all([siteSettings(), listedP
 ---
 <Layout title={site.headline}>
   <div class="home">
+    <!-- Future hero canvas effect slot. -->
     <section class="hero"><h1>Hi, I'm {site.name.split(" ")[0]} 👋</h1><p>{site.headline}<br />{site.subline}</p><small>{site.availability}</small></section>
     <section><h2>Side Projects</h2><table aria-label="Side projects"><tbody>
       {side.map(row => row.redacted ? <tr><td colspan="2">{row.mask}</td></tr> : <tr>
         <td><span class="pill" data-status={row.status}>{row.status}</span></td>
-        <td>{row.url ? <a href={row.url}>{row.name}</a> : row.name}<p>{row.oneLiner}</p></td>
+        <td><div class="side-description"><span>{row.url ? <a href={row.url}>{row.name}</a> : row.name}</span><p>{row.oneLiner}</p></div></td>
       </tr>)}
     </tbody></table></section>
-    <section><h2>Recent Projects</h2><ProjectList projects={projects.filter(({data}) => data.featured)} featured /></section>
-    {about && <section class="teaser"><h2>About</h2><p>{about.data.summary}</p><a href="/about">About me ↗</a></section>}
-    <section><h2>Work Experience</h2><History kind="work" /></section>
+    <section><h2>Recent Projects</h2><ProjectList projects={projects.filter(({data}) => data.featured)} featured /><a class="more-projects" href="/projects">More Projects <span aria-hidden="true">↗</span></a></section>
+    {about && <section class="split-section teaser"><h2>About</h2><div><p>{about.data.summary}</p><a href="/about">About me ↗</a></div></section>}
+    <section class="split-section"><h2>Work Experience</h2><History kind="work" /></section>
   </div>
 </Layout>
