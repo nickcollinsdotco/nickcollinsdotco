@@ -1,0 +1,18 @@
+[
+  { "route": "/", "public": false },
+  { "route": "/projects", "public": true },
+  { "route": "/about", "public": true },
+  { "route": "/playground", "public": true },
+  { "route": "/contact", "public": true },
+  { "route": "/stack", "public": true },
+  { "route": "/portfolio", "public": true },
+  { "route": "/404", "public": true, "expectStatus": 404 },
+  { "route": "/projects/orbital", "public": true },
+  { "route": "/projects/orbital-rule-engine", "public": true },
+  { "route": "/projects/orbital-design-system", "public": true },
+  { "route": "/projects/skilling-onboarding-2.0", "public": true },
+  { "route": "/projects/skilling-trader", "public": true },
+  { "route": "/projects/skiller-whale", "public": true },
+  { "route": "/projects/steelhat", "public": true, "expectStatus": 404 },
+  { "route": "/projects/steelhat-studio", "public": true }
+]
