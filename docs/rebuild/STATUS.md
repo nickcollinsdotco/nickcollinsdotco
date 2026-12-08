@@ -2,7 +2,7 @@
 
 Updated 2026-12-08 · orchestrator: Fable 5.2
 
-## Now: Phase 1. Content, tokens, CI and tests are in; templates next
+## Now: Phase 1. Site is preview-ready bar the parity review; preview waits on your Cloudflare OK
 
 Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Delegates branch from the tip at launch.
 
@@ -20,7 +20,7 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 2f. **Tokens (Gate A, taste).** Four either/ors in `TOKENS.md`: footer current-page link muted or accent; BETA dot `#2B4BFF` or the accent blue; case-study meta labels uppercase mono or 14px muted sans as live; "Back to top" at the 72px title size or its own 80px step. One I've applied for you to veto (D14): light-mode muted text is 57% instead of 50%, so small text passes contrast.
 2g. **Projects (Gate A).** `instaslots`: supply a clean image, approve a redaction, or drop the card. The 12 withheld screenshots (Orbital 4, Rule Engine 5, Design System 2, Instaslots 1): supply cleared versions or leave them out. 30 images have placeholder alt text (list in `MIGRATION_PROJECTS.md`). Two thumbnail videos still load from Framer's CDN.
 2a. **INVENTORY decisions.** 9 questions in `INVENTORY.md`. Most wait for Gate A. Sooner is useful for #2 (three hidden project pages are reachable by URL today, one of them Tradeify) and #3 (names visible inside product screenshots).
-3. **Cloudflare preview project.** OK to create one Worker on `workers.dev` for the Gate A preview? Needs an API token; I'll ask through the secure card when it's time.
+3. **Cloudflare preview project.** OK to create one Worker, `nickcollins-site-preview`, on `workers.dev` for the Gate A preview? No DNS, domain or zone change. The URL is public but sends `noindex` and `Disallow: /`. Needs your account ID and a one-hour token with only Account → Workers Scripts → Write; I'll ask through the secure card once you say yes. Steps in `DEPLOY_PREVIEW.md`. Say if you'd rather run the upload yourself.
 5. **`docs/rebuild/FX_ASCII.md` is missing.** PLAN.md points to it for the ASCII hero effect (exact files and steps, the vendored DialKit build). It isn't in the repo. Drop it and the `fx/` files somewhere I can read, or say where they live. The hero effect waits on it; nothing else does.
 4. **Zone export** from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`. Not urgent; required before the cutover plan. Mail notes are in `MIGRATE_OUT/PRIVATE_NOTES.md`.
 
@@ -51,22 +51,24 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 - Test files now run serially: concurrent builds across test files failed about one run in three.
 - Screenshot harness merged (PR #3, Sonnet): `scripts/parity/` with capture, compare and a gated public export. Theme switching asserted per capture. Sample captures reviewed.
 
+- Site plumbing merged (PR #16, Sol): `_redirects` (62 rules; preview 42 × 307 and 18 × 308, production 60 × 308) and `_headers` (preview-wide `noindex`, CSP with hashes for the two inline scripts, no framing, long cache for fonts and built assets) generated at build; real 404 with a nearest-match link; sitemap index, RSS of case studies, `robots.txt` per environment, `security.txt`. 36 tests, budgets and e2e pass. `/playground` (D13) and the `instaslots` anchor (D15) are named exceptions that fail the build once resolved. See `PLUMBING.md`, `DEPLOY_PREVIEW.md`.
+- Parity fix 1: project cards have their status dot back (accent colour, as live).
+
 ## In progress
 
 | Task | Owner | State |
 |---|---|---|
-| Site plumbing | Sol · high | running (base `74f6e9d`). `_redirects` and `_headers` generated from the redirect map, real 404 with nearest match, sitemap, robots, RSS, `security.txt`, and the written runbook for the first preview deploy. Deploys nothing |
-| Parity QA | Terra · high | running (base `87fb1ff`). Captures the rebuild with the same harness, compares with the Framer captures, writes `PARITY.md`: defects by severity with evidence crops, intended differences, content gaps. Changes nothing in the site |
+| Parity QA | Terra · high | first pass came back incomplete (scores for all 60 capture sets, but most pairs not looked at). Sent back to finish: every pair opened, each difference classed as defect, intended or content gap, evidence crops, top-ten list, verdict. Draft PR #17 |
 | D13 shapes | Sol · high | done, draft PR #8. Waiting on your yes |
 | Orbital v0 draft | Opus · high | done, reviewed. Waiting on your skim-approval (Needs Nick 0). Stays private until then |
 
 ## Next
 
-1. Review and merge the plumbing PR and the parity report.
+1. Review and merge the finished parity report (PR #17).
 2. Fix round for the parity defects worth fixing before the preview.
 3. On your D13 yes: merge PR #8, then migrate the playground (171 items, media per D10), labs and side projects.
 4. On your Orbital approval: the other four v0 drafts (Opus).
-5. Parity QA (Terra), then the preview and Gate A.
+5. The preview deploy on your OK, then Gate A.
 
 ## Blocked
 
