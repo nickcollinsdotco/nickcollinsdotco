@@ -4,6 +4,19 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D13 · Keystatic can't edit the three unions; proposed union-free shapes (ASK)
+The first round trip failed before the scaffold was built. Keystatic 0.6.10's conditional field stores a union as `{ discriminant, value }`, so it can't open the flat files the schema describes, and its own saved form either fails Zod or, in aggregate JSON, hides the `id` so Astro drops the row and still exits 0. Three shapes are affected: side projects (`redacted`), the lab `entry` and playground `media`. Projects, pages, site, experience and stack are not.
+
+Options: (a) reshape the three so no union is needed; (b) keep the wrapper on disk and unwrap it in the schema; (c) write custom Keystatic fields; (d) change editor. Sol recommended (d). I recommend (a): it's the smallest change, keeps every check, and adds no code to maintain.
+
+- **Lab entry:** `{ type, target }`. Each branch only ever held one string.
+- **Playground media:** `{ src, video? }`. Every item has a still; for a video it's the poster.
+- **Side projects:** two files. `side-projects.json` holds public rows. `stealth-projects.json` holds masked rows and has no field that could carry a name, URL or description. A helper merges them by `order`. This is stricter than the union: the privacy rule becomes the file's shape.
+
+Run 2 builds the scaffold and the Orbital round trip on the locked schema (branch A), and proves these shapes on a stacked draft branch (B). **B doesn't merge until Nick says yes.** Bulk migration of projects can start once A passes; playground, labs and side projects wait for the answer.
+
+Also decided, not an ASK: the schema may normalise what Keystatic writes for an empty optional field (`""`, `null`) to `undefined`. Parsed types don't change. The aggregate parser fails the build on a missing or duplicate `id`.
+
 ### D12 · Redirect and routing settings, from Sol's review of the redirect map
 Sol confirmed the 46 rows and found three blockers, now being fixed in PR #5.
 - **Status codes.** 308 for permanent moves in production, matching what Framer serves today for `/invoice` and the apex. On the Gate A preview, moves that still need Nick's confirmation answer 307, so nothing is cached as permanent while it can change.
