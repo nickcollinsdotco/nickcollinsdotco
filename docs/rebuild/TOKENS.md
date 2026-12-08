@@ -36,7 +36,7 @@ Translucent tokens are shown as ink percentages, with the colour they make on `-
 | `--color-fill` | ink 10% (`#e6e6e6`) | ink 10% (`#1a1a1a`) | Pill and chip fill, expanded rows, inline code |
 | `--color-text` | `#000000` | `#ffffff` | Primary text, the ink |
 | `--color-text-secondary` | ink 75% (`#404040`) | ink 75% (`#bfbfbf`) | Running copy, captions, definition labels |
-| `--color-text-muted` | ink 50% (`#808080`) | ink 50% (`#808080`) | Nav links, large secondary headings (see contrast) |
+| `--color-text-muted` | ink 57% (`#6e6e6e`; Framer has 50%, raised for contrast, D14) | ink 50% (`#808080`) | Nav links, large secondary headings (see contrast) |
 | `--color-text-faint` | ink 25% (`#bfbfbf`) | ink 25% (`#404040`) | Disabled or decorative text only (fails contrast) |
 | `--color-border` | ink 10% | ink 10% | Hairlines, card outlines, row dividers |
 | `--color-border-strong` | ink 25% | ink 25% | Section rules, progress track, form controls |
@@ -351,7 +351,7 @@ Fallbacks: `Open Sauce Sans Fallback` is local Arial (or Liberation Sans, Helvet
 
 ## Open questions for the owner
 
-1. Light-mode muted text: **raise to 57% ink** so it passes at every size, **or keep 50%** and allow it only for large text?
+1. *(Applied by the orchestrator as D14, pending the owner's veto.)* Light-mode muted text: **raise to 57% ink** so it passes at every size, **or keep 50%** and allow it only for large text?
 2. Footer's current-page link: **muted** (passes once fixed) **or accent**?
 3. BETA dot: **keep the component's `#2B4BFF`**, or **snap to Yeller blue `#0011FF`** (one fewer primitive, but BETA then reads as the accent in light mode)?
 4. Definition labels (`dt`, the case-study meta rail): **mono uppercase** as in the instrument thesis (current default), **or sans 14px muted** as the live Orbital page has them?

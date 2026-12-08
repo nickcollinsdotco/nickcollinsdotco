@@ -4,6 +4,9 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D14 · Muted text is 57% in light mode, not Framer's 50% (Nick can veto)
+Framer's muted text is the text colour at 50% in both themes. In light mode that is 3.98:1 on white, which fails WCAG AA for small text such as nav links, and the quality bar is zero axe violations. Light mode is now 57% (5.10:1 on white, 4.62 on the footer panel, 4.81 on fills). Dark stays at 50% (5.28:1). It is the smallest change that passes and is one line in `tokens.css`. The alternative is to keep 50% and allow muted only on large text, which changes the nav instead. Opus's other four token questions are taste calls and wait for Gate A (`TOKENS.md`, last section).
+
 ### D13 · Keystatic can't edit the three unions; proposed union-free shapes (ASK)
 The first round trip failed before the scaffold was built. Keystatic 0.6.10's conditional field stores a union as `{ discriminant, value }`, so it can't open the flat files the schema describes, and its own saved form either fails Zod or, in aggregate JSON, hides the `id` so Astro drops the row and still exits 0. Three shapes are affected: side projects (`redacted`), the lab `entry` and playground `media`. Projects, pages, site, experience and stack are not.
 

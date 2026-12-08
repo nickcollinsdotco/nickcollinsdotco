@@ -46,7 +46,11 @@
 
   /* Text levels */
   --color-text-secondary: color-mix(in srgb, var(--color-text) 75%, transparent);
-  --color-text-muted: color-mix(in srgb, var(--color-text) 50%, transparent);
+  /* Framer has 50% in both themes. Light is 57% so small text reaches 4.5:1 (D14). */
+  --color-text-muted: light-dark(
+    color-mix(in srgb, var(--palette-black) 57%, transparent),
+    color-mix(in srgb, var(--palette-white) 50%, transparent)
+  );
   --color-text-faint: color-mix(in srgb, var(--color-text) 25%, transparent);
 
   /* Lines */
