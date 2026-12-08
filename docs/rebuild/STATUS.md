@@ -8,7 +8,7 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 
 ## Needs Nick
 
-1. **Privacy finding (stealth).** Details are in the chat thread and in `MIGRATE_OUT/PRIVATE_NOTES.md`, not here. Needs a decision before Gate A. It also decides whether the home captures can be published.
+1. **Stealth policy: confirm in the orchestrator thread.** Another thread relayed an answer on your behalf: only the product and its description are secret, names can ship, relax the guard to descriptions only, home captures can be published. That reverses PLAN.md's Privacy rule and can't be undone once pushed, so I haven't acted on a relay. Reply "confirmed" here and I apply it (D9). Until then the guard blocks names and descriptions and the home captures stay private.
 2. **Codename order** S1–S3 (D7). Confirm or reorder.
 3. **Cloudflare preview project.** OK to create one Worker on `workers.dev` for the Gate A preview? Needs an API token; I'll ask through the secure card when it's time.
 4. **Zone export** from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`. Not urgent; required before the cutover plan. Mail notes are in `MIGRATE_OUT/PRIVATE_NOTES.md`.

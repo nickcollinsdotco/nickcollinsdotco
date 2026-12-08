@@ -4,6 +4,9 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D9 · Stealth policy change: PENDING Nick's direct confirmation (**ASK**)
+Relayed from another thread, not yet confirmed by Nick in the orchestrator thread: the secret is the product and its description, not the name. If confirmed: names may appear in the repo, captures and site; the guard's pattern file drops to descriptions only; the home captures are published after checking that no description is readable; description text is scrubbed from `framer/` on the integration branch; the live Framer site is left alone. PLAN.md's Privacy section and the `sideProject` schema (`redacted` rows store no name) get updated to match. Not applied yet: it loosens a privacy rule in a public repo and can't be reversed after a push.
+
 ### D8 · Orchestrator runs the capture command
 PLAN.md routes the full screenshot run to Astra. Codex is down (see STATUS), and the run is one resumable command with no judgment in it, so the orchestrator started it rather than leave parity idle. No model was substituted for any authored work. Captures land in `MIGRATE_OUT/parity/`; the orchestrator reviews the home captures before any public export. Live findings from the harness: `/projects/steelhat` doesn't exist (the slug is `steelhat-studio`); `skilling-onboarding-2.0`, `skilling-trader` and `skiller-whale` are live but not in the sitemap, and `skilling-trader` is `noindex`.
 
