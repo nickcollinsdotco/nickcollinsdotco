@@ -1,6 +1,7 @@
 import { createReadStream } from "node:fs";
 import { appendFile, mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { extname } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { pathToFileURL } from "node:url";
 import { launch } from "chrome-launcher";
@@ -39,7 +40,7 @@ export async function serveBuild(directory) {
     const found = files.has(asset);
     const file = files.get(found ? asset : pages.get("/404"));
     response.writeHead(found ? 200 : 404, {
-      "Content-Type": contentType(file ?? ".txt") || "application/octet-stream",
+      "Content-Type": contentType(file ? extname(file) : ".txt") || "application/octet-stream",
       "Cache-Control": "no-store",
     });
     if (request.method === "HEAD") response.end();

@@ -184,7 +184,9 @@ test("Lighthouse server preserves canonical routes and serves a real 404", async
   const server = await serveBuild(directory);
   t.after(server.close);
   const get = (path, method = "GET") => fetch(server.origin + path, { redirect: "manual", method });
-  assert.equal(await (await get("/")).text(), "Home");
+  const home = await get("/");
+  assert.match(home.headers.get("content-type"), /^text\/html/);
+  assert.equal(await home.text(), "Home");
   assert.equal(await (await get("/projects/orbital")).text(), "Orbital");
   assert.match((await get("/chunk.js")).headers.get("content-type"), /javascript/);
   for (const [path, status, target] of [
@@ -198,6 +200,7 @@ test("Lighthouse server preserves canonical routes and serves a real 404", async
   for (const path of ["/404", "/404.html", "/missing", "/missing/"]) {
     const response = await get(path);
     assert.equal(response.status, 404);
+    assert.match(response.headers.get("content-type"), /^text\/html/);
     assert.equal(await response.text(), "The missing page");
   }
   const head = await get("/missing", "HEAD");
