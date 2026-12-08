@@ -16,7 +16,7 @@ Run `npm ci`, `npx playwright install chromium`, `npm run check`, `npm run build
 | A4. Video poster and lab reference | Pass | Each save changes one attribute on one line. The valid temporary lab appears in the built page. An unknown slug exits nonzero with `Unknown lab "unknown-roundtrip-lab" in Embed`. |
 | A5. Gallery reorder | Pass | Select the Figure label and drag it. Git removes and inserts the same Figure line and separator. Rendered captions follow the new order. |
 | A6. Build and revert | Pass | The build runs after each edit. Playwright asserts the changed HTML, then restores the original bytes and checks the content tree. |
-| A7. Aggregate JSON | Pass | Add two Stack rows, edit a Note and reorder with the keyboard drag control. Keystatic preserves the `items` envelope and field order. Missing and duplicate IDs both exit nonzero in a real build. |
+| A7. Aggregate JSON | Pass | Add two Stack rows, edit a Note and reorder with the drag control. Keystatic preserves the `items` envelope and field order. Missing and duplicate IDs both exit nonzero in a real build. |
 | A8. Line endings | Pass | Windows with `core.autocrlf=true`. `apps/site/.gitattributes` sets `eol=lf` for text. The suite forces tracked checkout of the no-op fixtures, verifies LF on disk and checks the serialised bytes. |
 
 Trimmed MDX diffs. The attribute values shortened with `…` are unchanged in the actual diff.

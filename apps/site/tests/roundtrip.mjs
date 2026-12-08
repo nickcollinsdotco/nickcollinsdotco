@@ -164,9 +164,9 @@ async function rowEdit(page, match) {
 }
 
 async function rowMove(page, item, first) {
-  await button(page, `Drag ${item}`).press("Enter");
-  await button(page, `Insert before ${first}`).press("Enter");
-  await button(page, `Insert before ${first}`).waitFor({ state: "hidden" });
+  const handle = button(page, `Drag ${item}`);
+  const firstRow = page.getByRole("row", { name: first, exact: true });
+  await handle.dragTo(firstRow, { targetPosition: { x: 60, y: 1 } });
   await button(page.getByRole("grid").getByRole("row").first(), `Drag ${item}`).waitFor();
 }
 
