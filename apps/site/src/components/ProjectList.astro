@@ -14,8 +14,8 @@ const { projects, featured = false } = Astro.props;
     return <article class="project" id={featured ? undefined : id}>
       <div class="thumbnail"><Image src={source} alt={data.thumbnail.alt} width={source.width} height={source.height}
         widths={[360, 640, 960, 1440].filter(width => width < source.width).concat(source.width)}
-        sizes="(min-width: 48rem) calc(50vw - clamp(1rem, 0.4429rem + 2.2857vw, 2.5rem) - 0.5rem), calc(100vw - 2 * clamp(1rem, 0.4429rem + 2.2857vw, 2.5rem))"
-        format="webp" loading={!featured && i < 2 ? "eager" : "lazy"} /><span class="pill">{data.status}</span></div>
+        sizes="(min-width: 64.0625rem) calc(50vw - clamp(1rem, 0.4429rem + 2.2857vw, 2.5rem) - 0.5rem), calc(100vw - 2 * clamp(1rem, 0.4429rem + 2.2857vw, 2.5rem))"
+        format="webp" loading={!featured && i === 0 ? "eager" : "lazy"} /><span class="pill">{data.status}</span></div>
       <div class="project-title"><Heading>{href ? <a href={href}>{data.title}</a> : data.title}</Heading></div>
       <span class="category">{data.category}</span><p class:list={[hasPreview && "long-summary"]}>{data.summary}</p>
       {hasPreview && <div class="compact-summary">{preview}<button type="button" popovertarget={`summary-${id}`} aria-label={`Read full summary of ${data.title}`}>…</button></div>}

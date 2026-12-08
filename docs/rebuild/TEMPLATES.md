@@ -13,7 +13,7 @@ The three static content pages use one route template. It renders their MDX with
 
 ## Reflow and interaction
 
-At 48rem the project grid gains a second column, the footer and hero split horizontally, the tools move from two to six columns and the full navigation fits alongside the wordmark. Below this point a native Menu disclosure exposes every destination, including with JavaScript disabled. Large paragraphs in history remain ordinary flowing prose. The standalone email and profile links, caption links and buttons have a 24px minimum target. The current page uses the theme accent. Keyboard focus can skip straight to main.
+At 48rem the footer and hero split horizontally, the tools move from two to four columns and the full navigation fits alongside the wordmark. Projects stay in one column through 1024px, matching the tablet capture. At 1025px the project grid gains its second column and Stack gains two more columns. Below this point a native Menu disclosure exposes every destination, including with JavaScript disabled. Large paragraphs in history remain ordinary flowing prose. The standalone email and profile links, caption links and buttons have a 24px minimum target. The current page uses the theme accent. Keyboard focus can skip straight to main.
 
 When a project card is at most 32rem wide, longer summaries show a short excerpt with a native popover containing the complete text. The same control works with a keyboard and JavaScript disabled. This keeps the thumbnail caption short at phone widths and at the two-column breakpoint. Fragment destinations have a visible outline. Responsive images have intrinsic dimensions and video thumbnails use the supplied poster.
 
