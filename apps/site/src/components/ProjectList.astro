@@ -1,0 +1,20 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+const { projects } = Astro.props;
+---
+<ul>
+  {projects.map(({ id, data }) => (
+    <li id={data.kind === "card" ? id : undefined}>
+      <h3>
+        {data.kind === "case-study" ? <a href={`/projects/${id}`}>{data.title}</a> : data.title}
+      </h3>
+      <Image src={data.thumbnail.poster ?? data.thumbnail.src} alt={data.thumbnail.alt} width={480} format="webp" />
+      <p>{data.summary}</p>
+    </li>
+  ))}
+</ul>

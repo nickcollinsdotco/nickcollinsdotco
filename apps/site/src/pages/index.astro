@@ -1,0 +1,33 @@
+---
+import Layout from "../components/Layout.astro";
+import ProjectList from "../components/ProjectList.astro";
+import { listedProjects, sideProjects, siteSettings } from "../content/site-data";
+
+const [site, projects, side] = await Promise.all([siteSettings(), listedProjects(), sideProjects()]);
+---
+<Layout title={site.headline}>
+  <h1>{site.headline}</h1>
+  <p>{site.subline}</p>
+  <p>{site.availability}</p>
+  <section>
+    <h2>Case studies</h2>
+    <ProjectList projects={projects.filter(({ data }) => data.kind === "case-study")} />
+  </section>
+  <section>
+    <h2>Project cards</h2>
+    <ProjectList projects={projects.filter(({ data }) => data.kind === "card")} />
+  </section>
+  <section>
+    <h2>Side projects</h2>
+    <ul>
+      {side.map((project) => project.redacted ? (
+        <li>{project.mask}</li>
+      ) : (
+        <li>
+          {project.url ? <a href={project.url}>{project.name}</a> : project.name}
+          <p>{project.oneLiner} · {project.status}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

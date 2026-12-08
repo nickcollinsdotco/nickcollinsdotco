@@ -1,0 +1,17 @@
+---
+interface Props {
+  role?: string;
+  team?: string;
+  timeline?: string;
+  stats?: { value: string; label: string }[];
+}
+const { role, team, timeline, stats = [] } = Astro.props;
+---
+<aside aria-label="Project details">
+  <dl>
+    {role && <div><dt>Role</dt><dd>{role}</dd></div>}
+    {team && <div><dt>Team</dt><dd>{team}</dd></div>}
+    {timeline && <div><dt>Timeline</dt><dd>{timeline}</dd></div>}
+    {stats.map(({ value, label }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+</aside>

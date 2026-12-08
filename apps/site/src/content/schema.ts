@@ -38,6 +38,12 @@ const seo = z.strictObject({
   description: z.string().max(170).optional(),
 });
 
+function emptyObjectAsUndefined(value: unknown) {
+  if (value && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype
+    && Object.keys(value).length === 0) return undefined;
+  return value;
+}
+
 // ---------------------------------------------------------------------------
 // Projects: one MDX file per slug in src/content/projects/. The file name is the slug.
 // ---------------------------------------------------------------------------
@@ -57,7 +63,10 @@ export const projectSchema = (image: Image) =>
       featured: z.boolean().default(false),
       visibility,
       order: z.number().int().positive(),
-      timeline: z.strictObject({ start: period, end: z.union([period, z.literal("present")]).optional() }).optional(),
+      timeline: z.preprocess(
+        emptyObjectAsUndefined,
+        z.strictObject({ start: period, end: z.union([period, z.literal("present")]).optional() }).optional(),
+      ),
       client: z.string().optional(),
       /** Nick's role on the project. */
       role: z.string().optional(),

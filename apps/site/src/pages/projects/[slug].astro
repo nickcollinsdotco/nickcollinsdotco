@@ -1,0 +1,23 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Layout from "../../components/Layout.astro";
+import { blocks } from "../../components/blocks";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects", ({ data }) =>
+    data.kind === "case-study" && data.visibility !== "delisted");
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+<Layout title={data.seo?.title ?? data.title} description={data.seo?.description ?? data.summary} noindex={data.visibility === "unlisted"}>
+  <article>
+    <h1>{data.title}</h1>
+    <Content components={blocks} />
+  </article>
+</Layout>

@@ -1,0 +1,18 @@
+---
+import Layout from "../../components/Layout.astro";
+import ProjectList from "../../components/ProjectList.astro";
+import { listedProjects } from "../../content/site-data";
+
+const projects = await listedProjects();
+---
+<Layout title="Projects">
+  <h1>Projects</h1>
+  <section>
+    <h2>Case studies</h2>
+    <ProjectList projects={projects.filter(({ data }) => data.kind === "case-study")} />
+  </section>
+  <section>
+    <h2>Project cards</h2>
+    <ProjectList projects={projects.filter(({ data }) => data.kind === "card")} />
+  </section>
+</Layout>
