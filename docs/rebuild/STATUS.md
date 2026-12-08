@@ -10,6 +10,7 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 
 1. **Stealth policy: confirm in the orchestrator thread.** Another thread relayed an answer on your behalf: only the product and its description are secret, names can ship, relax the guard to descriptions only, home captures can be published. That reverses PLAN.md's Privacy rule and can't be undone once pushed, so I haven't acted on a relay. Reply "confirmed" here and I apply it (D9). Until then the guard blocks names and descriptions and the home captures stay private.
 2. **Codename order** S1–S3 (D7). Confirm or reorder.
+2a. **INVENTORY decisions.** 9 questions in `INVENTORY.md`. Most wait for Gate A. Sooner is useful for #2 (three hidden project pages are reachable by URL today, one of them Tradeify) and #3 (names visible inside product screenshots).
 3. **Cloudflare preview project.** OK to create one Worker on `workers.dev` for the Gate A preview? Needs an API token; I'll ask through the secure card when it's time.
 4. **Zone export** from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`. Not urgent; required before the cutover plan. Mail notes are in `MIGRATE_OUT/PRIVATE_NOTES.md`.
 
@@ -21,6 +22,8 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 - DNS and mail recorded read-only → `DNS.md`.
 - Hosting: Workers Static Assets (D5).
 - Delegate accounts: TDFY for Claude and Codex.
+- Export + manifest merged (PR #4, Astra): 30 projects, 171 playground items, 10 side projects, 1,053 asset URLs, 45 old URLs. Rerunnable and deterministic; output is private.
+- `INVENTORY.md` written: the 5 case studies, a proposed split of the other 24 rows, 9 decisions for Gate A, and the conflicts with their handling.
 - Component source dump (Astra): all 15 Framer code files in `MIGRATE_OUT/components/` with hashes and a usage table. Live pages use only 5 of them: the side-projects list and terminal loader (home), the video player (playground), the dither veil and scroll progress bar (about, projects). This also proves a delegate can read Framer.
 - Codex provider error resolved (stale files in T3's Codex home were moved aside outside this thread). Both Astra tasks relaunched with the same briefs.
 - Live capture done: 90 of 90, 0 failed, both themes asserted. 14 routes exported to `docs/rebuild/parity/framer/` (168 WebP, 26 MB; see its `index.md`). The home page's 12 captures stay private pending the stealth decision. `/playground` is cut at 20,000 px.
@@ -30,17 +33,18 @@ Current integration SHA: see branch tip (was `8bc954f` before the parity export)
 
 | Task | Owner | State |
 |---|---|---|
-| Export + manifest | Astra · medium | running (base `62c2c1c`) |
+| Asset hashes + playground contact sheet | Astra · medium | running (base `6c9328b`) |
+| Redirect map draft | Astra · medium | running; Sol reviews it after |
 
 ## Next
 
-1. After the export: asset hashes + playground contact sheet (Astra), redirect map (Astra drafts, Sol reviews).
-2. `INVENTORY.md` (orchestrator).
+1. Sol reviews the redirect map.
+2. Fold the asset report into `INVENTORY.md` (images in Git or R2).
 3. Phase 1: schemas → scaffold (Sol) → Keystatic round trip on Orbital (Sol) → fan-out.
 
 ## Blocked
 
-- Asset hashes, contact sheet, redirect map and INVENTORY wait on the export finishing. Nothing is waiting on a provider.
+- Nothing is waiting on a provider. Phase 1 starts when the redirect map is reviewed and the asset report is in.
 - The privacy finding blocks Gate A, not Phase 0.
 
 ## After Gate A (planned, not started)
@@ -57,5 +61,5 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 | Phase | Runs | Notes |
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
-| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 2 Astra relaunched (component dump completed) | |
+| Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 4 Astra completed or running (component dump, export, assets, redirects) | |
 | Phase 1 | | |
