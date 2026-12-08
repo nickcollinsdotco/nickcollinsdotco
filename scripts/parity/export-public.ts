@@ -15,6 +15,7 @@ const { values } = parseArgs({
   options: {
     label: { type: "string", default: "framer" },
     only: { type: "string", multiple: true },
+    "fold-only": { type: "boolean", default: false },
     "dry-run": { type: "boolean", default: false },
   },
 });
@@ -40,7 +41,7 @@ let total = 0;
 for (const c of captures) {
   const source = capturePaths(labelDir, c.route, c.width, c.theme);
   const links: string[] = [];
-  for (const kind of ["fold", "full"] as const) {
+  for (const kind of (values["fold-only"] ? ["fold"] as const : ["fold", "full"] as const)) {
     if (!matches(source[kind], c[kind])) throw new Error(`${source[kind]} doesn't match captures.json; re-capture`);
     const input = sharp(readFileSync(source[kind]), { limitInputPixels: false });
     const { width = c.width, height = 0 } = await input.metadata();
@@ -71,7 +72,12 @@ if (values["dry-run"]) {
     mkdirSync(dirname(f.path), { recursive: true });
     writeFileSync(f.path, f.data);
   }
-  const index = [`# Parity captures: ${label}`, "", "| Route | Width | Theme | Fold | Full page |", "|---|---|---|---|---|", ...table, ""];
+  const index = [
+    `# Parity captures: ${label}`, "",
+    values["fold-only"] ? "| Route | Width | Theme | Fold |" : "| Route | Width | Theme | Fold | Full page |",
+    values["fold-only"] ? "|---|---|---|---|" : "|---|---|---|---|---|",
+    ...table, "",
+  ];
   writeFileSync(join(outDir, "index.md"), index.join("\n"));
   console.log(`written to ${relative(repoRoot, outDir)}`);
 }

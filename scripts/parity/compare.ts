@@ -42,12 +42,16 @@ function score(fileA: string, fileB: string, diffFile: string): number {
   const overlapWidth = Math.min(x.width, y.width);
   const overlapHeight = Math.min(x.height, y.height);
   const diff = new PNG({ width, height });
-  const changed = pixelmatch(pad(x, width, height).data, pad(y, width, height).data, diff.data, width, height, {
+  pixelmatch(pad(x, width, height).data, pad(y, width, height).data, diff.data, width, height, {
     threshold: 0.1,
   });
+  const overlapA = new PNG({ width: overlapWidth, height: overlapHeight });
+  const overlapB = new PNG({ width: overlapWidth, height: overlapHeight });
+  PNG.bitblt(x, overlapA, 0, 0, overlapWidth, overlapHeight, 0, 0);
+  PNG.bitblt(y, overlapB, 0, 0, overlapWidth, overlapHeight, 0, 0);
+  const changed = pixelmatch(overlapA.data, overlapB.data, null, overlapWidth, overlapHeight, { threshold: 0.1 });
   const outside = width * height - overlapWidth * overlapHeight;
-  // Padding is transparent, which pixelmatch blends toward a checkerboard; don't count it twice.
-  const total = Math.min(width * height, changed + (outside > 0 ? outside : 0));
+  const total = changed + outside;
   if (total > 0) writeFileSync(diffFile, PNG.sync.write(diff));
   return 1 - total / (width * height);
 }

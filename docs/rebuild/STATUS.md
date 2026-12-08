@@ -2,7 +2,7 @@
 
 Updated 2026-12-08 · orchestrator: Fable 5.2
 
-## Now: Phase 1. Parity fixes merged; final parity report running; preview waits on your Cloudflare OK
+## Now: Phase 1 build is done. The preview needs your Cloudflare OK; Gate A also needs the stealth answer
 
 Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Delegates branch from the tip at launch.
 
@@ -22,6 +22,7 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 2h. **Schema additions to close content gaps (schema, so I ask).** The live site has three things the locked schema can't hold: Stack tool icons, company logos in work history, and the Skills list on the three Orbital case studies. OK to add an optional `icon` to stack items, `logo` to experience items and `skills` (list of strings) to projects, then migrate them? Until then Stack ships as text tiles.
 2i. **A crop in branch history (privacy, your call).** The parity delegate's first commit on `rebuild/p1-parity-qa` (`883f593`, public, draft PR #17) included a small crop (about 370 px wide) showing the live Orbital thumbnail, which the importer holds for identifiable version history. It was removed in the next commit and never reached `rebuild/integration`; text in it is not legible at that size and the same image is on the live site today. Options: leave it; or I replace the branch with a clean one and delete the old branch and PR (GitHub may keep the old commit reachable by hash for a while). Say which.
 2j. **Calls I made in the fix round (D16), veto if you disagree.** Mobile project cards show the full summary as live (the excerpt with a popover is gone); the 404 gets its full-height panel and two sentences back; the empty hero is sized to its content until the ASCII effect exists.
+2k. **Three undeclared differences to accept or reject (taste).** The 404 page has the site footer (live has none); the footer uses text links, the email address and "Back to top" where live has icons, "Get in touch" and the mark; the contact heading still mentions forms though the form is gone. Also the 404 panel is taller than live at desktop. See `PARITY.md`.
 2a. **INVENTORY decisions.** 9 questions in `INVENTORY.md`. Most wait for Gate A. Sooner is useful for #2 (three hidden project pages are reachable by URL today, one of them Tradeify) and #3 (names visible inside product screenshots).
 3. **Cloudflare preview project.** OK to create one Worker, `nickcollins-site-preview`, on `workers.dev` for the Gate A preview? No DNS, domain or zone change. The URL is public but sends `noindex` and `Disallow: /`. Needs your account ID and a one-hour token with only Account → Workers Scripts → Write; I'll ask through the secure card once you say yes. Steps in `DEPLOY_PREVIEW.md`. Say if you'd rather run the upload yourself.
 5. **`docs/rebuild/FX_ASCII.md` is missing.** PLAN.md points to it for the ASCII hero effect (exact files and steps, the vendored DialKit build). It isn't in the repo. Drop it and the `fx/` files somewhere I can read, or say where they live. The hero effect waits on it; nothing else does.
@@ -59,17 +60,18 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 
 - Parity fix round merged (PR #18, Astra, plus two follow-ups of mine): 19 fixes checked against the live captures at three widths. Brand link colour, card pills and text, full card summaries on mobile, More Projects button, home sections in two columns, one-line side-project rows, history as disclosure cards, About heading, prose colour and section headings, Stack layout (icons still missing, Needs Nick 2h), case-study header at tablet, 404 panel with its two sentences. Suite green.
 
+- Parity report done (`PARITY.md`): **ready for the preview gate.** 60 capture sets reviewed, no high or medium defects left, five low ones listed with evidence. Type, layout, wrap (no overflow down to 320 px) and dark-theme audits done. Terra's third pass also stopped short, so I finished it myself (D17); say if you want an independent pass. Four more page-top offset fixes of mine went in with it.
+
 ## In progress
 
 | Task | Owner | State |
 |---|---|---|
-| Parity report | Terra · high | final pass running (base `761e9b7`, clean branch `rebuild/p1-parity-report`): recapture, rerun the comparison, verify the fixes, finish the type, layout, wrap and dark-theme audits. Replaces draft PR #17, which won't be merged |
 | D13 shapes | Sol · high | done, draft PR #8. Waiting on your yes |
 | Orbital v0 draft | Opus · high | done, reviewed. Waiting on your skim-approval (Needs Nick 0). Stays private until then |
 
 ## Next
 
-1. Review and merge the final parity report; fix anything it still finds.
+1. Deploy the preview once you OK the Cloudflare Worker, run the redirect probe and edge checks against it, then stop at Gate A.
 3. On your D13 yes: merge PR #8, then migrate the playground (171 items, media per D10), labs and side projects.
 4. On your Orbital approval: the other four v0 drafts (Opus).
 5. The preview deploy on your OK, then Gate A.

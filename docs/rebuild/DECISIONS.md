@@ -4,6 +4,9 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D17 · The orchestrator finished the parity report
+PLAN.md routes parity QA to Terra for fresh eyes. Terra ran three passes and each stopped short: scores without review, then six defects without the audits, then no report. Rather than a fourth pass, I reviewed the capture pairs, ran the type, layout, wrap and dark-theme audits and wrote `PARITY.md` myself, keeping Terra's harness fixes and its six findings (all confirmed and fixed). The model was available, so this is not the no-substitution rule; it does lose the independent reviewer, which is why the report says who looked. **Nick can ask for an independent pass before Gate A.**
+
 ### D16 · Parity fix round overrides three template departures
 The Templates work declared three departures from the live site that I've reversed after reviewing the capture pairs, because Gate A is a parity gate and each one read as a regression: project cards truncated the summary at 60 characters behind a popover (now the full summary at every width, as live); the 404 panel was shortened and lost its two sentences (restored); the home hero kept a viewport-height area for an effect that isn't built (sized to content until `FX_ASCII.md` arrives). The category label on cards stays as declared. **Taste: Nick can veto any of the three.**
 
