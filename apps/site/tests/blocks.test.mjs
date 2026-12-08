@@ -13,12 +13,22 @@ const attr = (node, name) => node.attrs?.find(attribute => attribute.name === na
 const tag = (nodes, name) => nodes.filter(node => node.tagName === name);
 
 test("case-study pages and the editor fixture render accessible static blocks", async () => {
-  // The content suite builds concurrently. Give this build its own loaders, cache and dist.
-  const root = await mkdtemp(join(tmpdir(), "study-blocks-"));
+  const workspace = await mkdtemp(join(tmpdir(), "study-blocks-"));
+  const root = join(workspace, "apps/site");
   try {
+    await mkdir(root, { recursive: true });
     await symlink(join(site, "node_modules"), join(root, "node_modules"), "junction");
-    for (const file of ["src", "astro.config.mjs", "tsconfig.json", "package.json"]) {
+    for (const file of ["src", "public", "astro.config.mjs", "tsconfig.json", "package.json", "budgets.json"]) {
       await cp(join(site, file), join(root, file), { recursive: true });
+    }
+    await mkdir(join(root, "scripts"));
+    await cp(join(site, "scripts/budgets.mjs"), join(root, "scripts/budgets.mjs"));
+    await mkdir(join(workspace, "docs/rebuild"), { recursive: true });
+    await cp(join(site, "../../docs/rebuild/redirect-map.json"), join(workspace, "docs/rebuild/redirect-map.json"));
+    await mkdir(join(workspace, "scripts/migrate/import"), { recursive: true });
+    await mkdir(join(workspace, "scripts/migrate/export"), { recursive: true });
+    for (const file of ["import/projects.mjs", "import/reviewed.json", "import/reviewed-copy.json", "export/common.mjs"]) {
+      await cp(join(site, "../../scripts/migrate", file), join(workspace, "scripts/migrate", file));
     }
     const projects = join(root, "src/content/projects");
     const fixture = join(site, "tests/fixtures/projects/orbital");
@@ -78,6 +88,6 @@ test("case-study pages and the editor fixture render accessible static blocks", 
       assert.equal(tag(nodes, "iframe").length, 0);
     }
   } finally {
-    await rm(root, { recursive: true, force: true });
+    await rm(workspace, { recursive: true, force: true });
   }
 });
