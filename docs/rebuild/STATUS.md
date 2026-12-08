@@ -4,12 +4,12 @@ Updated 2026-12-08 · orchestrator: Fable 5.2
 
 ## Now: Phase 0, capture
 
-Current integration SHA: `a7f9f26` on `rebuild/integration` (branched from `origin/main` `86c21dd`). Delegates branch from the tip at launch.
+Current integration SHA: see branch tip (was `8bc954f` before the parity export) on `rebuild/integration` (branched from `origin/main` `86c21dd`). Delegates branch from the tip at launch.
 
 ## Needs Nick
 
 0. **Codex (ChatGPT - TDFY) won't start delegates.** T3 fails with "Cannot create Codex shadow home entry 'db-backups' … already exists and is not a symlink". Every Astra, Sol and Terra task is paused until that stale folder is renamed. Exact fix is in the chat thread. I haven't switched accounts or models.
-1. **Privacy finding (stealth).** Details are in the chat thread and in `MIGRATE_OUT/PRIVATE_NOTES.md`, not here. Needs a decision before Gate A.
+1. **Privacy finding (stealth).** Details are in the chat thread and in `MIGRATE_OUT/PRIVATE_NOTES.md`, not here. Needs a decision before Gate A. It also decides whether the home captures can be published.
 2. **Codename order** S1–S3 (D7). Confirm or reorder.
 3. **Cloudflare preview project.** OK to create one Worker on `workers.dev` for the Gate A preview? Needs an API token; I'll ask through the secure card when it's time.
 4. **Zone export** from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`. Not urgent; required before the cutover plan. Mail notes are in `MIGRATE_OUT/PRIVATE_NOTES.md`.
@@ -22,6 +22,7 @@ Current integration SHA: `a7f9f26` on `rebuild/integration` (branched from `orig
 - DNS and mail recorded read-only → `DNS.md`.
 - Hosting: Workers Static Assets (D5).
 - Delegate accounts: TDFY for Claude and Codex.
+- Live capture done: 90 of 90, 0 failed, both themes asserted. 14 routes exported to `docs/rebuild/parity/framer/` (168 WebP, 26 MB; see its `index.md`). The home page's 12 captures stay private pending the stealth decision. `/playground` is cut at 20,000 px.
 - Screenshot harness merged (PR #3, Sonnet): `scripts/parity/` with capture, compare and a gated public export. Theme switching asserted per capture. Sample captures reviewed.
 
 ## In progress
@@ -30,7 +31,6 @@ Current integration SHA: `a7f9f26` on `rebuild/integration` (branched from `orig
 |---|---|---|
 | Export + manifest | Astra · medium | **paused**: Codex provider error at launch |
 | Component source dump | Astra · low | **paused**: same |
-| Full live capture (90 shots: 15 routes × 3 widths × 2 themes) | orchestrator runs the script (D8) | running, ~20 min, output to `MIGRATE_OUT` only |
 
 ## Next
 
