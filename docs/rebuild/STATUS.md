@@ -1,8 +1,30 @@
 # Rebuild status
 
-Updated 2026-12-08 · orchestrator: Fable 5.2
+Updated 2026-12-09 · orchestrator: Fable 5.2
 
-## Now: Phase 1 build is done. The preview needs your Cloudflare OK; Gate A also needs the stealth answer
+## Now: Gate A. The preview is live and waiting for your acceptance
+
+**Preview: https://nickcollins-site-preview.nfbcollins.workers.dev** (integration `a521ca5`, deployed 2026-12-09, Worker version `62d16594`). Public URL, sends `noindex` and `Disallow: /`. No DNS, domain or zone was touched.
+
+| Gate A report | Result |
+|---|---|
+| Route dispositions | `INVENTORY.md`, `REDIRECTS.md`. 11 pages built, 62 redirect rules, 10 sitemap URLs |
+| Redirects, verified on the edge | Probe: 107 pass, 0 fail, 2 expected differences (`/playground` D13, `/projects#instaslots` D15), 3 open (below), 4 production-only skipped |
+| HTTP status | Pages 200. Old URLs 308, or 307 where the rule is temporary in preview. Missing paths 404 with the custom page and a working "Did you mean" link. `/_headers`, `/_redirects`, `/s`, `/studio`, `/keystatic` all 404. Conditional request returns 304 |
+| Headers | `noindex`, CSP, nosniff, referrer and permissions policy on every response. Fonts and `/_astro` assets cached for a year, immutable. HTML revalidates |
+| Budgets | All 11 routes pass. Largest script payload 731 B Brotli (404), against 30 kB and 50 kB limits |
+| Smoke, axe, keyboard, touch, links | 0 failures across 11 pages, both themes |
+| Live browser pass | 11 routes at 1440 and 390, both themes: no console or CSP errors, no broken images, no horizontal overflow. Theme switch works and persists |
+| Visual similarity | `PARITY.md`: ready, no high or medium defects, five low |
+
+**Gate A decisions**
+
+1. **Accept the preview?** Yes / changes.
+2. **Stealth policy (D9):** "confirmed" or "keep strict". Still blocks sign-off.
+3. **Three hidden Framer drafts** (live but noindex): `/projects/orbital-copy`, `/projects/orbital-long`, `/projects/tradeify`. They 404 on the preview. Keep as 404 after cutover, or redirect each to `/projects/orbital`? I recommend redirect: costs nothing and saves any link you shared.
+4. **Hero image** for the ASCII effect (PLAN asks for a proposal here): I propose a real Orbital screen. Needs `FX_ASCII.md` first (Needs Nick 5).
+5. **CV PDF:** which file is canonical?
+6. **Delete the Cloudflare token** you made for the upload (API Tokens → ⋯ → Delete). I can't revoke it.
 
 Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Delegates branch from the tip at launch.
 
@@ -24,7 +46,7 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 2j. **Calls I made in the fix round (D16), veto if you disagree.** Mobile project cards show the full summary as live (the excerpt with a popover is gone); the 404 gets its full-height panel and two sentences back; the empty hero is sized to its content until the ASCII effect exists.
 2k. **Three undeclared differences to accept or reject (taste).** The 404 page has the site footer (live has none); the footer uses text links, the email address and "Back to top" where live has icons, "Get in touch" and the mark; the contact heading still mentions forms though the form is gone. Also the 404 panel is taller than live at desktop. See `PARITY.md`.
 2a. **INVENTORY decisions.** 9 questions in `INVENTORY.md`. Most wait for Gate A. Sooner is useful for #2 (three hidden project pages are reachable by URL today, one of them Tradeify) and #3 (names visible inside product screenshots).
-3. **Cloudflare preview project.** OK to create one Worker, `nickcollins-site-preview`, on `workers.dev` for the Gate A preview? No DNS, domain or zone change. The URL is public but sends `noindex` and `Disallow: /`. Needs your account ID and a one-hour token with only Account → Workers Scripts → Write; I'll ask through the secure card once you say yes. Steps in `DEPLOY_PREVIEW.md`. Say if you'd rather run the upload yourself.
+3. ~~**Cloudflare preview project.**~~ Done 2026-12-09 on your OK. Original ask: OK to create one Worker, `nickcollins-site-preview`, on `workers.dev` for the Gate A preview? No DNS, domain or zone change. The URL is public but sends `noindex` and `Disallow: /`. Needs your account ID and a one-hour token with only Account → Workers Scripts → Write; I'll ask through the secure card once you say yes. Steps in `DEPLOY_PREVIEW.md`. Say if you'd rather run the upload yourself.
 5. **`docs/rebuild/FX_ASCII.md` is missing.** PLAN.md points to it for the ASCII hero effect (exact files and steps, the vendored DialKit build). It isn't in the repo. Drop it and the `fx/` files somewhere I can read, or say where they live. The hero effect waits on it; nothing else does.
 4. **Zone export** from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`. Not urgent; required before the cutover plan. Mail notes are in `MIGRATE_OUT/PRIVATE_NOTES.md`.
 
@@ -71,10 +93,9 @@ Integration: `rebuild/integration` (branched from `origin/main` `86c21dd`). Dele
 
 ## Next
 
-1. Deploy the preview once you OK the Cloudflare Worker, run the redirect probe and edge checks against it, then stop at Gate A.
+1. Stopped at Gate A. Nothing after it starts until you accept the preview.
 3. On your D13 yes: merge PR #8, then migrate the playground (171 items, media per D10), labs and side projects.
 4. On your Orbital approval: the other four v0 drafts (Opus).
-5. The preview deploy on your OK, then Gate A.
 
 ## Blocked
 
