@@ -13,7 +13,7 @@ Nick's answers are in `DECISIONS.md`, D18 to D22.
 Nothing right now. Coming up, each a one-word answer:
 
 1. **Preview refresh.** Uploading the new build needs a Cloudflare token again. I'll ask once everything below has merged.
-2. **The other four case studies:** skim-approve each draft.
+2. **The other four case studies:** approve each draft, yes or no. Skilling and Skiller Whale are ready (`MIGRATE_OUT/v0/`); I recommend yes to both as written. Rule Engine and Design System follow.
 3. **The bake-off brief,** including whether Fable competes.
 
 Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`.
@@ -27,7 +27,7 @@ Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE
 | Playground: 160 public items and the page | Astra · medium | running. Images are reviewed before anything is pushed |
 | Home: ASCII hero, portrait, photo strip, "What I'm known for" | Astra · high | running |
 | Orbital v0 toned down and published; Rule Engine and Design System drafts | Opus · high | running. The two drafts stay private |
-| Skilling and Skiller Whale drafts | Opus · high | running. Private |
+| Skilling and Skiller Whale drafts | Opus · high | done and reviewed. Private, waiting on approval |
 
 ## Next
 
