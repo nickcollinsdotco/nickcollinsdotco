@@ -23,15 +23,15 @@ Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE
 
 | Task | Owner | State |
 |---|---|---|
-| Playground: the page and 138 of 160 items | Astra · medium | reviewed. 22 images are held back; the branch is being rebuilt without them, then a PR |
+| Bake-off brief | Sol · high | drafting. Comes to Nick before any contestant starts |
 | Rule Engine and Design System drafts | Opus · high | done and reviewed. Private, waiting on approval |
 | Skilling and Skiller Whale drafts | Opus · high | done and reviewed. Private, waiting on approval |
 
 ## Next
 
-1. Review and merge the remaining tasks, then one parity and polish pass (the About page still lacks its portrait and photos).
-2. Refresh the preview.
-3. Sol writes the bake-off brief. Nick approves it before any contestant starts.
+1. Refresh the preview once Nick says go.
+2. Publish the case-study drafts Nick approves.
+3. Nick approves the bake-off brief before any contestant starts.
 
 ## Blocked
 
@@ -79,6 +79,9 @@ Merging to `main`, cutover, DNS, edits to the live Framer site, cancelling Frame
 - Work history, logos and icons merged (PR #21, Astra): Tradeify added, Armstrong ends 2025, seven company logos, all 42 Stack icons, the skills list, and the copy fixes. Tradeify has no logo or summary because no approved one exists. I then set the About section headings back to the live size and enlarged the mobile Stack heading.
 - Home hero merged (PR #22, Astra): the Orbital rule builder behind the ASCII lens, dark in both themes, plus the portrait, "What I'm known for" and a four-photo strip. The shader matches the kit apart from its settings. It falls back to a still image without WebGL2 and draws one frame under reduced motion. Photos showing other people are left out. 40 tests, budgets and end-to-end pass on integration. See `FX.md`.
 - Orbital v0 published to integration (PR #20, Opus): Design Lead, Q4 2023 to Q4 2025, two decisions with the detail folded away, no outcome claims. Skills lists added to Orbital, Rule Engine and Design System.
+- Playground merged (PR #23, Astra): 138 items, masonry grid, keyboard and touch viewer, videos play only on request. 22 items are held back and were never pushed; I checked every file in the branch history. Playground is now in the nav. See `MIGRATION_PLAYGROUND.md`.
+- About has its portrait (a still from the live video, which is 66 MB and needs R2) and the same four photos as home. Photos of other people stay out until Nick says otherwise.
+- Polish pass over home, About, Playground, Orbital, Stack and Contact at 320 to 1,920 px in both themes: no overflow, no console errors. Footer links now sit in even rows on small screens.
 
 ## After this
 

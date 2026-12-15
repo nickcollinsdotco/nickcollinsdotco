@@ -170,6 +170,8 @@ details[open] .disclosure-sign::before { content: "−"; }
 .profiles a { background: var(--color-fill); border-radius: var(--radius-s); padding: var(--space-xs); }
 .foot h2 { color: var(--color-text-secondary); }
 .foot p, .foot nav { margin-block-start: var(--space-l); }
+/* Five links don't fit one line in a narrow column: two even rows, no orphan. */
+@media (max-width: 64rem) { .foot nav { display: grid; grid-template-columns: repeat(3, max-content); gap: var(--space-s) var(--space-l); } }
 .foot-base { justify-content: space-between; margin-block-start: var(--space-3xl); border-block-start: var(--border-width) solid var(--color-border-strong); padding-block-start: var(--space-l); }
 .missing { margin: var(--space-gutter); min-height: calc(100svh - var(--space-3xl) - 2 * var(--space-gutter)); display: grid; align-content: center; justify-items: center; gap: var(--space-l); background: light-dark(color-mix(in srgb, var(--color-text) 8%, var(--color-surface)), var(--color-surface-panel)); border-radius: var(--radius-xl); text-align: center; padding: var(--space-xl); }
 .missing > * { margin: 0; }
