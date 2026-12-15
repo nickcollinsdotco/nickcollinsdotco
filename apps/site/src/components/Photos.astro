@@ -1,0 +1,20 @@
+---
+import { Image } from "astro:assets";
+import bike from "../assets/home/bike.webp";
+import cats from "../assets/home/cats.webp";
+import hike from "../assets/home/hike.webp";
+import backgammon from "../assets/home/backgammon.webp";
+import "../styles/photos.css";
+
+const photos = [
+  { src: hike, alt: "Nick in a red jacket with walking poles across his shoulders below snowy peaks" },
+  { src: cats, alt: "Two cats perched on kitchen bins beneath a hanging wine rack" },
+  { src: backgammon, alt: "Nick playing backgammon on a sunny terrace" },
+  { src: bike, alt: "Nick lifting a road bike above his head in the mountains" },
+];
+---
+<section class="photos" aria-label="Life outside work" tabindex="0">
+  {photos.map(({ src, alt }) =>
+    <Image src={src} alt={alt} widths={[320, 480, 720, 960]} sizes="min(76vw, 450px)" />
+  )}
+</section>

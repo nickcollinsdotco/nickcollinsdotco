@@ -4,20 +4,11 @@ import { Image } from "astro:assets";
 import Layout from "../components/Layout.astro";
 import ProjectList from "../components/ProjectList.astro";
 import History from "../components/History.astro";
+import Photos from "../components/Photos.astro";
 import { listedProjects, sideProjects, siteSettings } from "../content/site-data";
 import portrait from "../assets/home/portrait.webp";
-import bike from "../assets/home/bike.webp";
-import cats from "../assets/home/cats.webp";
-import hike from "../assets/home/hike.webp";
-import backgammon from "../assets/home/backgammon.webp";
 import "../styles/home.css";
 
-const photos = [
-  { src: hike, alt: "Nick in a red jacket with walking poles across his shoulders below snowy peaks" },
-  { src: cats, alt: "Two cats perched on kitchen bins beneath a hanging wine rack" },
-  { src: backgammon, alt: "Nick playing backgammon on a sunny terrace" },
-  { src: bike, alt: "Nick lifting a road bike above his head in the mountains" },
-];
 const [site, projects, side, about] = await Promise.all([siteSettings(), listedProjects(), sideProjects(), getEntry("pages", "about")]);
 ---
 <Layout title={site.headline}>
@@ -57,11 +48,7 @@ const [site, projects, side, about] = await Promise.all([siteSettings(), listedP
         <li>High Fidelity Prototyping</li>
       </ul>
     </section>
-    <section class="photos" aria-label="Life outside work" tabindex="0">
-      {photos.map(({ src, alt }) =>
-        <Image src={src} alt={alt} widths={[320, 480, 720, 960]} sizes="min(76vw, 450px)" />
-      )}
-    </section>
+    <Photos />
   </div>
   <script is:inline defer src="/fx/bg-fx.js"></script>
 </Layout>

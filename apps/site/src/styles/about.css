@@ -1,0 +1,35 @@
+/* A still from the live portrait video. It leads on phones and sits beside
+   the biography from tablet up, where the history sections clear it. */
+.body-page.about .portrait {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+  margin-block-end: var(--space-xl);
+}
+
+.body-page.about .history-section { clear: both; }
+.body-page.about .photos { margin-block-start: var(--space-4xl); }
+
+@media (max-width: 47.999rem) {
+  .body-page.about { padding-block-start: var(--space-m); }
+}
+
+/* Keep the prose in its own column, so it never runs under the portrait. */
+@media (min-width: 48rem) {
+  .body-page.about {
+    --portrait: calc((100% - var(--space-2xl)) / 3);
+    --prose: calc(100% - var(--portrait) - var(--space-2xl));
+  }
+  .body-page.about .portrait {
+    float: inline-end;
+    width: var(--portrait);
+    margin-block-end: var(--space-4xl);
+  }
+  .body-page.about > p { max-inline-size: min(var(--prose), calc(var(--space-5xl) * 2 + var(--space-4xl))); }
+  .body-page.about > h1 { max-inline-size: var(--prose); }
+}
+
+@media (min-width: 64.0625rem) {
+  .body-page.about { --portrait: calc((100% - var(--space-2xl)) / 2); }
+}

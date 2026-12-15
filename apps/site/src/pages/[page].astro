@@ -3,6 +3,10 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import Layout from "../components/Layout.astro";
 import HistoryHeading from "../components/HistoryHeading.astro";
 import { blocks } from "../components/blocks";
+import { Image } from "astro:assets";
+import Photos from "../components/Photos.astro";
+import portrait from "../assets/about/portrait.webp";
+import "../styles/about.css";
 export async function getStaticPaths() {
   return (await getCollection("pages")).map(page => ({ params: { page: page.id }, props: { page } }));
 }
@@ -14,11 +18,13 @@ const tools = id === "stack" ? (await getCollection("stack")).sort((a,b) => a.da
 ---
 <Layout title={data.seo?.title ?? data.title} description={data.seo?.description ?? data.summary}>
   <article class:list={["body-page", id]}>
+    {id === "about" && <Image class="portrait" src={portrait} widths={[360, 540, 720, 1080]} sizes="(min-width: 64.0625rem) 46vw, (min-width: 48rem) 33vw, 100vw" loading="eager" fetchpriority="high" alt="Nick, long hair and beard, rendered as a glowing green terminal image" />}
     <Content components={id === "about" ? { ...blocks, h2: HistoryHeading } : blocks} />
     {id === "stack" && <ul class="tools">{tools.map(({ data }) => <li>
       <span class="tool-name">{data.name}</span>
       {data.icon && <img src={data.icon.src} alt="" width="128" height="128" loading="lazy" />}
       {data.note && <span class="tool-category">{data.note}</span>}
     </li>)}</ul>}
+    {id === "about" && <Photos />}
   </article>
 </Layout>

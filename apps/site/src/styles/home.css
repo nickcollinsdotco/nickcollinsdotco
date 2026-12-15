@@ -104,26 +104,6 @@ main .home { padding-block-start: 0; }
 
 .expertise li { margin: 0; }
 
-.photos {
-  display: flex;
-  gap: var(--space-l);
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-}
-
-.photos img {
-  flex: none;
-  width: min(76vw, calc(var(--space-5xl) * 1.875));
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: var(--radius-xl);
-  scroll-snap-align: start;
-}
-
-/* Keep the raised bicycle in frame. */
-.photos img:last-child { object-position: center top; }
-
 @media (min-width: 48rem) {
   .intro img { width: calc(var(--space-3xl) + var(--space-2xl) / 2); }
   .intro { gap: var(--space-l); }
