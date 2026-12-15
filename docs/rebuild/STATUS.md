@@ -10,22 +10,17 @@ Nick's answers are in `DECISIONS.md`, D18 to D22.
 
 ## Needs Nick
 
-Nothing right now. Coming up, each a one-word answer:
+Three one-word answers:
 
-1. **Preview refresh.** Uploading the new build needs a Cloudflare token again. I'll ask once everything below has merged.
-2. **The other four case studies:** approve each draft, yes or no. All four are ready (`MIGRATE_OUT/v0/`). I recommend yes to Skilling, Skiller Whale and Rule Engine as written. Design System has one line only you can confirm: that engineering built from the same token JSON.
-3. **22 playground images** show names, emails, account numbers or children's faces. Keep or hold? I recommend hold (list in `MIGRATE_OUT/reviews/playground-image-review.md`).
-4. **The bake-off brief,** including whether Fable competes.
+1. **Publish the four case-study drafts** (Skilling, Skiller Whale, Rule Engine, Design System, in `MIGRATE_OUT/v0/`), with the Design System ending Q4 2025? I recommend yes.
+2. **Refresh the preview?** I recommend yes. It needs a Cloudflare token, through a secure prompt.
+3. **Approve the bake-off brief** (PR #24): Opus against Astra, no Fable, 90 minutes each, free to keep, restyle or replace the hero? I recommend yes.
 
-Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`.
+Not urgent: 22 held playground images (`MIGRATE_OUT/reviews/playground-image-review.md`), and a zone export from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt` before the cutover plan.
 
 ## In progress
 
-| Task | Owner | State |
-|---|---|---|
-| Bake-off brief | Sol · high | drafting. Comes to Nick before any contestant starts |
-| Rule Engine and Design System drafts | Opus · high | done and reviewed. Private, waiting on approval |
-| Skilling and Skiller Whale drafts | Opus · high | done and reviewed. Private, waiting on approval |
+Nothing is running. Everything below waits on the answers above.
 
 ## Next
 
