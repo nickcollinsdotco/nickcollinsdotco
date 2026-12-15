@@ -39,6 +39,8 @@
 .study-meta > div + div { border-block-start: var(--border-width) solid var(--color-border); margin-block-start: var(--space-m); padding-block-start: var(--space-m); }
 .study-meta dt { margin-block-end: var(--space-xs); }
 .study-meta dd { font-size: var(--font-size-small); }
+.study-meta ul { margin: 0; padding-inline-start: var(--space-m); }
+.study-meta li { margin: 0; }
 .study-flow > * + *, .decision > * + * { margin-block-start: var(--space-l); }
 .study-flow > figure, .study-flow > .gallery { margin-block-start: var(--space-2xl); }
 .study-flow > :first-child { margin-block-start: 0; }

@@ -4,252 +4,294 @@
       "id": "figma",
       "name": "Figma",
       "note": "Design",
+      "icon": "/src/content/stack/items/figma/icon.png",
       "order": 1
     },
     {
       "id": "raycast",
       "name": "RAYCAST",
       "note": "Productivity",
+      "icon": "/src/content/stack/items/raycast/icon.png",
       "order": 2
     },
     {
       "id": "tokens-studio",
       "name": "Tokens Studio",
       "note": "Design Tokens",
+      "icon": "/src/content/stack/items/tokens-studio/icon.png",
       "order": 3
     },
     {
       "id": "linear",
       "name": "Linear",
       "note": "Project Management",
+      "icon": "/src/content/stack/items/linear/icon.png",
       "order": 4
     },
     {
       "id": "visual-studio",
       "name": "Visual Studio",
       "note": "Code",
+      "icon": "/src/content/stack/items/visual-studio/icon.png",
       "order": 5
     },
     {
       "id": "storybook",
       "name": "Storybook",
       "note": "Design/Dev",
+      "icon": "/src/content/stack/items/storybook/icon.png",
       "order": 6
     },
     {
       "id": "framer",
       "name": "Framer",
       "note": "Websites",
+      "icon": "/src/content/stack/items/framer/icon.png",
       "order": 7
     },
     {
       "id": "eagle",
       "name": "Eagle",
       "note": "Images",
+      "icon": "/src/content/stack/items/eagle/icon.png",
       "order": 8
     },
     {
       "id": "cleanshot",
       "name": "Cleanshot",
       "note": "Screenshots",
+      "icon": "/src/content/stack/items/cleanshot/icon.png",
       "order": 9
     },
     {
       "id": "pixelsnap",
       "name": "Pixelsnap",
       "note": "Design",
+      "icon": "/src/content/stack/items/pixelsnap/icon.png",
       "order": 10
     },
     {
       "id": "fontbase",
       "name": "Fontbase",
       "note": "Fonts",
+      "icon": "/src/content/stack/items/fontbase/icon.png",
       "order": 11
     },
     {
       "id": "screen-studio",
       "name": "Screen Studio",
       "note": "Recording",
+      "icon": "/src/content/stack/items/screen-studio/icon.png",
       "order": 12
     },
     {
       "id": "obsidian",
       "name": "Obsidian",
       "note": "Notes",
+      "icon": "/src/content/stack/items/obsidian/icon.png",
       "order": 13
     },
     {
       "id": "github",
       "name": "Github",
       "note": "Git",
+      "icon": "/src/content/stack/items/github/icon.png",
       "order": 14
     },
     {
       "id": "notion",
       "name": "Notion",
       "note": "Productivity",
+      "icon": "/src/content/stack/items/notion/icon.png",
       "order": 15
     },
     {
       "id": "creative-cloud",
       "name": "Creative Cloud",
       "note": "Design",
+      "icon": "/src/content/stack/items/creative-cloud/icon.png",
       "order": 16
     },
     {
       "id": "blender",
       "name": "Blender",
       "note": "3D",
+      "icon": "/src/content/stack/items/blender/icon.png",
       "order": 17
     },
     {
       "id": "spline",
       "name": "Spline",
       "note": "3D",
+      "icon": "/src/content/stack/items/spline/icon.png",
       "order": 18
     },
     {
       "id": "procreate",
       "name": "Procreate",
       "note": "Digital Art",
+      "icon": "/src/content/stack/items/procreate/icon.png",
       "order": 19
     },
     {
       "id": "aseprite",
       "name": "Aseprite",
       "note": "Pixels",
+      "icon": "/src/content/stack/items/aseprite/icon.png",
       "order": 20
     },
     {
       "id": "pixaki",
       "name": "Pixaki",
       "note": "Pixels",
+      "icon": "/src/content/stack/items/pixaki/icon.png",
       "order": 21
     },
     {
       "id": "magica-voxel",
       "name": "Magica Voxel",
       "note": "Voxels",
+      "icon": "/src/content/stack/items/magica-voxel/icon.png",
       "order": 22
     },
     {
       "id": "voxedit",
       "name": "Voxedit",
       "note": "Voxels",
+      "icon": "/src/content/stack/items/voxedit/icon.png",
       "order": 23
     },
     {
       "id": "minecraft",
       "name": "Minecraft",
       "note": "Voxels",
+      "icon": "/src/content/stack/items/minecraft/icon.png",
       "order": 24
     },
     {
       "id": "dropbox",
       "name": "Dropbox",
       "note": "Storage",
+      "icon": "/src/content/stack/items/dropbox/icon.png",
       "order": 25
     },
     {
       "id": "loom",
       "name": "Loom",
       "note": "Recording",
+      "icon": "/src/content/stack/items/loom/icon.png",
       "order": 26
     },
     {
       "id": "discord",
       "name": "Discord",
       "note": "Chat",
+      "icon": "/src/content/stack/items/discord/icon.png",
       "order": 27
     },
     {
       "id": "slack",
       "name": "Slack",
       "note": "Chat",
+      "icon": "/src/content/stack/items/slack/icon.png",
       "order": 28
     },
     {
       "id": "webflow",
       "name": "Webflow",
       "note": "Web",
+      "icon": "/src/content/stack/items/webflow/icon.png",
       "order": 29
     },
     {
       "id": "midjourney",
       "name": "Midjourney",
       "note": "AI",
+      "icon": "/src/content/stack/items/midjourney/icon.png",
       "order": 30
     },
     {
       "id": "arc",
       "name": "Arc",
       "note": "Browser",
+      "icon": "/src/content/stack/items/arc/icon.png",
       "order": 31
     },
     {
       "id": "cron",
       "name": "Cron",
       "note": "Calendar",
+      "icon": "/src/content/stack/items/cron/icon.png",
       "order": 32
     },
     {
       "id": "gpt",
       "name": "GPT",
       "note": "AI",
+      "icon": "/src/content/stack/items/gpt/icon.png",
       "order": 33
     },
     {
       "id": "spotify",
       "name": "Spotify",
       "note": "Music",
+      "icon": "/src/content/stack/items/spotify/icon.png",
       "order": 34
     },
     {
       "id": "endel",
       "name": "Endel",
       "note": "Music",
+      "icon": "/src/content/stack/items/endel/icon.png",
       "order": 35
     },
     {
       "id": "soundcloud",
       "name": "Soundcloud",
       "note": "Music",
+      "icon": "/src/content/stack/items/soundcloud/icon.png",
       "order": 36
     },
     {
       "id": "metamask",
       "name": "Metamask",
       "note": "Crypto",
+      "icon": "/src/content/stack/items/metamask/icon.png",
       "order": 37
     },
     {
       "id": "ledger",
       "name": "Ledger",
       "note": "Crypto",
+      "icon": "/src/content/stack/items/ledger/icon.png",
       "order": 38
     },
     {
       "id": "rainbow",
       "name": "Rainbow",
       "note": "Crypto",
+      "icon": "/src/content/stack/items/rainbow/icon.png",
       "order": 39
     },
     {
       "id": "1password",
       "name": "1Password",
       "note": "Security",
+      "icon": "/src/content/stack/items/1password/icon.png",
       "order": 40
     },
     {
       "id": "nord",
       "name": "Nord",
       "note": "VPN",
+      "icon": "/src/content/stack/items/nord/icon.png",
       "order": 41
     },
     {
       "id": "steam",
       "name": "Steam",
       "note": "Fun",
+      "icon": "/src/content/stack/items/steam/icon.png",
       "order": 42
     }
   ]

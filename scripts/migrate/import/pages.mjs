@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import reviewedCopy from "./reviewed-copy.json" with { type: "json" };
 import { outputRoot } from "../export/common.mjs";
 
 const site = new URL("../../../apps/site/", import.meta.url);
@@ -31,18 +33,20 @@ function node(rows, id) {
 const slug = text => text.toLowerCase().replaceAll("'", "").replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 const json = value => JSON.stringify(value, null, 2) + "\n";
 
-function history(page) {
+function history(page, asset) {
   return [...workIds, ...educationIds].map((id, index) => {
-    const { sxQGxJBfI: organisation, WvSCM3kyi: title, RjXqHRVUg: dates, GQKbQKTu1: html } = node(page.instances, id).controls;
+    const { sxQGxJBfI: organisation, WvSCM3kyi: title, RjXqHRVUg: dates, GQKbQKTu1: html, w9IOPuWSB: logo } = node(page.instances, id).controls;
     const match = /^(\d{4})(?:\s*-\s*(\d{4}|Today))?$/.exec(dates);
     if (!match) throw Error(`${organisation}: unsupported dates ${dates}`);
     const summary = html?.replaceAll('<p><br class="trailing-break"></p>', "")
-      .replaceAll("</p><p>", "\n\n").replace(/^<p>|<\/p>$/g, "").replaceAll("&amp;", "&");
+      .replaceAll("</p><p>", "\n\n").replace(/^<p>|<\/p>$/g, "").replaceAll("&amp;", "&").replaceAll("Poltical", "Political");
     if (summary && /[<>]/.test(summary)) throw Error(`Unrecognised markup in ${organisation}`);
     return {
       id: slug(organisation), kind: workIds.includes(id) ? "work" : "education",
-      organisation, title, start: match[1], end: match[2] === "Today" ? "present" : match[2],
-      summary: summary || undefined, order: index + 1,
+      organisation, title, start: match[1], end: organisation === "Armstrong Operations" ? "2025-Q4" : match[2] === "Today" ? "present" : match[2],
+      summary: summary || undefined,
+      logo: asset(logo, "experience", slug(organisation), "logo"),
+      order: index + 2,
     };
   });
 }
@@ -58,14 +62,21 @@ export async function importPages(exportDir = outputRoot(), contentDir = default
   const intro = aboutText("safr4DZBV");
   const paragraphs = aboutText("g_qCasG19").split(/\n{2,}/);
   const focus = paragraphs.pop();
-  const contactHeading = node(contact.texts, "CyUytV5Ju").text;
+  const contactHeading = node(contact.texts, "CyUytV5Ju").text.replace(/^If you prefer not to fill out forms, f/, "F");
   const stackHeading = node(stack.texts, "ZoRfeLAqv").text;
   const email = node(contact.instances, "rLFGfisGO").controls.gnxB9JgXH;
   if (email !== "hi@nickcollins.co") throw Error("Public contact address changed");
   const homeMeta = meta.find(entry => entry.url === "https://www.nickcollins.co/");
+  const images = new Map();
+  function asset(image, collection, id, field) {
+    if (!image) return;
+    const path = collection + "/items/" + id + "/" + field + ".png";
+    images.set(path, image.url);
+    return "/src/content/" + path;
+  }
   const tools = toolIds.map((id, index) => {
-    const { FLYjCt1Tj: name, hc5MivspW: note } = node(stack.instances, id).controls;
-    return { id: slug(name), name, note: note || undefined, order: index + 1 };
+    const { FLYjCt1Tj: name, hc5MivspW: note, gNXVuMdow: icon } = node(stack.instances, id).controls;
+    return { id: slug(name), name, note: note || undefined, icon: asset(icon, "stack", slug(name), "icon"), order: index + 1 };
   });
   const settings = {
     name: homeMeta.title.split(" | ")[0],
@@ -89,10 +100,30 @@ export async function importPages(exportDir = outputRoot(), contentDir = default
       "## " + aboutText("aRTg6RvMr"), "## " + aboutText("yGkYlcDWJ")),
     "pages/contact/index.mdx": mdx("Contact", contactHeading, "# " + contactHeading, `[${email}](mailto:${email})`),
     "pages/stack/index.mdx": mdx("Stack", stackHeading, "# " + stackHeading),
-    "experience.json": json({ items: history(about) }),
+    "experience.json": json({ items: [
+      { id: "tradeify", kind: "work", organisation: "Tradeify", title: "Design Engineer", start: "2026-Q4", end: "present", order: 1 },
+      ...history(about, asset),
+    ] }),
     "stack.json": json({ items: tools }),
     "site.json": json(settings),
   };
+  if (contentDir === defaultContent) {
+    for (const file of ["experience.json", "stack.json", "pages/contact/index.mdx"]) {
+      if (createHash("sha256").update(files[file]).digest("hex") !== reviewedCopy[file]) {
+        throw Error("Review changed page copy before importing " + file);
+      }
+    }
+  }
+  if (images.size) {
+    const { assets } = await read("../assets/index");
+    for (const [path, url] of images) {
+      const entry = assets.find(asset => asset.url === url);
+      if (!entry || !/^[a-f0-9]{64}$/.test(entry.sha256) || entry.format !== "png") throw Error("Missing PNG for " + path);
+      const bytes = await readFile(join(exportDir, "../assets/blobs", entry.sha256 + ".png"));
+      if (createHash("sha256").update(bytes).digest("hex") !== entry.sha256) throw Error("Invalid PNG for " + path);
+      files[path] = bytes;
+    }
+  }
   for (const [file, contents] of Object.entries(files)) {
     const destination = join(contentDir, file);
     await mkdir(dirname(destination), { recursive: true });

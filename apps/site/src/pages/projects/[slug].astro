@@ -26,17 +26,17 @@ const { thumbnail, timeline } = data;
 const poster = thumbnail.poster && await getImage({ src: thumbnail.poster, width: Math.min(1200, thumbnail.poster.width), format: "webp" });
 const period = (value: string) => value.split("-").reverse().join(" ");
 const meta = [
-  ["Client", data.client], ["My role", data.role], ["Team", data.team],
+  ["Client", data.client], ["My role", data.role], ["Skills", data.skills], ["Team", data.team],
   ["Timeline", timeline && [timeline.start, timeline.end].filter((v): v is string => !!v).map(period).join(" to ")],
   ["Platform", data.platform], ["Category", data.category],
-];
+] as const;
 const { Content } = await render(project);
 ---
 <Layout title={data.seo?.title ?? data.title} description={data.seo?.description ?? data.summary} noindex={data.visibility === "unlisted"}>
   <style is:inline set:html={studyStyles} />
   <article class="case-study">
     <header class="study-header">
-      <span class="study-status">{data.status.replace("-", " ")}</span>
+      {data.status !== "info" && <span class="study-status">{data.status.replace("-", " ")}</span>}
       <div class="study-heading"><h1>{data.title}</h1><p>{data.summary}</p></div>
       {thumbnail.video && poster
         ? <video src={thumbnail.video} poster={poster.src} width={poster.attributes.width} height={poster.attributes.height}
@@ -46,7 +46,10 @@ const { Content } = await render(project);
     <StudyBody prioritiseFirstImage={!!thumbnail.video}>
       <Content components={blocks} />
       <dl class="study-meta" slot="meta">
-        {meta.map(([label, value]) => value && <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        {meta.map(([label, value]) => value?.length ? <div>
+          <dt>{label}</dt>
+          <dd>{Array.isArray(value) ? <ul>{value.map(skill => <li>{skill}</li>)}</ul> : value}</dd>
+        </div> : null)}
       </dl>
     </StudyBody>
     {data.links.length > 0 && <nav aria-label="Project links">{data.links.map(({ href, label }) => <a href={href}>{label}</a>)}</nav>}
