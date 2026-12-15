@@ -13,8 +13,9 @@ Nick's answers are in `DECISIONS.md`, D18 to D22.
 Nothing right now. Coming up, each a one-word answer:
 
 1. **Preview refresh.** Uploading the new build needs a Cloudflare token again. I'll ask once everything below has merged.
-2. **The other four case studies:** approve each draft, yes or no. Skilling and Skiller Whale are ready (`MIGRATE_OUT/v0/`); I recommend yes to both as written. Rule Engine and Design System follow.
-3. **The bake-off brief,** including whether Fable competes.
+2. **The other four case studies:** approve each draft, yes or no. All four are ready (`MIGRATE_OUT/v0/`). I recommend yes to Skilling, Skiller Whale and Rule Engine as written. Design System has one line only you can confirm: that engineering built from the same token JSON.
+3. **22 playground images** show names, emails, account numbers or children's faces. Keep or hold? I recommend hold (list in `MIGRATE_OUT/reviews/playground-image-review.md`).
+4. **The bake-off brief,** including whether Fable competes.
 
 Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`.
 
@@ -22,8 +23,8 @@ Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE
 
 | Task | Owner | State |
 |---|---|---|
-| Playground: 160 public items and the page | Astra · medium | running. Images are reviewed before anything is pushed |
-| Orbital v0 toned down and published; Rule Engine and Design System drafts | Opus · high | running. The two drafts stay private |
+| Playground: the page and 138 of 160 items | Astra · medium | reviewed. 22 images are held back; the branch is being rebuilt without them, then a PR |
+| Rule Engine and Design System drafts | Opus · high | done and reviewed. Private, waiting on approval |
 | Skilling and Skiller Whale drafts | Opus · high | done and reviewed. Private, waiting on approval |
 
 ## Next
@@ -77,6 +78,7 @@ Merging to `main`, cutover, DNS, edits to the live Framer site, cancelling Frame
 - URLs and cards merged (PR #19, Astra): every card URL redirects for good, the two Orbital drafts go to `/projects/orbital`, `/projects/tradeify` and `/cv.pdf` are 404s, and Instaslots is gone. Two Skilling cards lose dates that fall after the Skilling role ended. INFO pills are hidden on cards. 37 tests pass.
 - Work history, logos and icons merged (PR #21, Astra): Tradeify added, Armstrong ends 2025, seven company logos, all 42 Stack icons, the skills list, and the copy fixes. Tradeify has no logo or summary because no approved one exists. I then set the About section headings back to the live size and enlarged the mobile Stack heading.
 - Home hero merged (PR #22, Astra): the Orbital rule builder behind the ASCII lens, dark in both themes, plus the portrait, "What I'm known for" and a four-photo strip. The shader matches the kit apart from its settings. It falls back to a still image without WebGL2 and draws one frame under reduced motion. Photos showing other people are left out. 40 tests, budgets and end-to-end pass on integration. See `FX.md`.
+- Orbital v0 published to integration (PR #20, Opus): Design Lead, Q4 2023 to Q4 2025, two decisions with the detail folded away, no outcome claims. Skills lists added to Orbital, Rule Engine and Design System.
 
 ## After this
 
