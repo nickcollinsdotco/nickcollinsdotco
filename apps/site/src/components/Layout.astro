@@ -18,7 +18,7 @@ const path = Astro.url.pathname.replace(/(?:\/index)?\.html$|\/$/, "") || "/";
 const canonical = new URL(path, Astro.site);
 const pageTitle = `${title} · ${site.name}`;
 const links = [
-  ["Home", "/"], ["Projects", "/projects"], ["About", "/about"], ["Stack", "/stack"], ["Contact", "/contact"]
+  ["Home", "/"], ["Projects", "/projects"], ["About", "/about"], ["Playground", "/playground"], ["Stack", "/stack"], ["Contact", "/contact"]
 ];
 ---
 <!doctype html>
@@ -71,7 +71,7 @@ const links = [
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
-      <a class="brand" href="/" aria-current={path === "/" ? "page" : undefined}><span class="mark" aria-hidden="true">◔ ◡ ◔</span>{site.name}<span class="role">{site.headline}</span></a>
+      <a class="brand" href="/" aria-current={path === "/" ? "page" : undefined}><span class="mark" aria-hidden="true">◔◡◔</span>{site.name}<span class="role">{site.headline}</span></a>
       <nav class="wide-nav" aria-label="Main">{links.map(([label, url]) => <a href={url} aria-current={path === url ? "page" : undefined}>{label}</a>)}</nav>
       <button id="theme" type="button" aria-label="Switch colour theme">◐</button>
       <details class="menu"><summary>Menu</summary><nav aria-label="Main">{links.map(([label, url]) => <a href={url} aria-current={path === url ? "page" : undefined}>{label}</a>)}</nav></details>

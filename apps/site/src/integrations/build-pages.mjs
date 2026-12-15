@@ -29,7 +29,7 @@ export function inspectPage(html) {
 }
 
 export function buildHeaders(pages, preview) {
-  const known = [["theme-choice", "/"], ["nearest-match", "/404"]];
+  const known = [["theme-choice", "/"], ["nearest-match", "/404"], ["playground-viewer", "/playground"]];
   const allowed = new Map(known.map(([id, path]) => {
     const scripts = pages.get(path)?.scripts.filter(script => script.id === id);
     if (scripts?.length !== 1) throw new Error("Missing or repeated inline script " + id + " on " + path);
@@ -38,7 +38,8 @@ export function buildHeaders(pages, preview) {
   for (const [path, { scripts }] of pages) {
     const seen = new Set();
     for (const { id, hash } of scripts) {
-      if (allowed.get(id) !== hash || seen.has(id) || (id === "nearest-match" && path !== "/404")) {
+      if (allowed.get(id) !== hash || seen.has(id) ||
+          (id !== "theme-choice" && !known.some(([name, route]) => name === id && route === path))) {
         throw new Error("Inline script is missing from the CSP allowlist on " + path + ": " + (id ?? "(no id)"));
       }
       seen.add(id);
@@ -46,6 +47,8 @@ export function buildHeaders(pages, preview) {
   }
 
   const videos = [
+    "https://framerusercontent.com/assets/5RU4FDVHnS755Tonarq1JiP7wTw.mp4",
+    "https://framerusercontent.com/assets/6diaBa1CBzIsm0pLAgRA3Ck.mp4",
     "https://framerusercontent.com/assets/BPGJhNK60SSPTmcBvmdACkadUqE.mp4",
     "https://framerusercontent.com/assets/ZGaahBBbFzJ0UYYyAHSgT2gAVXo.mp4",
   ];

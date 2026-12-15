@@ -17,7 +17,6 @@ import { serveBuild } from "../scripts/lighthouse.mjs";
 import { buildHeaders, inspectPage, publicRoutes, sitemaps } from "../src/integrations/build-pages.mjs";
 import { buildRedirects, redirectMap } from "../src/integrations/redirects.mjs";
 import { checkReviewedRoutes } from "../src/integrations/plumbing.mjs";
-import { playgroundGap } from "../src/integrations/reviewed-gaps.mjs";
 
 const app = fileURLToPath(new URL("../", import.meta.url));
 const run = promisify(execFile);
@@ -113,22 +112,16 @@ function assertHeaders(response, preview) {
   assert.match(csp, /(?:^|; )frame-ancestors 'none'(?:;|$)/);
   assert.match(csp, /(?:^|; )font-src 'self'(?:;|$)/);
   assert.match(csp, /(?:^|; )img-src 'self'(?:;|$)/);
-  assert.match(csp, /(?:^|; )media-src 'self' https:\/\/framerusercontent\.com\/assets\/[\w]+\.mp4 https:\/\/framerusercontent\.com\/assets\/[\w]+\.mp4(?:;|$)/);
+  assert.match(csp, /(?:^|; )media-src 'self'( https:\/\/framerusercontent\.com\/assets\/[\w]+\.mp4){4}(?:;|$)/);
   const script = csp.split("; ").find(directive => directive.startsWith("script-src "));
-  assert.match(script, /^script-src 'self'( 'sha256-[A-Za-z0-9+/]+='){2}$/);
+  assert.match(script, /^script-src 'self'( 'sha256-[A-Za-z0-9+/]+='){3}$/);
   return script;
 }
 
-async function checkMap(origin, preview, pages, t) {
+async function checkMap(origin, preview) {
   const rows = redirectMap.rows.filter(row => row.mechanism !== "cloudflare-rule");
-  let notedPlayground = false;
   for (const row of rows) {
-    let status = row.status;
-    if (row.path === playgroundGap.path) {
-      assert.ok(!pages.has(row.path), "remove the resolved playground exception");
-      status = 404;
-      notedPlayground = true;
-    }
+    const status = row.status;
     for (const method of ["GET", "HEAD"]) {
       const response = await fetchPath(origin, row.path, method);
       assert.equal(response.status, status, method + " " + row.path);
@@ -140,10 +133,9 @@ async function checkMap(origin, preview, pages, t) {
     if (row.disposition === "redirect" && row.to.startsWith("/")) {
       const next = await fetchPath(origin, row.to, "HEAD");
       assert.equal(next.headers.get("location"), null, "redirect chain from " + row.path);
-      assert.equal(next.status, ["/404", playgroundGap.path].includes(row.to) ? 404 : 200);
+      assert.equal(next.status, row.to === "/404" ? 404 : 200);
     }
   }
-  if (notedPlayground) t.diagnostic("Gate A: " + playgroundGap.reason);
   const card = rows.find(row => !row.alias && row.to?.startsWith("/projects#"));
   const query = "?ref=x&ref=y%20z";
   for (const [path, status, location] of [
@@ -182,7 +174,7 @@ for (const env of ["preview", "production"]) {
     const redirected = new Set(redirectMap.rows.filter(row => row.disposition === "redirect").map(row => row.path));
     const expectedPublic = new Set([...pages.keys()].filter(route =>
       route !== "/404" && !redirected.has(route) && !["unlisted", "delisted"].includes(entries.get(route)?.visibility)));
-    await checkMap(origin, preview, pages, t);
+    await checkMap(origin, preview);
 
     let missing;
     for (const [path] of pages) {
@@ -331,10 +323,11 @@ test("plumbing checks reject planted defects", () => {
   const html = new Map([
     ["/", inspectPage(theme)],
     ["/404", inspectPage(theme + '<script id="nearest-match">void 0</script>')],
+    ["/playground", inspectPage(theme + '<script id="playground-viewer">void 0</script>')],
     ["/quiet", inspectPage('<meta name="robots" content="noindex">')],
   ]);
   assert.doesNotThrow(() => buildHeaders(html, true));
-  assert.deepEqual(publicRoutes(html, redirectMap), ["/"]);
+  assert.deepEqual(publicRoutes(html, redirectMap), ["/", "/playground"]);
   const planted = sitemaps(["/", "/quiet"]);
   assert.throws(() => assertSitemap(parseXml(planted.get("sitemap.xml")),
     new Map([["/sitemap-pages.xml", parseXml(planted.get("sitemap-pages.xml"))]]), ["/"]), /exactly the public routes/);
@@ -344,15 +337,12 @@ test("plumbing checks reject planted defects", () => {
   assert.throws(() => buildHeaders(html, true), /missing from the CSP allowlist/);
 });
 
-test("the playground exception expires when the page appears", () => {
-  const map = { rows: redirectMap.rows.filter(row => row.path === playgroundGap.path) };
+test("kept routes must be built", () => {
+  const map = { rows: [{ path: "/playground", disposition: "keep" }] };
   const build = { files: new Map(), pages: new Map() };
-  const pages = new Map([["/projects", inspectPage("<main></main>")]]);
-  assert.deepEqual(checkReviewedRoutes(map, build, pages), [
-    playgroundGap.path + ": " + playgroundGap.reason,
-  ]);
-  build.pages.set(playgroundGap.path, "/playground.html");
-  assert.throws(() => checkReviewedRoutes(map, build, pages), /kept page now exists/);
+  assert.throws(() => checkReviewedRoutes(map, build, new Map()), /Kept route is missing/);
+  build.pages.set("/playground", "/playground.html");
+  assert.doesNotThrow(() => checkReviewedRoutes(map, build, new Map()));
 });
 
 test("card redirects require a unique anchor", () => {

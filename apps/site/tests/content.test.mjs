@@ -50,7 +50,7 @@ test("all content builds under Zod with frozen slugs, canonical pages and approv
   const output = join(site, "dist");
   const dist = (await pathsFrom(output)).map((path) => relative(output, path).replaceAll("\\", "/"));
   const htmlFiles = dist.filter((path) => path.endsWith(".html"));
-  for (const path of ["index.html", "projects.html", "projects/orbital.html", "about.html", "stack.html", "contact.html", "404.html"]) {
+  for (const path of ["index.html", "projects.html", "playground.html", "projects/orbital.html", "about.html", "stack.html", "contact.html", "404.html"]) {
     assert.ok(htmlFiles.includes(path), `Missing ${path}`);
   }
   assert.ok(dist.every((path) => !/(?:^|\/)(?:keystatic|api)(?:\/|\.|$)/.test(path)));
@@ -66,12 +66,13 @@ test("all content builds under Zod with frozen slugs, canonical pages and approv
       html = html.replace(hero, "");
     }
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-    assert.equal(scripts.length, path === "404.html" ? 2 : 1, path);
-    const [theme, nearest] = scripts;
-    if (nearest) {
-      assert.match(nearest[1], /id="nearest-match"/);
-      assert.doesNotMatch(nearest[1], /\bsrc=/);
-      assert.ok(brotliCompressSync(nearest[2]).length < 1000, path);
+    assert.equal(scripts.length, ["404.html", "playground.html"].includes(path) ? 2 : 1, path);
+    const [theme, extra] = scripts;
+    if (extra) {
+      const viewer = path === "playground.html";
+      assert.match(extra[1], viewer ? /id="playground-viewer"/ : /id="nearest-match"/);
+      assert.doesNotMatch(extra[1], /\bsrc=/);
+      assert.ok(brotliCompressSync(extra[2]).length < (viewer ? 4000 : 1000), path);
     }
     const [, attributes, source] = theme;
     assert.match(attributes, /id="theme-choice"/);

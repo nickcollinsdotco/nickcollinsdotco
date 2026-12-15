@@ -4,18 +4,13 @@ import { fileURLToPath } from "node:url";
 import { readBuild } from "../../scripts/budgets.mjs";
 import { addSuggestions, buildHeaders, inspectPage, publicRoutes, sitemaps } from "./build-pages.mjs";
 import { buildRedirects, missingPath, redirectMap } from "./redirects.mjs";
-import { playgroundGap } from "./reviewed-gaps.mjs";
 import { isPreview } from "./site.mjs";
 
 export function checkReviewedRoutes(map, build, pages, generated = new Map()) {
-  const gaps = [];
   for (const { path, disposition } of map.rows) {
     if (disposition !== "keep") continue;
     const built = build.pages.has(path) || build.files.has(path) || generated.has(path.slice(1));
-    if (path === playgroundGap.path) {
-      if (built) throw new Error("Remove the expected playground gap. The kept page now exists.");
-      gaps.push(path + ": " + playgroundGap.reason);
-    } else if (!built) {
+    if (!built) {
       throw new Error("Kept route is missing from the build: " + path);
     }
   }
@@ -27,7 +22,6 @@ export function checkReviewedRoutes(map, build, pages, generated = new Map()) {
       throw new Error("Expected one redirect destination anchor: " + target);
     }
   }
-  return gaps;
 }
 
 /** @returns {import("astro").AstroIntegration} */
@@ -51,7 +45,7 @@ export default function plumbing() {
         const pages = new Map([...html].map(([path, text]) => [path, inspectPage(text)]));
         const routes = publicRoutes(pages, redirectMap);
         const sitemap = sitemaps(routes);
-        for (const gap of checkReviewedRoutes(redirectMap, build, pages, sitemap)) logger.warn("Gate A: " + gap);
+        checkReviewedRoutes(redirectMap, build, pages, sitemap);
         const missing = addSuggestions(html.get("/404"), pages, routes, redirectMap);
         pages.set("/404", inspectPage(missing));
         const headers = buildHeaders(pages, isPreview);
