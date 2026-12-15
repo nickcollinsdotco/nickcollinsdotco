@@ -126,7 +126,6 @@ export const CARD_SLUGS = [
   "dreamz",
   "edv",
   "hard-rock-bet",
-  "instaslots",
   "kew-labs",
   "new-century-education",
   "pirateplay",

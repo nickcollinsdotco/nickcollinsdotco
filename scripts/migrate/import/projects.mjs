@@ -15,7 +15,6 @@ const { dump } = require("js-yaml");
 const sharp = require("sharp");
 const { decodeHTML } = require("entities");
 
-export const held = { instaslots: "thumbnail shows a partial personal email address" };
 const studies = { orbital: "overview", "orbital-rule-engine": "deep-dive",
   "orbital-design-system": "deep-dive", skilling: "standalone", "skiller-whale": "standalone" };
 const skilling = "skilling-onboarding-2.0";
@@ -41,6 +40,8 @@ function summary(input) {
 function frontmatter(row, slug, order, thumbnail) {
   const field = (name) => value(row, name)?.trim() || undefined;
   const study = studies[slug];
+  // These template rows have placeholder clients and dates after the Skilling role ended.
+  const template = ["skilling-rebrand", "skilling-design-system"].includes(slug);
   const tags = (field("0 Category") ?? "").split(",").map((tag) => tag.trim()).filter(Boolean);
   return {
     title: slug === "skilling" ? field("2 Client") : field("0 Project Title"),
@@ -49,8 +50,8 @@ function frontmatter(row, slug, order, thumbnail) {
     draft: study ? "v0" : "final",
     status: slug === "orbital" ? "shipped" : field("1 Status").toLowerCase().replaceAll(" ", "-"),
     featured: value(row, "Featured") === true, visibility: "public", order,
-    timeline: timeline(field("2 Timeline (Date)")),
-    client: ["skilling-rebrand", "skilling-design-system"].includes(slug) ? undefined : field("2 Client"),
+    timeline: template ? {} : timeline(field("2 Timeline (Date)")),
+    client: template ? undefined : field("2 Client"),
     role: field("2 My Role"), platform: field("2 Platform"), category: tags[0], tags, skills: [],
     summary: summary(field("1 Short Description")), thumbnail,
     links: ["2 Button 1", "2 Button 2"].map(field).filter((url) => url?.startsWith("https://"))
@@ -169,7 +170,7 @@ export async function importProjects({ exportDir = outputRoot(), siteDir = site,
   const index = new Map(inventory.assets.map((asset) => [asset.url, asset]));
   const urls = new Set(manifest.assets.map(({ url }) => url));
   const rows = collection.items.filter((row) => !row.draft && !value(row, "Hidden") && Object.hasOwn(allow, row.slug));
-  const ordered = rows.filter((row) => row.slug !== "skilling-trader" && !Object.hasOwn(held, row.slug))
+  const ordered = rows.filter((row) => row.slug !== "skilling-trader")
     .sort((a, b) => value(a, "#") - value(b, "#"));
   const files = new Map();
   for (const [order, row] of ordered.entries()) {

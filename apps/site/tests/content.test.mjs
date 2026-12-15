@@ -8,7 +8,7 @@ import { brotliCompressSync } from "node:zlib";
 import { load } from "js-yaml";
 import ts from "typescript";
 import { parseItems } from "../src/content/aggregate.mjs";
-import { importProjects, held } from "../../../scripts/migrate/import/projects.mjs";
+import { importProjects } from "../../../scripts/migrate/import/projects.mjs";
 import { build, built, content, pathsFrom, site } from "./support.mjs";
 
 test("aggregate rows must have unique top-level string IDs", () => {
@@ -46,7 +46,7 @@ test("all content builds under Zod with frozen slugs, canonical pages and approv
     const data = load((await readFile(path, "utf8")).split("---\n")[1]);
     assert.ok((data.kind === "case-study" ? caseStudies : cards).has(id), `Unexpected project ID ${id}`);
   }
-  assert.deepEqual(ids, new Set([...caseStudies, ...cards].filter((slug) => !Object.hasOwn(held, slug))));
+  assert.deepEqual(ids, new Set([...caseStudies, ...cards]));
   const output = join(site, "dist");
   const dist = (await pathsFrom(output)).map((path) => relative(output, path).replaceAll("\\", "/"));
   const htmlFiles = dist.filter((path) => path.endsWith(".html"));
@@ -84,7 +84,7 @@ test("all content builds under Zod with frozen slugs, canonical pages and approv
   }
   const listing = await built("projects.html");
   for (const card of cards) {
-    assert.equal(listing.includes(`id="${card}"`), !Object.hasOwn(held, card), card);
+    assert.ok(listing.includes(`id="${card}"`), card);
   }
   assert.deepEqual(htmlFiles.filter((file) => file.startsWith("projects/")).sort(),
     [...caseStudies].map((slug) => `projects/${slug}.html`).sort());
