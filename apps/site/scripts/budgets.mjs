@@ -96,7 +96,7 @@ function resolveUrl(reference, base) {
   return url;
 }
 
-function htmlReferences(html, pageUrl, addScript, addInline, errors) {
+function htmlReferences(html, pageUrl, addScript, addInline, errors, allowHero = false) {
   for (const node of elements(parseHtml(html, { sourceCodeLocationInfo: true }))) {
     if (!node.sourceCodeLocation) continue;
     const attrs = new Map(node.attrs.map(({ name, value }) => [name, value]));
@@ -138,7 +138,11 @@ function htmlReferences(html, pageUrl, addScript, addInline, errors) {
       }
       if (!isScriptType(type)) continue;
       const source = attrs.get("src") ?? attrs.get("href");
-      if (source !== undefined) addScript(source, location, pageUrl, type === "module");
+      if (allowHero && attrs.size === 2 && attrs.has("defer") && attrs.get("src") === "/fx/bg-fx.js") {
+        // Only the first classic home script may initialise the lens after interaction or 5s.
+        allowHero = false;
+        addScript(source, location, pageUrl, false, true);
+      } else if (source !== undefined) addScript(source, location, pageUrl, type === "module");
       else {
         const { startTag, endTag } = node.sourceCodeLocation;
         const source = html.slice(startTag.endOffset, endTag?.startOffset);
@@ -160,7 +164,9 @@ function htmlReferences(html, pageUrl, addScript, addInline, errors) {
         else {
           try {
             const url = resolveUrl(href, pageUrl);
-            if (url.origin === pageUrl.origin && effects.test(url.pathname)) {
+            const fallback = pageUrl.pathname === "/" && as === "image" && rel.includes("preload") &&
+              ["/fx/bg-portrait.webp", "/fx/bg-2560.webp"].includes(href);
+            if (!fallback && url.origin === pageUrl.origin && effects.test(url.pathname)) {
               errors.push(location + " eagerly references " + url.pathname + " (fx must load after the trigger)");
             }
           } catch {
@@ -187,7 +193,7 @@ async function checkPage(route, html, settings, files, loadScript, parseScript) 
   const requests = new Set();
   const visited = new Map();
 
-  function addScript(reference, from, base, module) {
+  function addScript(reference, from, base, module, hero = false) {
     let url;
     try {
       if (!reference.trim()) throw new Error("Empty URL");
@@ -204,11 +210,11 @@ async function checkPage(route, html, settings, files, loadScript, parseScript) 
       errors.push(from + " references a forbidden build path");
       return;
     }
-    if (effects.test(url.pathname)) {
+    if (effects.test(url.pathname) && !hero) {
       errors.push(from + " eagerly references " + url.pathname + " (fx must load after the trigger)");
       return;
     }
-    graph.push({ url, from, module });
+    graph.push({ url, from, module, hero });
   }
 
   function followImports(source, from, base, module) {
@@ -231,9 +237,9 @@ async function checkPage(route, html, settings, files, loadScript, parseScript) 
     if (!source) return;
     contributors.push({ source: label, ...compressed(Buffer.from(source)) });
     followImports(source, label, pageUrl, module);
-  }, errors);
+  }, errors, route === "/");
 
-  for (const { url, from, module } of graph) {
+  for (const { url, from, module, hero } of graph) {
     const request = url.pathname + url.search;
     if (visited.get(request) === true || visited.get(request) === module) continue;
     visited.set(request, module);
@@ -242,7 +248,7 @@ async function checkPage(route, html, settings, files, loadScript, parseScript) 
       continue;
     }
     const { source, sizes } = await loadScript(url.pathname);
-    if (!requests.has(request)) {
+    if (!hero && !requests.has(request)) {
       requests.add(request);
       contributors.push({ source: request, ...sizes });
     }

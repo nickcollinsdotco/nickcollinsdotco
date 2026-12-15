@@ -53,10 +53,18 @@ test("all content builds under Zod with frozen slugs, canonical pages and approv
   for (const path of ["index.html", "projects.html", "projects/orbital.html", "about.html", "stack.html", "contact.html", "404.html"]) {
     assert.ok(htmlFiles.includes(path), `Missing ${path}`);
   }
-  assert.ok(dist.every((path) => !/(?:^|\/)(?:keystatic|api)(?:\/|\.|$)|\.(?:mjs|js)$/.test(path)));
+  assert.ok(dist.every((path) => !/(?:^|\/)(?:keystatic|api)(?:\/|\.|$)/.test(path)));
+  assert.deepEqual(dist.filter(path => /\.m?js$/.test(path)).sort(), [
+    "fx/bg-fx.js", "fx/tune.js", "fx/vendor/dialkit/browser.global.js",
+  ]);
   let themeScript;
   for (const path of htmlFiles) {
-    const html = await built(path);
+    let html = await built(path);
+    if (path === "index.html") {
+      const hero = '<script defer src="/fx/bg-fx.js"></script>';
+      assert.ok(html.includes(hero));
+      html = html.replace(hero, "");
+    }
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
     assert.equal(scripts.length, path === "404.html" ? 2 : 1, path);
     const [theme, nearest] = scripts;
