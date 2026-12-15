@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { readBuild } from "../../scripts/budgets.mjs";
 import { addSuggestions, buildHeaders, inspectPage, publicRoutes, sitemaps } from "./build-pages.mjs";
 import { buildRedirects, missingPath, redirectMap } from "./redirects.mjs";
-import { heldProjectGaps, playgroundGap } from "./reviewed-gaps.mjs";
+import { playgroundGap } from "./reviewed-gaps.mjs";
 import { isPreview } from "./site.mjs";
 
 export function checkReviewedRoutes(map, build, pages, generated = new Map()) {
@@ -20,14 +20,10 @@ export function checkReviewedRoutes(map, build, pages, generated = new Map()) {
     }
   }
 
-  const held = heldProjectGaps(map);
   const fragments = new Set(map.rows.filter(row => row.to?.startsWith("/projects#")).map(row => row.to));
   for (const target of fragments) {
     const count = pages.get("/projects")?.ids.get(target.split("#")[1]) ?? 0;
-    if (held.has(target)) {
-      if (count) throw new Error("Remove the expected held-card gap. The anchor now exists: " + target);
-      gaps.push(target + ": " + held.get(target));
-    } else if (count !== 1) {
+    if (count !== 1) {
       throw new Error("Expected one redirect destination anchor: " + target);
     }
   }
@@ -49,7 +45,7 @@ export default function plumbing() {
           if (build.files.has("/" + file)) throw new Error("Build already contains generated file " + file);
         }
 
-        const redirects = buildRedirects(redirectMap, build, isPreview);
+        const redirects = buildRedirects(redirectMap, build);
         const html = new Map(await Promise.all([...build.pages].map(async ([route, path]) =>
           [route, await readFile(build.files.get(path), "utf8")])));
         const pages = new Map([...html].map(([path, text]) => [path, inspectPage(text)]));

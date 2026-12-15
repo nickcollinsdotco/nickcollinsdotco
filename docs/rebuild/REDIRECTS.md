@@ -3,12 +3,11 @@
 45 manifest entries = 44 concrete paths + 1 template (`/projects/:Projects`). Framer CMS route template, with no concrete project or recorded live status. Base counts include the apex and the additional system paths. The JSON records Framer's sitemap and robots observations. An empty observation is unknown.
 
 - **12** keep
-- **27** redirect
-- **2** gone
+- **29** redirect
+- **3** gone
 - **5** never-public
-- **3** pending-nick
 
-34 generated slash aliases bring the map to 83 rows, including 61 redirects.
+36 generated slash aliases bring the map to 85 rows, including 65 redirects.
 
 ## Settings
 
@@ -31,17 +30,9 @@ Cloudflare Workers Static Assets and Astro:
 
 ## Gate A decisions
 
-- Approve the listed card redirects to matching IDs on the projects index, subject to the two Skilling choices below?
-- Drop the `skilling-design-system` card and redirect its old URL to `/projects/skilling`?
-- Drop the `skilling-rebrand` card and redirect its old URL to `/projects/skilling`?
-- Is the project at `/projects/orbital-copy` confidential (private if yes, eligible for delisting if no)?
-- Should `/projects/orbital-copy` return 404 after cutover? If no, specify its approved destination.
-- Is the project at `/projects/orbital-long` confidential (private if yes, eligible for delisting if no)?
-- Should `/projects/orbital-long` return 404 after cutover? If no, specify its approved destination.
-- Is the project at `/projects/tradeify` confidential (private if yes, eligible for delisting if no)?
-- Should `/projects/tradeify` return 404 after cutover? If no, specify its approved destination.
-
-**Status proposal for review.** Use 308 for new redirects because the moves are permanent and 308 preserves the request method, consistent with D1 and the existing invoice redirect.
+- All 20 cards keep their anchors on the projects index, including both Skilling cards.
+- Instaslots goes to the index without a fragment. Both old Orbital drafts go to the Orbital case study.
+- Tradeify returns an ordinary 404. Permanent moves use 308 on preview and production.
 
 ## keep
 
@@ -73,9 +64,11 @@ Cloudflare Workers Static Assets and Astro:
 | `/projects/dreamz` | 308 → `/projects#dreamz` |
 | `/projects/edv` | 308 → `/projects#edv` |
 | `/projects/hard-rock-bet` | 308 → `/projects#hard-rock-bet` |
-| `/projects/instaslots` | 308 → `/projects#instaslots` |
+| `/projects/instaslots` | 308 → `/projects` |
 | `/projects/kew-labs` | 308 → `/projects#kew-labs` |
 | `/projects/new-century-education` | 308 → `/projects#new-century-education` |
+| `/projects/orbital-copy` | 308 → `/projects/orbital` |
+| `/projects/orbital-long` | 308 → `/projects/orbital` |
 | `/projects/pirateplay` | 308 → `/projects#pirateplay` |
 | `/projects/redmenta` | 308 → `/projects#redmenta` |
 | `/projects/redmenta-ux-audit` | 308 → `/projects#redmenta-ux-audit` |
@@ -98,6 +91,7 @@ Cloudflare Workers Static Assets and Astro:
 |---|---|
 | `/404` | Rewrite to `/__not-found` with 200, expect HTTP 404 |
 | `/404.html` | Rewrite to `/__not-found` with 200, expect HTTP 404 |
+| `/projects/tradeify` | 404 |
 
 ## never-public
 
@@ -109,14 +103,6 @@ Cloudflare Workers Static Assets and Astro:
 | `/sandbox/scanline` | 404 |
 | `/sw-palette` | 404 |
 
-## pending-nick
-
-| Old URL | Rebuild |
-|---|---|
-| `/projects/orbital-copy` | Framer returns 200, noindex=true. Nick decides visibility and the old URL's fate. |
-| `/projects/orbital-long` | Framer returns 200, noindex=true. Nick decides visibility and the old URL's fate. |
-| `/projects/tradeify` | Framer returns 200, noindex=true. Nick decides visibility and the old URL's fate. |
-
 ## Route reservations
 
 Checked against every manifest path. The CMS template describes project routing and is not a literal Skilling page. The sitemap itself exists on Framer, outside the manifest URL list.
@@ -127,7 +113,6 @@ Checked against every manifest path. The CMS template describes project routing 
 | `/labs` | Lab index | None |
 | `/labs/<slug>` | One lab | None |
 | `/colophon` | Colophon | None |
-| `/cv.pdf` | Self-hosted CV | None |
 | `/rss.xml` | RSS | None |
 | `/.well-known/security.txt` | Security contact | None |
 | `/__not-found` | Reserved fallback target, must never exist in the build | None |
@@ -137,7 +122,7 @@ Checked against every manifest path. The CMS template describes project routing 
 
 ## Candidate `_redirects`
 
-Apply at the assets layer after Gate A. On preview, use 307 for redirects marked for confirmation, including their slash aliases. Configure apex → www separately as a hostname redirect that preserves path and query. Publish a root `404.html` with `not_found_handling = "404-page"` for unknown paths. Exclude `/404` from the sitemap and verify the literal route returns 404 on preview.
+Configure apex → www separately as a hostname redirect that preserves path and query. Publish a root `404.html` with `not_found_handling = "404-page"` for unknown paths. Exclude `/404` from the sitemap and verify the literal route returns 404 on preview.
 
 ```text
 /404 /__not-found 200
@@ -163,13 +148,17 @@ Apply at the assets layer after Gate A. On preview, use 307 for redirects marked
 /projects/edv/ /projects#edv 308
 /projects/hard-rock-bet /projects#hard-rock-bet 308
 /projects/hard-rock-bet/ /projects#hard-rock-bet 308
-/projects/instaslots /projects#instaslots 308
-/projects/instaslots/ /projects#instaslots 308
+/projects/instaslots /projects 308
+/projects/instaslots/ /projects 308
 /projects/kew-labs /projects#kew-labs 308
 /projects/kew-labs/ /projects#kew-labs 308
 /projects/new-century-education /projects#new-century-education 308
 /projects/new-century-education/ /projects#new-century-education 308
+/projects/orbital-copy /projects/orbital 308
+/projects/orbital-copy/ /projects/orbital 308
 /projects/orbital-design-system/ /projects/orbital-design-system 308
+/projects/orbital-long /projects/orbital 308
+/projects/orbital-long/ /projects/orbital 308
 /projects/orbital-rule-engine/ /projects/orbital-rule-engine 308
 /projects/orbital/ /projects/orbital 308
 /projects/pirateplay /projects#pirateplay 308
@@ -208,8 +197,8 @@ Apply at the assets layer after Gate A. On preview, use 307 for redirects marked
 
 - **404 verification.** Before Gate A, GET and HEAD must return 404 without Location for /404 and /404.html. Verify that /404/ first redirects with 308 to /404.
 - **Fragments: verified.** A destination may include a fragment. Each approved card needs its slug as an HTML ID on the projects index. [Cloudflare redirects](https://developers.cloudflare.com/workers/static-assets/redirects/)
-- **Dotted slug: verified in the matcher.** Exact source paths use a literal pathname lookup. A dot inside a segment is ordinary text. The asset handler also looks up the exact pathname and HTML variants. The old Onboarding URL needs only a redirect. End-to-end behavior for this slug is unverified until preview. [Matcher](https://github.com/cloudflare/workers-sdk/blob/5719ac1f935cccc5e6c52276a6d1ad9d2ae9c3da/packages/workers-shared/asset-worker/src/utils/rules-engine.ts) · [Asset handler](https://github.com/cloudflare/workers-sdk/blob/5719ac1f935cccc5e6c52276a6d1ad9d2ae9c3da/packages/workers-shared/asset-worker/src/handler.ts)
-- **Trailing slash: verified.** Framer HEAD on 2026-12-08 returned 200 for `/about` and 308 to `/about` for `/about/`. Pin `assets.html_handling = "drop-trailing-slash"`. Cloudflare documents a 307 for automatic normalization. The candidate includes exact slash rules. [Cloudflare HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)
+- **Dotted slug: verified in the matcher.** Exact source paths use a literal pathname lookup. A dot inside a segment is ordinary text. The asset handler also looks up the exact pathname and HTML variants. The old Onboarding URL needs only a redirect. End-to-end behaviour for this slug is unverified until preview. [Matcher](https://github.com/cloudflare/workers-sdk/blob/5719ac1f935cccc5e6c52276a6d1ad9d2ae9c3da/packages/workers-shared/asset-worker/src/utils/rules-engine.ts) · [Asset handler](https://github.com/cloudflare/workers-sdk/blob/5719ac1f935cccc5e6c52276a6d1ad9d2ae9c3da/packages/workers-shared/asset-worker/src/handler.ts)
+- **Trailing slash: verified.** Framer HEAD on 2026-12-08 returned 200 for `/about` and 308 to `/about` for `/about/`. Pin `assets.html_handling = "drop-trailing-slash"`. Cloudflare documents a 307 for automatic normalisation. The candidate includes exact slash rules. [Cloudflare HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)
 - **Case and query: verified for literal sources.** Matching uses the case-sensitive pathname. Query parameters cannot select a rule. The handler retains the incoming query unless the destination sets one, and puts the fragment last. [Cloudflare redirects](https://developers.cloudflare.com/workers/static-assets/redirects/) · [Matcher](https://github.com/cloudflare/workers-sdk/blob/5719ac1f935cccc5e6c52276a6d1ad9d2ae9c3da/packages/workers-shared/asset-worker/src/utils/rules-engine.ts) · [Asset handler](https://github.com/cloudflare/workers-sdk/blob/5719ac1f935cccc5e6c52276a6d1ad9d2ae9c3da/packages/workers-shared/asset-worker/src/handler.ts)
 - **Asset precedence: verified.** A matching redirect wins even when the asset exists, including for `/portfolio`. Worker-served requests bypass these asset rules. [Cloudflare redirects](https://developers.cloudflare.com/workers/static-assets/redirects/)
 
@@ -224,15 +213,3 @@ node scripts/migrate/redirects/build.mjs
 ```
 
 Repeat the probe with the preview origin and --env preview before Gate A, and --env production at cutover.
-
-## Probe results (framer)
-
-https://www.nickcollins.co on 2026-12-08T09:32:08.764Z
-
-31 pass / 50 expected difference / 3 open / 29 skipped / 0 fail
-
-### open
-
-- `/projects/orbital-copy` Gate A decision
-- `/projects/orbital-long` Gate A decision
-- `/projects/tradeify` Gate A decision

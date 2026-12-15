@@ -9,7 +9,6 @@ export async function probe(map, base, env) {
   const byPath = new Map(map.rows.map(r => [r.path, r]));
   const liveHost = [new URL(canonicalHost).hostname, new URL(apex).hostname].includes(base.hostname);
   const gaps = env === "preview" ? await import("../../../apps/site/src/integrations/reviewed-gaps.mjs") : null;
-  const held = gaps?.heldProjectGaps(map) ?? new Map();
   let requested = false;
   async function request(url, method) {
     if (requested) await delay(1000);
@@ -20,12 +19,11 @@ export async function probe(map, base, env) {
     const path = row.path + query;
     const url = new URL(path, base);
     const record = (result, observed) => results.push({ path, method, result, observed });
-    if (row.disposition === "pending-nick") return record("open", "Gate A decision");
     if (row.state === "draft" && (liveHost || env !== "preview")) return record("skipped", "Draft path");
     if (row.path === apex && env === "preview") return record("skipped", "Production hostname rule");
     const target = row.disposition === "redirect" ? new URL(row.to, url) : null;
     if (target && !target.search) target.search = url.search;
-    const expected = env === "preview" ? row.previewStatus ?? row.status : row.status;
+    const expected = row.status;
     try {
       const response = await request(url, method);
       const location = response.headers.get("location");
@@ -41,7 +39,7 @@ export async function probe(map, base, env) {
       else {
         const original = row.alias ? byPath.get(row.aliasOf) : row;
         const framerTarget = new URL(original.path + query, base).href;
-        const baseline = original.liveStatus === 200 && original.disposition === "redirect" &&
+        const baseline = original.liveStatus === 200 && ["redirect", "gone"].includes(original.disposition) &&
           (row.alias ? response.status === 308 && dest === framerTarget : response.status === 200 && !dest);
         record(env === "framer" && baseline ? "expected difference" : "fail",
           observed + " (expected " + [expected, target?.href].filter(Boolean).join(" ") + ")");
@@ -82,10 +80,7 @@ export async function probe(map, base, env) {
   for (const slug of slugs) {
     const path = "/projects#" + slug;
     const count = ids.get(slug) ?? 0;
-    const reason = held.get(path);
-    if (projects && reason) results.push({ path, result: count ? "fail" : "expected difference",
-      observed: count ? "Remove the exception. The anchor now exists (" + count + " matching IDs)." : reason });
-    else results.push({ path, result: env === "framer" ? "skipped" : count === 1 ? "pass" : "fail",
+    results.push({ path, result: env === "framer" ? "skipped" : count === 1 ? "pass" : "fail",
       observed: env === "framer" ? "Rebuild only" : count + " matching IDs" });
   }
 
@@ -114,9 +109,7 @@ export async function probe(map, base, env) {
   const file = resultsFile(env);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(run, null, 2) + "\n");
-  console.table(results.filter(r => r.result !== "open"));
-  console.log("Open decisions");
-  console.table(results.filter(r => r.result === "open"));
+  console.table(results);
   console.log(summarize(results));
   if (results.some(r => r.result === "fail")) process.exitCode = 1;
 }

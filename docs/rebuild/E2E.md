@@ -19,7 +19,7 @@ A failure is named `<check>:<rule>`, with the page and a structural selector.
 | `touch` | At 390 with touch, every link and control is at least 24×24 CSS px, except a link inside a line of text | WCAG 2.5.8. The spacing exception is deliberately not applied |
 | `links` | Internal URLs resolve to a built file or a served new route; fragments match an id on the target page; no redirect sources, trailing slashes, `.html`, apex or `http` forms, or `/keystatic`, `/studio`, `/bakeoff`, `/s`. External URLs are `https` or `mailto:`, well formed, not on booking or file-sharing hosts, with `rel="noopener"` on `target="_blank"` | Frozen URLs, and PLAN.md decisions 5 and 7 |
 
-A served new route passes even while it is unbuilt (`/cv.pdf`, `/colophon`), and its fragment is not checked until the page exists.
+A served new route passes even while it is unbuilt (such as `/colophon`), and its fragment is not checked until the page exists.
 
 ## Run and debug
 

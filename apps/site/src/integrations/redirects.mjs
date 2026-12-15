@@ -8,7 +8,7 @@ const invoice = "https://invoice.nickcollins.co/";
 // The reviewed manifest digest is public. Rechecking the original manifest uses the local completeness command.
 const manifestDigest = "d8f87dca74805c6985e86c8a973b7c7ed3a23e9fb749059ca9d7969fa94e432b";
 
-export function buildRedirects(map, { files, pages }, preview) {
+export function buildRedirects(map, { files, pages }) {
   if (map.generatedFrom !== manifestDigest) throw new Error("Redirect map manifest digest changed");
   if (map.canonicalHost !== canonicalHost) throw new Error("Redirect map canonical host changed");
   if (!map.newRoutes.some(({ path, served }) => path === missingPath && served === false) ||
@@ -25,7 +25,7 @@ export function buildRedirects(map, { files, pages }, preview) {
 
   for (const row of rows) {
     const { path, to } = row;
-    const status = row.rewriteStatus ?? (preview ? row.previewStatus ?? row.status : row.status);
+    const status = row.rewriteStatus ?? row.status;
     if (!literalPath.test(path) || new URL(path, canonicalHost).pathname !== path ||
         typeof to !== "string" || /\s/.test(to) || !redirectStatuses.has(status)) {
       throw new Error("Unsupported _redirects row: " + path);

@@ -21,6 +21,27 @@ function completeness(candidate) {
       assert.equal(row[field], entry[field], entry.path + " " + field);
     }
   }
+  for (const row of rows.values()) {
+    if (row.alias || row.kind !== "project") continue;
+    if (["/projects/orbital", "/projects/orbital-design-system", "/projects/orbital-rule-engine", "/projects/skiller-whale"].includes(row.path)) {
+      assert.equal(row.disposition, "keep");
+      continue;
+    }
+    if (row.path === "/projects/tradeify") {
+      assert.equal(row.disposition, "gone");
+      continue;
+    }
+    assert.equal(row.disposition, "redirect");
+    const slug = row.path.slice("/projects/".length);
+    const destination = {
+      instaslots: "/projects",
+      "orbital-copy": "/projects/orbital",
+      "orbital-long": "/projects/orbital",
+      "skilling-trader": "/projects/skilling",
+      "skilling-onboarding-2.0": "/projects/skilling",
+    }[slug] ?? "/projects#" + slug;
+    assert.equal(row.to, destination, row.path);
+  }
   const reservations = candidate.newRoutes;
   assert.ok(reservations.some(r => r.path === missing && r.served === false), "Missing fallback reservation");
   for (const route of reservations) {
@@ -36,7 +57,6 @@ function completeness(candidate) {
     assert.ok(alias?.alias === true && alias.aliasOf === path && alias.disposition === "redirect", "Missing alias " + path);
     assert.equal(alias.to, row.to ?? path);
     assert.equal(alias.status, row.to ? row.status : 308);
-    assert.equal(alias.previewStatus, row.previewStatus);
   }
   assert.deepEqual(new Set(rows.keys()), expected);
   for (const path of ["/404", "/404.html", "/404/"]) {
@@ -46,32 +66,32 @@ function completeness(candidate) {
   }
   for (const r of rows.values()) {
     switch (r.disposition) {
-      case "redirect":
-        assert.ok(r.to && [307, 308].includes(r.status) && r.mechanism === (r.path === apex ? "cloudflare-rule" : "_redirects"), "Incomplete redirect " + r.path);
-        if (r.needsConfirmation) assert.equal(r.previewStatus, 307);
-        for (const to of [r.to, r.alternative?.to].filter(Boolean)) {
-          const url = new URL(to, canonicalHost);
-          if (url.origin !== canonicalHost) {
-            assert.ok(["/invoice", "/invoice/"].includes(r.path) && url.href === "https://invoice.nickcollins.co/");
-          } else if (r.path === "/404/") {
-            assert.equal(to, "/404");
-          } else {
-            assert.ok(rows.get(url.pathname)?.disposition === "keep" ||
-              reservations.some(route => route.path === url.pathname && route.served === true), "Invalid destination " + to);
-          }
+      case "redirect": {
+        assert.ok(r.to && r.status === 308 && r.mechanism === (r.path === apex ? "cloudflare-rule" : "_redirects"), "Incomplete redirect " + r.path);
+        const { to } = r;
+        const url = new URL(to, canonicalHost);
+        if (url.origin !== canonicalHost) {
+          assert.ok(["/invoice", "/invoice/"].includes(r.path) && url.href === "https://invoice.nickcollins.co/");
+        } else if (r.path === "/404/") {
+          assert.equal(to, "/404");
+        } else {
+          assert.ok(rows.get(url.pathname)?.disposition === "keep" ||
+            reservations.some(route => route.path === url.pathname && route.served === true), "Invalid destination " + to);
         }
         break;
+      }
       case "keep":
         assert.ok(r.mechanism && r.status === 200, "Incomplete keep " + r.path);
         break;
       case "gone":
+        if (r.path === "/projects/tradeify") {
+          assert.ok(r.status === 404 && !r.to && !r.mechanism && !r.rewriteStatus, "Expected ordinary 404");
+          break;
+        }
         assert.ok(r.status === 404 && r.to === missing && r.rewriteStatus === 200 && r.mechanism === "_redirects", "Invalid fallback");
         break;
       case "never-public":
         assert.ok(r.status === 404 && r.state === "draft", "Invalid draft");
-        break;
-      case "pending-nick":
-        assert.ok(r.state === "hidden" && r.needsConfirmation && r.note, "Incomplete decision");
         break;
       default: throw Error("Unknown disposition at " + r.path);
     }
@@ -80,6 +100,10 @@ function completeness(candidate) {
 
 function selfTest() {
   const cases = [
+    ["missing slash alias", m => m.rows.splice(m.rows.findIndex(r => r.alias), 1)],
+    ["wrong card fragment", m => { m.rows.find(r => r.to?.startsWith("/projects#")).to = "/projects#wrong"; }],
+    ["temporary move", (m, r) => { r.status = 307; }],
+    ["gone path rewritten", m => { m.rows.find(r => r.path === "/projects/tradeify").to = missing; }],
     ["missing destination", (m, r) => delete r.to],
     ["unserved destination", (m, r) => { r.to = "/studio"; }],
     ["missing status", (m, r) => delete r.status],
