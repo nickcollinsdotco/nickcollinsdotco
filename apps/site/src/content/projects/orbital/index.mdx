@@ -9,73 +9,104 @@ visibility: public
 order: 1
 timeline:
   start: 2023-Q4
-  end: 2026-Q1
+  end: 2025-Q4
 client: Armstrong Operations
-role: >-
-  Designer embedded within an engineering-led team, responsible for UX strategy,
-  system architecture, and interaction models across the platform. Worked
-  closely with engineers, the CTO and other product stakeholders to resolve
-  constraints, align on data models, and ensure design decisions translated
-  reliably into production.
+role: Design Lead, embedded in an engineering-led team
+team: Frontend engineers, the CTO and product stakeholders
 platform: Desktop Web
 category: Product Design
 tags:
   - Product Design
   - Software
-skills: []
+skills:
+  - Product design & UX strategy
+  - Information architecture
+  - Design systems & tokens (JSON / Git)
+  - Prototyping and interaction design
+  - CMS & configuration tooling design
+  - Data modelling for content, rules, and localisation
+  - Engineering partnership through build, iteration, and release
 summary: >-
-  In-house backend platform for operating and automating multi-brand casino
-  businesses at scale.
+  The in-house platform Armstrong Operations uses to run its casino brands from
+  one core. I led the design, with brands and markets handled as configuration
+  rather than separate setups.
 thumbnail:
   src: /src/content/projects/orbital/thumbnail/src.webp
   alt: Orbital CMS entry list
 links: []
 seo: {}
 ---
-Orbital is an in-house backend platform built to run and automate complex, multi-brand casino operations, centralising users, wallets, payments, transactions, CRM, localisation, licensing, and promotional logic into a single operational core.
+Orbital is the in-house platform Armstrong Operations uses to run its casino brands. Users, payments, games, CRM, content, localisation and licensing share one system and one data model. Before Orbital, that work was spread across more than 150 tools, services and libraries.
 
-The system is organised around a set of core domains, including a rule engine, CMS, market configuration and localisation management, game orchestration driven by jurisdictional and regulatory rules, routing logic, user and permission management, and personalised operational dashboards.
+I was Design Lead in an engineering-led team. I was responsible for UX strategy, information architecture and interaction models, and worked closely with engineers and the CTO to align on the data models underneath.
 
-**I was the design owner for the platform, accountable for defining a scalable UX and system foundation that could support multiple brands, markets, and regulatory environments without hard-coded or market-specific implementations.**
+<Rail timeline="Q4 2023 to Q4 2025" stats={[{"value":"150+","label":"Tools, services and libraries Orbital was built to replace"}]} />
 
-## Challenge
+## Where it started
 
-Orbital needed to support a wide range of products, brands, and regulatory requirements without becoming increasingly rigid or fragile over time. The risk was not scale itself, but the accumulation of ad-hoc solutions that would undermine clarity and changeability.
+The old stack was held together by fragile integrations and expensive third-party platforms.
 
-The challenge was to design a system that could absorb variation without exposing complexity or increasing delivery cost.
+<SkimDeep summary="Read the background">
+  Payments, CRM, game management, localisation, licensing and reporting were split across vendors whose jobs overlapped and who shared little context. Expanding into new brands and markets made it worse. Payments became the main blocker in grey and regulated markets, and routine configuration changes needed an engineer.
 
-## Objectives
+  Research focused on operational failures. No single system owned and enforced the operational rules, so teams filled the gap by hand, with spreadsheets and manual checks.
 
-Design a flexible CMS and configuration foundation that balanced power with clarity.
+  Orbital was conceived as a replacement for that stack, not a layer on top of it. The design challenge was to support new brands, markets and regulations without making the platform harder to use or more expensive to change.
+</SkimDeep>
 
-The system needed to be:
+## Decisions
 
-* Intuitive for non-technical users
-* Composable at a structural level,
-* Resilient to new brands, markets, and workflows.
+<Decision title="Markets are configuration, not copies" choice="Markets share configurable defaults, and their differences live in configuration instead of separate setups.">
+  <SkimDeep summary="Read how market configuration works">
+    #### Context
 
-  Design decisions prioritised long-term scalability and coherence over short-term optimisation.
+    Every market brings its own licensing, compliance, currency, formatting and language rules. The old stack handled those differences through duplication, so markets diverged and operational risk went up.
 
-## Approach
+    #### Two approaches
 
-Design was developed directly within the frontend delivery process.
+    One approach is a separate setup for each brand or market. It keeps every market self-contained, but it relies on the same duplication that pulled the old stack apart. The other is one configurable system, with market defaults that entries inherit.
 
-Embedded in the frontend team, I participated in daily standups and planning, working alongside engineers as features moved from concept through implementation.
+    #### Choice
 
-We formed a dedicated design and engineering task group to align on patterns, documentation, and workflows. This included producing code-aware specifications, shared documentation, and automation-friendly design assets that reduced friction between design intent and implementation.
+    I designed the CMS and market configuration around inheritance. Content models are defined as schemas, with their fields and localisation rules, before any content is created. A market sets its countries, regions, languages and currencies, and inherited fields cascade across entries.
 
-The approach prioritised alignment at the system level rather than handoff, ensuring design and code evolved together.
+    The tension was power against clarity. The system had to make sense to non-technical users, so content teams could work on their own, inside its rules, without calling an engineer.
 
-## Results
+    #### Evidence
 
-Orbital was deployed internally as a modular, scalable platform capable of supporting diverse use cases without fragmentation.
+    <Gallery>
+      <Figure src="/src/content/projects/orbital/image-6.webp" alt="Orbital's market configurator with Sweden open, adding a region under Countries and Regions from a dropdown of Swedish regions." caption="A market defines its countries, regions, languages and currencies. Inherited fields cascade across entries to keep localisation and behaviour consistent." />
 
-Design patterns and configuration models translated consistently into production, reducing rework and enabling teams to evolve the platform with confidence as complexity increased.
+      <Figure src="/src/content/projects/orbital/image-7.webp" alt="The fields of a CMS schema in Orbital, each row showing its field type and a checkbox for whether it is localised." caption="The CMS field editor. Editors mark individual fields for localisation." />
+    </Gallery>
+  </SkimDeep>
+</Decision>
 
-<Figure src="/src/content/projects/orbital/thumbnail/src.webp" alt="Orbital CMS entry list" caption="CMS entry list showing bulk content management with market defaults and inherited fields applied at scale, enabling fast localisation and controlled publishing." />
+<Decision title="Design inside the delivery team" choice="I worked inside the frontend team, in its standups and planning, so design and code could evolve together.">
+  <SkimDeep summary="Read how design and engineering worked together">
+    #### Context
 
-<Figure src="/src/content/projects/orbital/image-2.webp" alt="Orbital Rule builder" caption="Logic-based rule builder for event triggering and audience segmentation." />
+    Existing CMS patterns were rigid and brittle, and they kept designers and engineers in constant workarounds. The risk wasn't scale itself. It was one-off solutions piling up until the platform was hard to understand and hard to change.
 
-<Figure src="/src/content/projects/orbital/image-6.webp" alt="Orbital Market config" caption="Market configuration interface for defining countries, regions, languages, and currencies, with inherited fields cascading across entries to ensure consistent localisation and behaviour." />
+    #### Two approaches
 
-<Figure src="/src/content/projects/orbital/image-7.webp" alt="Orbital CMS editor" caption="CMS field editor view." />
+    With a handoff, design finishes the specs and engineering builds from them. With an embedded designer, design happens in the frontend team while features move from concept to implementation.
+
+    #### Choice
+
+    I worked the second way. I joined the frontend team's daily standups and planning, and a dedicated design and engineering task group aligned patterns, documentation and workflows. That included specs written with the code in mind, shared documentation and design assets that automation could use. The design system also included a token pipeline, which has [its own case study](/projects/orbital-design-system).
+
+    #### Evidence
+
+    Design patterns and configuration models carried through to production consistently.
+  </SkimDeep>
+</Decision>
+
+## What shipped
+
+Orbital was deployed internally as one modular platform, built to support different brands, markets and use cases without splitting into separate systems.
+
+## Deep dives
+
+* [Orbital Rule Engine](/projects/orbital-rule-engine): a system for managing business rules, designed to reduce dependency on engineering deployments, and the limits that take precedence over any rule.
+* [Orbital Design System](/projects/orbital-design-system): the token architecture, the pipeline from Figma to code, and governance.
