@@ -2,7 +2,9 @@
 import History from "./History.astro";
 interface Props { id?: string }
 const { id } = Astro.props;
+const kind = id === "work-experience" ? "work" : id === "education" ? "education" : undefined;
 ---
-<h2 id={id}><slot /></h2>
-{id === "work-experience" && <History kind="work" />}
-{id === "education" && <History kind="education" />}
+{kind ? <section class="history-section">
+  <h2 id={id}><slot /></h2>
+  <History kind={kind} />
+</section> : <h2 id={id}><slot /></h2>}

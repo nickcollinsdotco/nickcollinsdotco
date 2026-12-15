@@ -24,6 +24,26 @@ test("public page fixtures and singletons retain their IDs, order and contact de
     const { items } = JSON.parse(bytes);
     for (const key of ["id", "order"]) assert.equal(new Set(items.map(item => item[key])).size, items.length);
   }
+  const { items: jobs } = JSON.parse(values[3]);
+  assert.deepEqual(jobs.map(row => row.order), jobs.map((_, index) => index + 1));
+  assert.deepEqual(jobs[0], {
+    id: "tradeify", kind: "work", organisation: "Tradeify", title: "Design Engineer",
+    start: "2026-Q4", end: "present", order: 1,
+  });
+  assert.equal(jobs[1].id, "armstrong-operations");
+  assert.equal(jobs[1].end, "2025-Q4");
+  assert.doesNotMatch(values[3].toString(), /Poltical/);
+  assert.match(values[1].toString(), /# Feel free to email me directly\./);
+  assert.doesNotMatch(values[1].toString(), /form/i);
+  for (const [collection, field, rows] of [
+    ["experience", "logo", jobs.slice(1)], ["stack", "icon", JSON.parse(values[4]).items],
+  ]) {
+    for (const row of rows) {
+      const path = collection + "/items/" + row.id + "/" + field + ".png";
+      assert.equal(row[field], "/src/content/" + path);
+      assert.ok((await readFile(join(content, path))).length > 0);
+    }
+  }
   const settings = JSON.parse(values[5]);
   assert.equal(settings.availability, "Senior Design Engineer @ Tradeify · Open to conversations");
   assert.equal(settings.email, "hi@nickcollins.co");
