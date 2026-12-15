@@ -23,13 +23,12 @@ Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE
 | Task | Owner | State |
 |---|---|---|
 | Playground: 160 public items and the page | Astra · medium | running. Images are reviewed before anything is pushed |
-| Home: ASCII hero, portrait, photo strip, "What I'm known for" | Astra · high | running |
 | Orbital v0 toned down and published; Rule Engine and Design System drafts | Opus · high | running. The two drafts stay private |
 | Skilling and Skiller Whale drafts | Opus · high | done and reviewed. Private, waiting on approval |
 
 ## Next
 
-1. Review and merge the six tasks, then one parity and polish pass.
+1. Review and merge the remaining tasks, then one parity and polish pass (the About page still lacks its portrait and photos).
 2. Refresh the preview.
 3. Sol writes the bake-off brief. Nick approves it before any contestant starts.
 
@@ -77,6 +76,7 @@ Merging to `main`, cutover, DNS, edits to the live Framer site, cancelling Frame
 - Content shapes merged (PR #8, Sol, finished by the orchestrator): union-free labs, playground and side projects, plus `icon`, `logo` and `skills`. The ten real side-project rows are in. 36 tests, budgets, end-to-end and the Keystatic round trip pass.
 - URLs and cards merged (PR #19, Astra): every card URL redirects for good, the two Orbital drafts go to `/projects/orbital`, `/projects/tradeify` and `/cv.pdf` are 404s, and Instaslots is gone. Two Skilling cards lose dates that fall after the Skilling role ended. INFO pills are hidden on cards. 37 tests pass.
 - Work history, logos and icons merged (PR #21, Astra): Tradeify added, Armstrong ends 2025, seven company logos, all 42 Stack icons, the skills list, and the copy fixes. Tradeify has no logo or summary because no approved one exists. I then set the About section headings back to the live size and enlarged the mobile Stack heading.
+- Home hero merged (PR #22, Astra): the Orbital rule builder behind the ASCII lens, dark in both themes, plus the portrait, "What I'm known for" and a four-photo strip. The shader matches the kit apart from its settings. It falls back to a still image without WebGL2 and draws one frame under reduced motion. Photos showing other people are left out. 40 tests, budgets and end-to-end pass on integration. See `FX.md`.
 
 ## After this
 
