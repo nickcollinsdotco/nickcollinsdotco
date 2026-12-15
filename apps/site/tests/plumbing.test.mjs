@@ -17,14 +17,13 @@ import { serveBuild } from "../scripts/lighthouse.mjs";
 import { buildHeaders, inspectPage, publicRoutes, sitemaps } from "../src/integrations/build-pages.mjs";
 import { buildRedirects, redirectMap } from "../src/integrations/redirects.mjs";
 import { checkReviewedRoutes } from "../src/integrations/plumbing.mjs";
-import { heldProjectGaps, playgroundGap } from "../src/integrations/reviewed-gaps.mjs";
+import { playgroundGap } from "../src/integrations/reviewed-gaps.mjs";
 
 const app = fileURLToPath(new URL("../", import.meta.url));
 const run = promisify(execFile);
 const host = "https://www.nickcollins.co";
 const sitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
 const immutable = "public, max-age=31536000, immutable";
-const held = heldProjectGaps(redirectMap);
 
 function fetchPath(origin, path, method = "GET") {
   return fetch(origin + path, { method, redirect: "manual", signal: AbortSignal.timeout(10000) });
@@ -124,7 +123,7 @@ async function checkMap(origin, preview, pages, t) {
   const rows = redirectMap.rows.filter(row => row.mechanism !== "cloudflare-rule");
   let notedPlayground = false;
   for (const row of rows) {
-    let status = (preview ? row.previewStatus : undefined) ?? row.status ?? 404;
+    let status = row.status;
     if (row.path === playgroundGap.path) {
       assert.ok(!pages.has(row.path), "remove the resolved playground exception");
       status = 404;
@@ -148,7 +147,7 @@ async function checkMap(origin, preview, pages, t) {
   const card = rows.find(row => !row.alias && row.to?.startsWith("/projects#"));
   const query = "?ref=x&ref=y%20z";
   for (const [path, status, location] of [
-    [card.path + query, preview ? 307 : 308, card.to.replace("#", query + "#")],
+    [card.path + query, 308, card.to.replace("#", query + "#")],
     ["/invoice/" + query, 308, "https://invoice.nickcollins.co/" + query],
     ["/about.html" + query, 307, "/about" + query],
   ]) {
@@ -226,10 +225,11 @@ for (const env of ["preview", "production"]) {
         attrs(node).type === "application/rss+xml" && attrs(node).href === "/rss.xml"), path);
       if (path === "/404") missing = html;
       if (path === "/projects") {
+        assert.ok(!nodes.some(node => attrs(node)["data-status"] === "info"));
+        assert.ok(nodes.some(node => attrs(node)["data-status"] === "shipped"));
         for (const target of new Set(redirectMap.rows.map(row => row.to).filter(to => to?.startsWith("/projects#")))) {
           const matches = nodes.filter(node => attrs(node).id === target.split("#")[1]).length;
-          if (held.has(target)) t.diagnostic("Gate A: " + target + ": " + held.get(target));
-          assert.equal(matches, held.has(target) ? 0 : 1, target);
+          assert.equal(matches, 1, target);
         }
       }
     }
@@ -312,20 +312,20 @@ test("plumbing checks reject planted defects", () => {
     mutate(copy, copy.rows.find(row => row.path === "/portfolio"));
     return copy;
   };
-  assert.doesNotThrow(() => buildRedirects(redirectMap, build, true));
-  assert.throws(() => buildRedirects(change((_, row) => { row.to = "/missing"; }), build, true), /destination is missing/);
-  assert.throws(() => buildRedirects(change((_, row) => { row.to = "/invoice"; }), build, true), /Redirect chain/);
-  assert.throws(() => buildRedirects(change((_, row) => { row.path = "/built"; }), build, true), /built asset/);
-  assert.throws(() => buildRedirects(change(map => { map.generatedFrom = "wrong"; }), build, true), /digest changed/);
+  assert.doesNotThrow(() => buildRedirects(redirectMap, build));
+  assert.throws(() => buildRedirects(change((_, row) => { row.to = "/missing"; }), build), /destination is missing/);
+  assert.throws(() => buildRedirects(change((_, row) => { row.to = "/invoice"; }), build), /Redirect chain/);
+  assert.throws(() => buildRedirects(change((_, row) => { row.path = "/built"; }), build), /built asset/);
+  assert.throws(() => buildRedirects(change(map => { map.generatedFrom = "wrong"; }), build), /digest changed/);
   assert.throws(() => buildRedirects(change((_, row) => { row.to = "/projects?" + "x".repeat(1000); }),
-    build, true), /line limit exceeded/);
+    build), /line limit exceeded/);
   assert.throws(() => buildRedirects(change(map => {
     for (let i = 0; i < 2000; i++) map.rows.push({
       path: "/extra-" + i, to: "/projects", status: 308, mechanism: "_redirects",
     });
-  }), build, true), /Too many static/);
+  }), build), /Too many static/);
   build.files.set("/__not-found/index.html", "file");
-  assert.throws(() => buildRedirects(redirectMap, build, true), /fallback must be absent/);
+  assert.throws(() => buildRedirects(redirectMap, build), /fallback must be absent/);
 
   const theme = '<script id="theme-choice">document.documentElement.dataset.theme = "light"</script>';
   const html = new Map([
@@ -344,20 +344,23 @@ test("plumbing checks reject planted defects", () => {
   assert.throws(() => buildHeaders(html, true), /missing from the CSP allowlist/);
 });
 
-test("reviewed exceptions expire when the page or anchor appears", () => {
-  const map = { rows: redirectMap.rows.filter(row => row.path === playgroundGap.path || held.has(row.to)) };
+test("the playground exception expires when the page appears", () => {
+  const map = { rows: redirectMap.rows.filter(row => row.path === playgroundGap.path) };
   const build = { files: new Map(), pages: new Map() };
   const pages = new Map([["/projects", inspectPage("<main></main>")]]);
   assert.deepEqual(checkReviewedRoutes(map, build, pages), [
     playgroundGap.path + ": " + playgroundGap.reason,
-    ...[...held].map(([target, reason]) => target + ": " + reason),
   ]);
   build.pages.set(playgroundGap.path, "/playground.html");
   assert.throws(() => checkReviewedRoutes(map, build, pages), /kept page now exists/);
-  build.pages.delete(playgroundGap.path);
-  for (const target of held.keys()) {
-    pages.set("/projects", inspectPage(`<article id="${target.split("#")[1]}"></article>`));
-    assert.throws(() => checkReviewedRoutes(map, build, pages), /anchor now exists/);
+});
+
+test("card redirects require a unique anchor", () => {
+  const map = { rows: [{ to: "/projects#card" }] };
+  const pages = new Map();
+  for (const count of [0, 2]) {
+    pages.set("/projects", inspectPage('<article id="card"></article>'.repeat(count)));
+    assert.throws(() => checkReviewedRoutes(map, {}, pages), /one redirect destination anchor/);
   }
 });
 

@@ -222,8 +222,6 @@
       "status": 308,
       "to": "/projects#alison-bethell-collins-design",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -234,9 +232,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#alison-bethell-collins-design",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/armstrong-operations",
@@ -249,8 +245,6 @@
       "status": 308,
       "to": "/projects#armstrong-operations",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -261,9 +255,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#armstrong-operations",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/deo-vr",
@@ -276,8 +268,6 @@
       "status": 308,
       "to": "/projects#deo-vr",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -288,9 +278,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#deo-vr",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/dreamz",
@@ -303,8 +291,6 @@
       "status": 308,
       "to": "/projects#dreamz",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -315,9 +301,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#dreamz",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/edv",
@@ -330,8 +314,6 @@
       "status": 308,
       "to": "/projects#edv",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -342,9 +324,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#edv",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/hard-rock-bet",
@@ -357,8 +337,6 @@
       "status": 308,
       "to": "/projects#hard-rock-bet",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -369,9 +347,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#hard-rock-bet",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/instaslots",
@@ -382,10 +358,8 @@
       "kind": "project",
       "disposition": "redirect",
       "status": 308,
-      "to": "/projects#instaslots",
+      "to": "/projects",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -395,10 +369,8 @@
       "aliasOf": "/projects/instaslots",
       "disposition": "redirect",
       "status": 308,
-      "to": "/projects#instaslots",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "to": "/projects",
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/kew-labs",
@@ -411,8 +383,6 @@
       "status": 308,
       "to": "/projects#kew-labs",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -423,9 +393,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#kew-labs",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/new-century-education",
@@ -438,8 +406,6 @@
       "status": 308,
       "to": "/projects#new-century-education",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -450,9 +416,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#new-century-education",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/orbital",
@@ -473,10 +437,21 @@
       "inSitemap": false,
       "noindex": true,
       "kind": "project",
-      "disposition": "pending-nick",
-      "needsConfirmation": "gate-a",
-      "note": "Framer returns 200, noindex=true. Nick decides visibility and the old URL's fate.",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/orbital",
+      "mechanism": "_redirects",
       "rule": 8
+    },
+    {
+      "path": "/projects/orbital-copy/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/orbital-copy",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/orbital",
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/orbital-design-system",
@@ -507,10 +482,21 @@
       "inSitemap": false,
       "noindex": true,
       "kind": "project",
-      "disposition": "pending-nick",
-      "needsConfirmation": "gate-a",
-      "note": "Framer returns 200, noindex=true. Nick decides visibility and the old URL's fate.",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/orbital",
+      "mechanism": "_redirects",
       "rule": 8
+    },
+    {
+      "path": "/projects/orbital-long/",
+      "kind": "project",
+      "alias": true,
+      "aliasOf": "/projects/orbital-long",
+      "disposition": "redirect",
+      "status": 308,
+      "to": "/projects/orbital",
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/orbital-rule-engine",
@@ -555,8 +541,6 @@
       "status": 308,
       "to": "/projects#pirateplay",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -567,9 +551,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#pirateplay",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/redmenta",
@@ -582,8 +564,6 @@
       "status": 308,
       "to": "/projects#redmenta",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -597,8 +577,6 @@
       "status": 308,
       "to": "/projects#redmenta-ux-audit",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -609,9 +587,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#redmenta-ux-audit",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/redmenta/",
@@ -621,9 +597,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#redmenta",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/revenuecat",
@@ -636,8 +610,6 @@
       "status": 308,
       "to": "/projects#revenuecat",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -648,9 +620,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#revenuecat",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/skiller-whale",
@@ -685,12 +655,7 @@
       "status": 308,
       "to": "/projects#skilling-design-system",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
-      "alternative": {
-        "to": "/projects/skilling"
-      },
-      "rule": 7
+      "rule": 6
     },
     {
       "path": "/projects/skilling-design-system/",
@@ -700,9 +665,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#skilling-design-system",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/skilling-onboarding-2.0",
@@ -738,12 +701,7 @@
       "status": 308,
       "to": "/projects#skilling-rebrand",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
-      "alternative": {
-        "to": "/projects/skilling"
-      },
-      "rule": 7
+      "rule": 6
     },
     {
       "path": "/projects/skilling-rebrand/",
@@ -753,9 +711,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#skilling-rebrand",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/skilling-trader",
@@ -791,8 +747,6 @@
       "status": 308,
       "to": "/projects#steelhat-studio",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -803,9 +757,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#steelhat-studio",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/study-smarter",
@@ -818,8 +770,6 @@
       "status": 308,
       "to": "/projects#study-smarter",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -830,9 +780,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#study-smarter",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/szs",
@@ -845,8 +793,6 @@
       "status": 308,
       "to": "/projects#szs",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -857,9 +803,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#szs",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/the-entrepreneur",
@@ -872,8 +816,6 @@
       "status": 308,
       "to": "/projects#the-entrepreneur",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -884,9 +826,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#the-entrepreneur",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/tradeify",
@@ -895,9 +835,8 @@
       "inSitemap": false,
       "noindex": true,
       "kind": "project",
-      "disposition": "pending-nick",
-      "needsConfirmation": "gate-a",
-      "note": "Framer returns 200, noindex=true. Nick decides visibility and the old URL's fate.",
+      "disposition": "gone",
+      "status": 404,
       "rule": 8
     },
     {
@@ -911,8 +850,6 @@
       "status": 308,
       "to": "/projects#vincent-demonchaux",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -923,9 +860,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#vincent-demonchaux",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/projects/winny",
@@ -938,8 +873,6 @@
       "status": 308,
       "to": "/projects#winny",
       "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307,
       "rule": 6
     },
     {
@@ -950,9 +883,7 @@
       "disposition": "redirect",
       "status": 308,
       "to": "/projects#winny",
-      "mechanism": "_redirects",
-      "needsConfirmation": "gate-a",
-      "previewStatus": 307
+      "mechanism": "_redirects"
     },
     {
       "path": "/robots.txt",
@@ -1073,12 +1004,6 @@
     {
       "path": "/colophon",
       "note": "Colophon",
-      "served": true,
-      "collisions": []
-    },
-    {
-      "path": "/cv.pdf",
-      "note": "Self-hosted CV",
       "served": true,
       "collisions": []
     },

@@ -13,7 +13,7 @@ Nick's answers are in `DECISIONS.md`, D18 to D22.
 Nothing right now. Coming up, each a one-word answer:
 
 1. **Preview refresh.** Uploading the new build needs a Cloudflare token again. I'll ask once everything below has merged.
-2. **The other four case studies:** skim-approve each draft.
+2. **The other four case studies:** approve each draft, yes or no. Skilling and Skiller Whale are ready (`MIGRATE_OUT/v0/`); I recommend yes to both as written. Rule Engine and Design System follow.
 3. **The bake-off brief,** including whether Fable competes.
 
 Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE_OUT/dns-zone-export.txt`.
@@ -22,12 +22,11 @@ Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE
 
 | Task | Owner | State |
 |---|---|---|
-| Redirects, card clean-up, CV removal | Astra · medium | launching |
-| Work history, logos, stack icons, skills list, copy fixes | Astra · medium | launching |
-| Playground: 160 public items and the page | Astra · medium | launching. Images are reviewed before anything is pushed |
-| Home: ASCII hero, portrait, photo strip, "What I'm known for" | Astra · high | launching |
-| Orbital v0 toned down and published; Rule Engine and Design System drafts | Opus · high | launching. The two drafts stay private |
-| Skilling and Skiller Whale drafts | Opus · high | launching. Private |
+| Work history, logos, stack icons, skills list, copy fixes | Astra · medium | running |
+| Playground: 160 public items and the page | Astra · medium | running. Images are reviewed before anything is pushed |
+| Home: ASCII hero, portrait, photo strip, "What I'm known for" | Astra · high | running |
+| Orbital v0 toned down and published; Rule Engine and Design System drafts | Opus · high | running. The two drafts stay private |
+| Skilling and Skiller Whale drafts | Opus · high | done and reviewed. Private, waiting on approval |
 
 ## Next
 
@@ -77,6 +76,7 @@ Merging to `main`, cutover, DNS, edits to the live Framer site, cancelling Frame
 - Parity report done (`PARITY.md`): **ready for the preview gate.** 60 capture sets reviewed, no high or medium defects left, five low ones listed with evidence. Type, layout, wrap (no overflow down to 320 px) and dark-theme audits done. Terra's third pass also stopped short, so I finished it myself (D17); say if you want an independent pass. Four more page-top offset fixes of mine went in with it.
 - Preview Worker created and checked on Cloudflare (2026-12-09): 107 redirect checks pass, 0 fail; budgets, axe and browser pass clean. Gate A accepted 2026-12-15.
 - Content shapes merged (PR #8, Sol, finished by the orchestrator): union-free labs, playground and side projects, plus `icon`, `logo` and `skills`. The ten real side-project rows are in. 36 tests, budgets, end-to-end and the Keystatic round trip pass.
+- URLs and cards merged (PR #19, Astra): every card URL redirects for good, the two Orbital drafts go to `/projects/orbital`, `/projects/tradeify` and `/cv.pdf` are 404s, and Instaslots is gone. Two Skilling cards lose dates that fall after the Skilling role ended. INFO pills are hidden on cards. 37 tests pass.
 
 ## After this
 
@@ -93,4 +93,5 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
 | Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 4 Astra completed (component dump, export, assets, redirect draft); 1 Sol completed (redirect review); 1 Astra completed (redirect fixes); 1 Opus completed (Orbital v0); 1 lookup subagent (~177k tokens) | |
+| Phase 1 (from 2026-12-15) | 6 launched from `2670df6`: 4 Astra (Nco), 2 Opus (Personal) | |
 | Phase 1 | 2 Sol completed (scaffold run 1: FAIL at the gate, report only; run 2: PASS, PRs #7 and #8); 1 Sol completed (CI, PR #10); 1 Astra completed (pages migration, PR #9); 1 Opus completed (tokens, PR #11); 1 Astra completed (projects migration, PR #12); 1 Sonnet completed (end-to-end suite, PR #13; its last message was lost to the Claude 5-hour limit); 1 review subagent (image privacy pass on PR #12, ~76k tokens, completed after one cut-off) | |

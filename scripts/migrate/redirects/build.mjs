@@ -17,21 +17,17 @@ export const settings = {
 const fallback = { disposition: "gone", mechanism: "_redirects", to: missing,
   rewriteStatus: 200, status: 404, verify: "preview" };
 const skilling = "/projects/skilling";
-const proposedStatus = 308;
 const keep = { disposition: "keep", status: 200, mechanism: "astro-page" };
-const redirect = (to, status = proposedStatus) => ({
+const redirect = (to, status = 308) => ({
   disposition: "redirect", status, to, mechanism: "_redirects",
 });
-const card = ({ path }) => ({
-  ...redirect("/projects#" + path.split("/").pop()), needsConfirmation: "gate-a", previewStatus: 307,
-});
+const card = ({ path }) => redirect("/projects#" + path.split("/").pop());
 
 // First match wins. Only identified CMS projects qualify for the card default.
 const rules = [
-  { rule: 8, state: "hidden", apply: (row) => ({
-    disposition: "pending-nick", needsConfirmation: "gate-a",
-    note: `Framer returns ${row.liveStatus}, noindex=${row.noindex}. Nick decides visibility and the old URL's fate.`,
-  }) },
+  { rule: 8, paths: ["/projects/orbital-copy", "/projects/orbital-long"], apply: () => redirect("/projects/orbital") },
+  { rule: 8, paths: ["/projects/tradeify"], apply: () => ({ disposition: "gone", status: 404 }) },
+  { rule: 6, paths: ["/projects/instaslots"], apply: () => redirect("/projects") },
   { rule: 9, state: "draft", apply: () => ({ disposition: "never-public", status: 404 }) },
   { rule: 2, paths: ["/", "/projects", "/about", "/playground", "/contact", "/stack"], apply: () => keep },
   { rule: 3, paths: ["/portfolio"], apply: () => redirect("/projects") },
@@ -39,16 +35,13 @@ const rules = [
   { rule: 4, paths: ["/404"], apply: () => fallback },
   { rule: 5, paths: ["orbital", "orbital-rule-engine", "orbital-design-system", "skiller-whale"].map(s => "/projects/" + s), apply: () => keep },
   { rule: 5, paths: [skilling + "-onboarding-2.0", skilling + "-trader"], apply: () => redirect(skilling) },
-  { rule: 7, paths: [skilling + "-design-system", skilling + "-rebrand"], apply: row => ({
-    ...card(row), alternative: { to: skilling },
-  }) },
   { rule: 6, kind: "project", state: "live", apply: card },
 ];
 
 const reservations = [
   [skilling, "New case study"],
   ["/labs", "Lab index"], ["/labs/<slug>", "One lab"],
-  ["/colophon", "Colophon"], ["/cv.pdf", "Self-hosted CV"],
+  ["/colophon", "Colophon"],
   ["/rss.xml", "RSS"],
   ["/.well-known/security.txt", "Security contact"],
   [missing, "Reserved fallback target, must never exist in the build", false],
@@ -110,7 +103,6 @@ function build() {
   for (const r of rows.filter(needsAlias)) {
     const alias = { path: r.path + "/", kind: r.kind, alias: true, aliasOf: r.path,
       ...redirect(r.to ?? r.path, r.to ? r.status : 308) };
-    if (r.needsConfirmation) Object.assign(alias, { needsConfirmation: r.needsConfirmation, previewStatus: r.previewStatus });
     rows.push(alias);
   }
   rows.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);

@@ -1,6 +1,6 @@
 # Project migration
 
-25 public entries from 27 visible source rows. The two Skilling rows form one case study. One card awaits a clean thumbnail.
+25 public entries from 27 visible source rows. The two Skilling rows form one case study. D20 drops Instaslots. Its old URL goes to the projects index.
 
 | Slug | Kind | Status | Visibility | Image files | Held fields | Omissions |
 |---|---|---|---|---:|---:|---|
@@ -19,13 +19,12 @@
 | `redmenta-ux-audit` | card | shipped | public | 1 | 0 | Timeline empty. |
 | `szs` | card | wip | public | 1 | 0 | Timeline empty. |
 | `new-century-education` | card | shipped | public | 1 | 0 | None. |
-| `skilling-rebrand` | card | shipped | public | 1 | 0 | Template client omitted. |
-| `skilling-design-system` | card | shipped | public | 1 | 0 | Template client omitted. |
+| `skilling-rebrand` | card | shipped | public | 1 | 0 | Template client and suspect timeline omitted. |
+| `skilling-design-system` | card | shipped | public | 1 | 0 | Template client and suspect timeline omitted. |
 | `the-entrepreneur` | card | shipped | public | 1 | 0 | Timeline empty. |
 | `armstrong-operations` | card | shipped | public | 1 | 0 | Timeline empty. |
 | `kew-labs` | card | shipped | public | 1 | 0 | None. |
 | `dreamz` | card | shipped | public | 1 | 0 | Timeline empty. |
-| `instaslots` | card | shipped | held | 0 | 1 | Only thumbnail shows a partial personal email address. Timeline empty. |
 | `pirateplay` | card | shipped | public | 1 | 0 | Timeline empty. |
 | `winny` | card | shipped | public | 1 | 0 | Timeline empty. |
 | `alison-bethell-collins-design` | card | shipped | public | 1 | 0 | Timeline empty. |
@@ -38,6 +37,17 @@ Run `npm ci` in `apps/site`, then `node scripts/migrate/import/projects.mjs` fro
 Status follows the CMS for both Redmenta and Study Smarter. Orbital uses the shipped label displayed on its page. Its own quarter range supplies the timeline. Orders are consecutive in ascending CMS order, retaining the exported order for ties. Rule Engine repeats the four Orbital sections on the live page and retains them here pending separate editorial approval.
 
 Empty optional values are omitted. Empty timeline objects and arrays follow the editor format. All summaries fit within 240 characters. Both button fields are empty across these rows. Team is excluded throughout. The two Skilling placeholder client values are excluded. Cards have empty bodies. The three hidden rows have no output.
+
+## Card review
+
+Checked client, timeline, role and summary on all 20 cards against the export and INVENTORY.md. Roles and summaries match. Missing fields stay empty. The two template clients were already excluded.
+
+| Card | Field omitted | Reason |
+|---|---|---|
+| `skilling-design-system` | Client | The inventory identifies a template placeholder. |
+| `skilling-design-system` | Timeline (2024) | The Skilling role ended in 2022. |
+| `skilling-rebrand` | Client | The inventory identifies a template placeholder. |
+| `skilling-rebrand` | Timeline (Q2 2023 to Q2 2024) | The range starts after the Skilling role ended in 2022. |
 
 ## Media review
 
@@ -52,7 +62,6 @@ Images within the size limit retain their source bytes. Resized PNGs use lossles
 | `orbital-rule-engine` | 0 Thumbnail, Gallery Featured 5, 8, 9 | Identifiable history, greeting or screenshots of those screens. |
 | `orbital-rule-engine` | Gallery Featured 6 | Account email outside the example domain. |
 | `orbital-design-system` | 0 Thumbnail, Image 3 | Identifiable comments or account email. |
-| `instaslots` | 0 Thumbnail | Partial personal email address. |
 
 No committed image relies on treating a readable personal name as demo data. Public client brands, owner credits and the public sports partnership are visible in their source artwork.
 
@@ -74,8 +83,7 @@ The following fields use the source project title and image position.
 
 ## Owner choices
 
-- For Instaslots, supply a clean image, approve a redaction, or drop the card.
-- For other withheld screenshots, supply cleared replacements or keep the current omissions.
+- The 12 withheld screenshots stay out under D20.
 - Keep the two thumbnail videos on the public CDN or approve self-hosting.
 
 ## Privacy scan
