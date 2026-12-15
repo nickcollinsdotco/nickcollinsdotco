@@ -22,12 +22,12 @@ Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE
 
 | Task | Owner | State |
 |---|---|---|
-| Redirects, card clean-up, CV removal | Astra · medium | launching |
-| Work history, logos, stack icons, skills list, copy fixes | Astra · medium | launching |
-| Playground: 160 public items and the page | Astra · medium | launching. Images are reviewed before anything is pushed |
-| Home: ASCII hero, portrait, photo strip, "What I'm known for" | Astra · high | launching |
-| Orbital v0 toned down and published; Rule Engine and Design System drafts | Opus · high | launching. The two drafts stay private |
-| Skilling and Skiller Whale drafts | Opus · high | launching. Private |
+| Redirects, card clean-up, CV removal | Astra · medium | running |
+| Work history, logos, stack icons, skills list, copy fixes | Astra · medium | running |
+| Playground: 160 public items and the page | Astra · medium | running. Images are reviewed before anything is pushed |
+| Home: ASCII hero, portrait, photo strip, "What I'm known for" | Astra · high | running |
+| Orbital v0 toned down and published; Rule Engine and Design System drafts | Opus · high | running. The two drafts stay private |
+| Skilling and Skiller Whale drafts | Opus · high | running. Private |
 
 ## Next
 
@@ -93,4 +93,5 @@ T3 doesn't report cost to the orchestrator, so this logs delegate runs and token
 |---|---|---|
 | Preflight | 1 lookup subagent (~75k tokens) + orchestrator | |
 | Phase 0 | 3 launched: 2 Astra failed at start (no tokens used), 1 Sonnet completed (harness, PR #3); 4 Astra completed (component dump, export, assets, redirect draft); 1 Sol completed (redirect review); 1 Astra completed (redirect fixes); 1 Opus completed (Orbital v0); 1 lookup subagent (~177k tokens) | |
+| Phase 1 (from 2026-12-15) | 6 launched from `2670df6`: 4 Astra (Nco), 2 Opus (Personal) | |
 | Phase 1 | 2 Sol completed (scaffold run 1: FAIL at the gate, report only; run 2: PASS, PRs #7 and #8); 1 Sol completed (CI, PR #10); 1 Astra completed (pages migration, PR #9); 1 Opus completed (tokens, PR #11); 1 Astra completed (projects migration, PR #12); 1 Sonnet completed (end-to-end suite, PR #13; its last message was lost to the Claude 5-hour limit); 1 review subagent (image privacy pass on PR #12, ~76k tokens, completed after one cut-off) | |
