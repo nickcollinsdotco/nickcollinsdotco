@@ -2,6 +2,31 @@
 
 Newest first. Anything touching hosting, the lab, the schema, privacy or stealth content is marked **ASK** and waits for Nick. Everything else is logged and work continues.
 
+## 2026-12-15
+
+Nick answered the Gate A questions in another thread and the answers were relayed. I read Nick's own messages there before acting on them.
+
+### D22 · No CV on the site (Nick)
+Nick isn't looking for a job, so the CV comes off. No `/cv.pdf` route, file or link, and no CV link in this repo. `/cv.pdf` is an ordinary 404. Nick keeps the PDF privately. This replaces the plan's "pick one and self-host it".
+
+### D21 · Project accounts and models (Nick)
+This project runs on Nick's Personal Claude account and the Nco Codex account. The TDFY accounts are no longer used for it. Where `PLAN.md` assigns Fable 5.2, Opus 5.5 does the work, including orchestration. Fable was also a bake-off contestant. Whether it still competes is undecided and goes to Nick with the bake-off brief.
+
+### D20 · Content and URL answers (Nick)
+- **Redirects:** small project pages go to their cards, `steelhat-studio` and `vincent-demonchaux` included. `orbital-copy` and `orbital-long` go to `/projects/orbital`. `/projects/tradeify` stays a 404.
+- **Cards:** `armstrong-operations`, `skilling-design-system`, `skilling-rebrand`, `dreamz`, `pirateplay` and `winny` stay. Template placeholder clients and suspect dates come off. `instaslots` is dropped and its URL goes to `/projects`.
+- **Work history:** Armstrong ends December 2025. Tradeify is added as Design Engineer, November 2026 to present. Orbital's timeline ends 2025-Q4. This replaces "Tradeify work is not on the site" for the work-history row only. No Tradeify project or screens.
+- **Orbital v0:** shipped, Design Lead, thumbnail unchanged, "150+ tools" can be published. Sentences the sources don't back are softened. Nick reads it on the preview before launch. The other four drafts can start.
+- **Playground:** the 11 items Framer marks Hidden stay private. Filter on that field, because the contact sheet ticks every box by default.
+- **Kept as built:** the taste calls in D14 and D16, the footer, the 404 page. The INFO pill is hidden and its data stays. The old crop in PR #17's branch history stays. The 12 withheld screenshots stay out.
+- **Merging:** reviewed PRs may merge into `rebuild/integration`. Never `main`.
+
+### D19 · Stealth names are public, descriptions are not (Nick; settles D9 and D7)
+Nick approved this after a summary that said it can't be undone, and it matches Nick's own entry of 8 December. Product Kernel and Autónomo Tax OS are ordinary side projects now: their one-liners have been in `framer/LabsList.tsx` on public `main` since October. Task Arena is the only stealth row. Its name shows, with "Under wraps" where a one-liner would be. The content schema rejects a one-liner or URL on a stealth row, and the commit guard now holds description phrases instead of names. Codenames S1 to S3 are retired. The live preview image for Task Arena isn't migrated, since a picture can say what a product is.
+
+### D18 · D13 approved, with three optional fields (Nick)
+PR #8 merged. Lab entry is `{ type, target }`, playground media is `{ src, video? }`, and side projects are two files. Stack items gain `icon`, experience items gain `logo`, projects gain `skills`. The round trip passes: a no-op save is byte-identical on all 32 content files. Its behaviour checks now run on `tests/fixtures/`, so real content can change without breaking them.
+
 ## 2026-12-08
 
 ### D17 · The orchestrator finished the parity report
@@ -16,7 +41,7 @@ An independent review of the 58 images in the projects migration flagged nine th
 ### D14 · Muted text is 57% in light mode, not Framer's 50% (Nick can veto)
 Framer's muted text is the text colour at 50% in both themes. In light mode that is 3.98:1 on white, which fails WCAG AA for small text such as nav links, and the quality bar is zero axe violations. Light mode is now 57% (5.10:1 on white, 4.62 on the footer panel, 4.81 on fills). Dark stays at 50% (5.28:1). It is the smallest change that passes and is one line in `tokens.css`. The alternative is to keep 50% and allow muted only on large text, which changes the nav instead. Opus's other four token questions are taste calls and wait for Gate A (`TOKENS.md`, last section).
 
-### D13 · Keystatic can't edit the three unions; proposed union-free shapes (ASK)
+### D13 · Keystatic can't edit the three unions; proposed union-free shapes (approved, D18)
 The first round trip failed before the scaffold was built. Keystatic 0.6.10's conditional field stores a union as `{ discriminant, value }`, so it can't open the flat files the schema describes, and its own saved form either fails Zod or, in aggregate JSON, hides the `id` so Astro drops the row and still exits 0. Three shapes are affected: side projects (`redacted`), the lab `entry` and playground `media`. Projects, pages, site, experience and stack are not.
 
 Options: (a) reshape the three so no union is needed; (b) keep the wrapper on disk and unwrap it in the schema; (c) write custom Keystatic fields; (d) change editor. Sol recommended (d). I recommend (a): it's the smallest change, keeps every check, and adds no code to maintain.
@@ -57,13 +82,13 @@ The public image set is 253 originals, 168 MB: case studies 12 MB, other project
 - Video (6 files, 83 MB, plus the converted GIFs) needs the public R2 bucket, which needs Nick's OK. Until then the preview links the existing Framer URLs and the Gate A report says so. Two playground videos have no poster; one is generated at migration.
 - Result: no R2 for images, and roughly 60–70 MB of images in the repo instead of 168 MB. Committed media can't be removed from a public history, so the bulk migration PR lists every file for review before merge.
 
-### D9 · Stealth policy change: PENDING Nick's direct confirmation (**ASK**)
+### D9 · Stealth policy change (settled by D19)
 Relayed from another thread, not yet confirmed by Nick in the orchestrator thread: the secret is the product and its description, not the name. If confirmed: names may appear in the repo, captures and site; the guard's pattern file drops to descriptions only; the home captures are published after checking that no description is readable; description text is scrubbed from `framer/` on the integration branch; the live Framer site is left alone. PLAN.md's Privacy section and the `sideProject` schema (`redacted` rows store no name) get updated to match. Not applied yet: it loosens a privacy rule in a public repo and can't be reversed after a push.
 
 ### D8 · Orchestrator runs the capture command
 PLAN.md routes the full screenshot run to Astra. Codex is down (see STATUS), and the run is one resumable command with no judgment in it, so the orchestrator started it rather than leave parity idle. No model was substituted for any authored work. Captures land in `MIGRATE_OUT/parity/`; the orchestrator reviews the home captures before any public export. Live findings from the harness: `/projects/steelhat` doesn't exist (the slug is `steelhat-studio`); `skilling-onboarding-2.0`, `skilling-trader` and `skiller-whale` are live but not in the sitemap, and `skilling-trader` is `noindex`.
 
-### D7 · Stealth codenames assigned in home-table order
+### D7 · Stealth codenames assigned in home-table order (retired by D19)
 S1, S2, S3 follow the order of the stealth rows in the home page's side-projects table. The map lives in `MIGRATE_OUT/stealth-map.json` until the private repo exists. **ASK:** Nick confirms or reorders.
 
 ### D6 · Stealth guard: local hooks, patterns outside the repo

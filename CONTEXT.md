@@ -38,7 +38,7 @@ A product Nick is building himself, with a status and usually a URL.
 _Avoid_: Venture, startup, personal project
 
 **Stealth side project**:
-A side project whose name must not appear publicly. It is referred to only by codename (S1–S3).
+A side project whose name may be public but whose product and description may not. Task Arena is the only one.
 
 **Lab**:
 An interactive design or engineering study that visitors can operate. A lab may explore a side project, but it is never the side project itself.

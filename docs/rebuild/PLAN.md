@@ -16,7 +16,7 @@ Status: v2, approved by the council (final average 9.7/10) and with Nick's decis
 - `private` projects, `access` shared pages, private labs, client originals, and the raw Framer export (drafts, `home-backup`, items Framer marks Hidden, unless Nick confirms they aren't confidential, in which case they become `delisted`) **never go into this repo**. They live in a private content repo or a private R2 bucket. They are **never part of the static build on any hostname**: only the `/s/*` Worker reads private storage, at request time.
 - **All raw and private Phase 0 output lives at `C:/Users/nfbco/Documents/GITHUB/nickcollinsdotco-migrate-out/` (`MIGRATE_OUT`), outside the repo and every worktree.** `scripts/migrate/out/` stays gitignored as a safety net. `workbench/Inspo/` (third-party reference images, not for redistribution) are gitignored.
 - Access policies cover `/s/*` on **every** hostname: production, `*.pages.dev`/`*.workers.dev`, and previews. Protected media comes from a private bucket through a signed Worker, never a public R2 URL.
-- **Stealth side projects** (codenames S1–S3; the real names live only in the private repo): the public build ships only the mask. Plaintext names stay out of the HTML, the sitemap, the alt text, Git, and these docs (`redacted: true`).
+- **Stealth side projects** (changed 2026-12-15, D19): the name may be public. What the product is never is: no description, one-liner, URL or preview image in the HTML, Git or these docs. Only Task Arena is stealth.
 - **`delisted` = the file is public in Git but not built.** (Framer's "Hidden" maps to `delisted` only if Nick confirms the item isn't confidential; otherwise it's `private`.) Anything confidential is `private`. It lives only in the private repo from its first draft, and the Studio can't make a public file private.
 - **No build, public CI or deploy, ever includes private content.** Playwright reports, screenshots and `dist` never contain `/s/*` or private media.
 - Agents stage files by path, never with `git add -A`. Push named branches only, never `--all` or `--mirror`: the local `refs/t3/*` checkpoints contain unredacted data.
@@ -73,7 +73,7 @@ Optional later, inside the budgets: a ⌘K terminal palette (loaded on first key
 - **Projects** (30). About 120 numbered fields (`Stat 1..8`, `Image 1..8` + `Caption`, five `Gallery *` arrays). Useful fields: Hidden, Featured, Clickable Case Study, order `#`, Title, Slug, Thumbnail (img or video), Category, Short/Long Description, Status, Client, Skills, Role, Timeline, Team, Platform, Button 1/2, Challenge/Objectives/Approach/Results.
 - **Playground** (171): Title, Featured, Hidden, Slug, Image, Order, Video.
 - **Projects 2, n.co CMS Database, Projects Infinite, Works Vitrine, Products**: template leftovers. Don't migrate.
-- Side projects (Spectral, BotFriendly, Trace, OG Studio, BotBase, Film Studio, Agent Finance, plus stealth S1–S3) are hardcoded on the home page. They become their own collection.
+- Side projects (Spectral, BotFriendly, Trace, OG Studio, BotBase, Film Studio, Agent Finance, Product Kernel, Autónomo Tax OS, plus Task Arena, stealth) are hardcoded on the home page. They become their own collection.
 
 ### Design language (tokens v1)
 - **Type:** Open Sauce Sans (400/500, −0.02 to −0.04em tracking, display sizes 160–300px) and Geist Mono for labels (12–20px).
@@ -85,7 +85,7 @@ Optional later, inside the budgets: a ⌘K terminal palette (loaded on first key
 ### Content issues (Nick resolves; agents don't guess)
 - Orbital dates: "2021–2026" on one page, "Q4 2023–Q1 2026" on another.
 - Redmenta and Study Smarter are "in progress" on the home page but SHIPPED on /projects.
-- There are two CV PDFs on Dropbox. Pick one, self-host it at `/cv.pdf`, and keep the old links working.
+- No CV on the site (D22).
 - **Case studies:** Orbital (overview), Orbital Rule Engine and Orbital Design System (deep dives), Skilling, and Skiller Whale (see `CASE_STUDIES.md`). Every other project is a **card**, and its images go into the Playground tagged by project. The orchestrator proposes the split in INVENTORY.md and Nick approves it at Gate A. Template leftovers are dropped by default.
 - Vincent Demonchaux is a stub. Typos such as "Backlend".
 
@@ -111,7 +111,7 @@ Optional later, inside the budgets: a ⌘K terminal palette (loaded on first key
 /scripts/migrate         Framer → files; out/ is gitignored
 /docs/rebuild            plan, decisions, status, bake-off
 /framer                  legacy Framer components (reference)
-(private repo)           shared/, private projects, private labs, client media, stealth codename map
+(private repo)           shared/, private projects, private labs, client media
 ```
 No `packages/ui` until after Gate C. Sharing too early drags one styling system into the other.
 
@@ -134,7 +134,8 @@ project = {
 lab = { title, slug, kind: "experiment"|"tool"|"component"|"external", visibility: "public"|"unlisted"|"delisted",
         question, presets[], entry: island | iframe | url, tags, date, summary, poster }
 shared (private repo) = { title, slug, audience, allowlist[], expires, changelog[], body }
-sideProject = { name, status, url?, oneLiner } | { codename: "S1"|"S2"|"S3", mask, status, redacted: true }  // redacted rows never store a name
+sideProject = { name, status, url?, oneLiner }
+stealthProject = { name, mask }                 // its own file; never a one-liner or URL
 playgroundItem = { title, slug, project?, media { src, type, poster }, featured, visibility: "public"|"delisted", order, keep }
 ```
 Visibility: `delisted` is never built. `unlisted` is built with `noindex` and left out of the sitemap and lists. Unlisted pages are public-repo content, built at normal routes (e.g. `/labs/<slug>`, `/projects/<slug>`). They're excluded from the sitemap, RSS and lists, and get `noindex`. Never put anything confidential in them, because unlisted links can be forwarded. `access` content is private-repo-only and served under `/s/*` behind Access with an email OTP allowlist. **`/s/*` is never in `dist`.** A Cloudflare Worker serves it per request from private storage: Access handles the allowlist (email OTP), and the Worker checks `expires` and the per-page allowlist for both the HTML and the media on every hostname. This needs Cloudflare. If Nick picks Vercel, the sharing design has to be redone as part of that decision.
@@ -190,7 +191,7 @@ Plus axe with zero violations, a keyboard and touch pass, and a reduced-motion p
 **Phase 1: Fidelity port**
 - Lock the Zod schemas first, with slugs, status and redirects frozen. Sol builds a minimal Astro + Keystatic scaffold. Then run the Studio round trip on Orbital. Then fan out on that app: CI and budgets ∥ tokens v1 ∥ migration sharded by slug (per-slug MDX files only; each aggregate JSON such as `playground.json` or `side-projects.json` has one owner). Templates start after tokens merge.
 - Ship the `fx/` plumbing with the ASCII hero effect and `?tune` (see Live effects).
-- Add the redirects (including `/invoice` and `/portfolio`), the canonical host, OG/meta, RSS, `/cv.pdf`, a real 404 that suggests the nearest match, `security.txt`, analytics, and CI budgets with Playwright, axe and a link check.
+- Add the redirects (including `/invoice` and `/portfolio`), the canonical host, OG/meta, RSS, a real 404 that suggests the nearest match, `security.txt`, analytics, and CI budgets with Playwright, axe and a link check.
 - Draft the v0 case studies per `CASE_STUDIES.md`, Orbital first.
 - **Gate A (preview acceptance):** a preview URL plus a route-disposition report, verified redirects, HTTP status checks, budget results, and a visual similarity report. Nick approves the preview. **DNS does not change here.**
 
@@ -226,6 +227,8 @@ Plus axe with zero violations, a keyboard and touch pass, and a reduced-motion p
   - An expired link fails.
 
 ## Model routing
+
+**Changed 2026-12-15 (D21):** read every "Fable 5.2" below as Opus 5.5. Claude runs on the Personal account and Codex on Nco. Fable as a bake-off contestant is undecided.
 
 Available models: Claude (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), Codex (gpt-6.2-sol, gpt-6.2-astra, gpt-6.1-terra, gpt-6-luna) and Cursor (Grok 4.7, Composer 2.5, Gemini 4 Neon). Astra is the high-volume default, since Nick has the most tokens there. ∥ means the task runs in parallel.
 
@@ -277,13 +280,13 @@ Not used by default: Haiku 5.5, GPT-6 Luna. They're the fallback for trivial scr
 ## Decisions (Nick, 2026-12-08)
 1. **Hosting: Cloudflare.** The orchestrator chooses Workers Static Assets or Pages from Cloudflare's current guidance and logs the choice in `DECISIONS.md`. Vercel is out (lab and invoice stay there unchanged).
 2. **Case studies:** see `CASE_STUDIES.md`. All three clients (Armstrong Operations, Skilling, Skiller Whale) are **fully public**: names, screens, metrics. Tradeify work is not on the site for now. It's the first planned use of shared pages (Phase 5).
-3. **Stealth S1–S3 stay hidden.** The codename map lives in the private repo.
+3. **Stealth:** names public, descriptions not (D19).
 4. **Analytics: Cloudflare Web Analytics.** Remove GA4.
 5. **Drop the Google Calendar booking link.** The availability line becomes "Senior Design Engineer @ Tradeify · Open to conversations".
 6. **Drop the 5 leftover collections.**
 7. **Contact: email only.**
 8. **name.com is the registrar only. Mail runs on Google Workspace.** Record the MX, SPF, DKIM and DMARC records and Google verification TXT records in Phase 0 preflight, and never change them. Every DNS plan has to show that mail is untouched.
 
-Still open (doesn't block Phase 0): which CV PDF is canonical. Ask at Gate A.
+Gate A answers (2026-12-15): `DECISIONS.md`, D18 to D22.
 
 Already decided: **labs stay on `lab.nickcollins.co`** (per `workbench/ROADMAP.md`), with a curated `/labs` showcase on the main site.

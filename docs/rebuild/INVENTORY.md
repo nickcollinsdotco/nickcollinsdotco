@@ -10,7 +10,7 @@ Asset sizes and the redirect table are separate: `MIGRATE_OUT/assets/REPORT.md` 
 |---|---:|---|
 | Projects (CMS) | 30 | 121 fields. 27 visible, 3 Framer-Hidden. |
 | Playground items | 171 | 6 fields. 34 featured. 11 Hidden, of which 7 are also drafts. Only **2 are video**. |
-| Side projects | 10 | 7 public, 3 stealth (S1–S3). Hardcoded in a component, not in the CMS. |
+| Side projects | 10 | 9 public, 1 stealth (D19). Hardcoded in a component, not in the CMS. |
 | Leftover collections | 5 | 111 items in total. Not migrated (Nick's decision 6). |
 | Pages | 9 live, 5 draft | Plus the project detail template. |
 | Old URLs | 45 | 36 live, 3 hidden but reachable, 5 draft, 1 redirect. |

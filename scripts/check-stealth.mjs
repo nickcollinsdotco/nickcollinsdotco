@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Blocks commits and pushes that contain a stealth side-project name.
+// Blocks commits and pushes that describe a stealth side project. Names are public (D19).
 // The patterns live OUTSIDE the repo (the repo is public); this file holds none.
 //
 //   node scripts/check-stealth.mjs --staged            pre-commit: staged diff
@@ -98,7 +98,7 @@ if (hits.length) {
   // Never echo the matched text: hook output ends up in logs and transcripts.
   console.error(`check-stealth: BLOCKED. ${hits.length} match(es):`);
   for (const hit of [...new Set(hits)]) console.error(`  - ${hit}`);
-  console.error("Use codenames S1-S3. See docs/rebuild/PLAN.md, Privacy.");
+  console.error("A stealth project may be named, never described. See docs/rebuild/PLAN.md, Privacy.");
   process.exit(1);
 }
 console.log(`check-stealth: clean (${patterns.length} patterns).`);
