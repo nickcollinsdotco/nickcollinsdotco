@@ -119,12 +119,12 @@ Node 24.18.0, Astro 7.4.14, MDX 8.1.6, Keystatic Core 0.6.10, Keystatic Astro 6.
 
 ## Branch B: three union-free shapes
 
-**Round-trip verdict: PASS.** All three shapes work in local Keystatic and build through Astro. This branch is a draft pending the site owner's schema approval and includes the scaffold branch.
+**Round-trip verdict: PASS.** All three shapes work in local Keystatic and build through Astro. Approved by the site owner on 2026-12-15 (D18). The suite now runs these behaviours on `tests/fixtures/` and does a no-op save on every real content file.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
 | B1. No-op save | Pass | Lab, Side projects, Stealth projects and the two-row Playground file all produced byte-identical editor serialisation and an empty git diff after Save. |
-| B2. Side projects | Pass | Added, edited and reordered a public row through Keystatic. The generated order follows the `order` fields across both files. The stealth editor has select controls for ID and codename and text inputs for mask and order. The build rejects a hand-added `name`, a repeated ID and a repeated order. |
+| B2. Side projects | Pass | Added, edited and reordered a public row through Keystatic. The generated order follows the `order` fields across both files. The stealth editor has inputs for ID, name, mask and order. The build rejects a hand-added `oneLiner` or `url`, a repeated ID and a repeated order. |
 | B3. Lab type, target and date | Pass | Switching from URL to island changed two frontmatter lines and changed the built Embed to its island placeholder. Switching to iframe with the component name still in Target failed validation. Editing Date wrote an unquoted ISO date. |
 | B4. JSON image upload | Pass | The editor replaced the still image at its canonical path, changing the PNG bytes and leaving JSON untouched. A temporary proof route read `media.src` as Astro image metadata and emitted a new optimised WebP. The test removes the route and uploaded bytes. |
 | B5. Scale | Pass | Generated 171 rows with local PNGs, moved one by dragging and edited one title. The reorder preserved image paths. One edit changed one line and the suite restored the fixtures. |
@@ -157,7 +157,9 @@ The Date control serialises a populated value as `date: 2026-12-09` without quot
 
 - sideProject: union of { redacted: false, … } and { redacted: true, … }
 + sideProject: strict { id, name, status, url?, oneLiner, order }
-+ stealthProject: strict { id, codename, mask, order }
++ stealthProject: strict { id, name, mask, order }
++ project.skills: string[], default []
++ experience.logo, stack.icon: image().optional()
 ```
 
 The lab's date normalisation is inline in `schema.ts`. Presentation still uses the `SideProject` union. The merge helper restores `redacted` and the stealth status, rejects duplicate IDs and order numbers, and sorts the combined rows.
@@ -168,4 +170,4 @@ Playground stays `{ "items": [...] }`. The still path is `/src/content/playgroun
 
 The 171-row fixture JSON was 48,818 bytes. The clean-checkout Chromium run took 3.22 seconds to open the form and reach the first row, 1.02 seconds to reorder, 0.84 seconds to save the reorder and 0.63 seconds to save one title edit. The edit changed 89 bytes across one removed and one added line, excluding Git headers. Keystatic exposes keyboard drag controls, but the scripted keyboard drop was intermittent in the small lists and missed the first-row target in the scale test. The suite uses pointer drag for those checks. The test rows and PNGs are temporary.
 
-The four shipped HTML files still reference zero JavaScript. Branch B adds two copies of the generated neutral PNG for its image and video fixtures, bringing committed media to 355,182 bytes. The two-file side-project shape gives each aggregate one owner. Bulk migration should use the scaffold shape until the owner approves the draft.
+The four shipped HTML files still reference zero JavaScript. Branch B adds two copies of the generated neutral PNG for its image and video fixtures, bringing committed media to 355,182 bytes. The two-file side-project shape gives each aggregate one owner.
