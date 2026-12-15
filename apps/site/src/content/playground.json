@@ -1,28 +1,1747 @@
 {
   "items": [
     {
-      "id": "fixture-image",
-      "title": "Fixture image",
-      "alt": "",
+      "id": "nco-wireframe",
+      "title": "Nco Wireframe",
+      "alt": "A dark portfolio homepage shows a dotted wireframe beneath a yellow smiley.",
       "media": {
-        "src": "/src/content/playground/items/fixture-image/media/src.png"
+        "src": "/src/content/playground/items/nco-wireframe/media/src.webp",
+        "video": "https://framerusercontent.com/assets/5RU4FDVHnS755Tonarq1JiP7wTw.mp4"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 0,
+      "keep": true
+    },
+    {
+      "id": "deo-vr-worlds-video",
+      "title": "Deo VR Video",
+      "alt": "A glacier fills the preview beside a virtual reality video description.",
+      "project": "deo-vr",
+      "media": {
+        "src": "/src/content/playground/items/deo-vr-worlds-video/media/src.webp",
+        "video": "https://framerusercontent.com/assets/6diaBa1CBzIsm0pLAgRA3Ck.mp4"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 0,
+      "keep": true
+    },
+    {
+      "id": "deo-vr-worlds",
+      "title": "Deo VR Worlds",
+      "alt": "Circular destination previews sit above a row of trending videos.",
+      "project": "deo-vr",
+      "media": {
+        "src": "/src/content/playground/items/deo-vr-worlds/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 0,
+      "keep": true
+    },
+    {
+      "id": "deo-vr",
+      "title": "Deo Tile",
+      "alt": "Tilted video pages feature an aerial view of a glacier.",
+      "project": "deo-vr",
+      "media": {
+        "src": "/src/content/playground/items/deo-vr/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 0,
+      "keep": true
+    },
+    {
+      "id": "rule-engine-node-loader",
+      "title": "Rule Engine Node Loader",
+      "alt": "A progress bar tracks node generation in a dark rule editor.",
+      "project": "orbital-rule-engine",
+      "media": {
+        "src": "/src/content/playground/items/rule-engine-node-loader/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 2,
+      "keep": true
+    },
+    {
+      "id": "modifica-brand",
+      "title": "Modifica Brand",
+      "alt": "A brand board pairs yellow and blue geometric graphics with type samples.",
+      "media": {
+        "src": "/src/content/playground/items/modifica-brand/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 3,
+      "keep": true
+    },
+    {
+      "id": "spctrl-post-01",
+      "title": "Spctrl Post 01",
+      "alt": "Pale lettering sits over a chequered advert for automated agents.",
+      "media": {
+        "src": "/src/content/playground/items/spctrl-post-01/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 4,
+      "keep": true
+    },
+    {
+      "id": "spctrl-poster-02",
+      "title": "SPCTRL Poster 02",
+      "alt": "Arrows connect the words design, create and automate on black.",
+      "media": {
+        "src": "/src/content/playground/items/spctrl-poster-02/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 6,
+      "keep": true
+    },
+    {
+      "id": "spctrl-banner",
+      "title": "SPCTRL Banner",
+      "alt": "A pixel pattern frames white lettering on a multicoloured banner.",
+      "media": {
+        "src": "/src/content/playground/items/spctrl-banner/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 3,
+      "keep": true
+    },
+    {
+      "id": "rule-engine-mess",
+      "title": "Rule Engine Mess",
+      "alt": "Dozens of rule editor screens spread across a design canvas.",
+      "project": "orbital-rule-engine",
+      "media": {
+        "src": "/src/content/playground/items/rule-engine-mess/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 8,
+      "keep": true
+    },
+    {
+      "id": "rule-engine-zone",
+      "title": "Rule Engine Zone",
+      "alt": "A dashed outline marks the contextual panel in a dark wireframe.",
+      "project": "orbital-rule-engine",
+      "media": {
+        "src": "/src/content/playground/items/rule-engine-zone/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 7,
+      "keep": true
+    },
+    {
+      "id": "spctrl-poster",
+      "title": "SPCTRL Poster",
+      "alt": "A triangle sits at the centre of a dark grid with star-shaped intersections.",
+      "media": {
+        "src": "/src/content/playground/items/spctrl-poster/media/src.webp"
       },
       "featured": false,
+      "visibility": "public",
+      "order": 3,
+      "keep": true
+    },
+    {
+      "id": "books-copy",
+      "title": "Spectral Blocks 01",
+      "alt": "Blue and green blocks frame an automation poster.",
+      "media": {
+        "src": "/src/content/playground/items/books-copy/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 3,
+      "keep": true
+    },
+    {
+      "id": "rule-engine-01",
+      "title": "Rule Engine 01",
+      "alt": "Six wireframes compare different arrangements of a rule editor.",
+      "project": "orbital-rule-engine",
+      "media": {
+        "src": "/src/content/playground/items/rule-engine-01/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 2,
+      "keep": true
+    },
+    {
+      "id": "jabberwocky",
+      "title": "Botbase explode",
+      "alt": "A collage shows variations of a striped black logo.",
+      "media": {
+        "src": "/src/content/playground/items/jabberwocky/media/src.webp"
+      },
+      "featured": true,
       "visibility": "public",
       "order": 1,
       "keep": true
     },
     {
-      "id": "fixture-video",
-      "title": "Fixture video",
-      "alt": "",
+      "id": "books",
+      "title": "Books",
+      "alt": "A book with a sunset gradient cover stands on two other books.",
       "media": {
-        "src": "/src/content/playground/items/fixture-video/media/src.png",
-        "video": "https://framerusercontent.com/assets/ZGaahBBbFzJ0UYYyAHSgT2gAVXo.mp4"
+        "src": "/src/content/playground/items/books/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 1,
+      "keep": true
+    },
+    {
+      "id": "skilling-wizard-concept",
+      "title": "Skilling Wizard concept",
+      "alt": "A screen shows a drawn figure connecting several interface panels.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-wizard-concept/media/src.webp"
       },
       "featured": false,
       "visibility": "public",
-      "order": 2,
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "nbc-landing-page-exploration",
+      "title": "NBC Landing Page exploration",
+      "alt": "A notebook contains columns of hand-drawn page layouts.",
+      "media": {
+        "src": "/src/content/playground/items/nbc-landing-page-exploration/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "armstrong-design-system-cover",
+      "title": "Armstrong Design System cover",
+      "alt": "A shield emblem sits beside a stacked white wordmark.",
+      "project": "armstrong-operations",
+      "media": {
+        "src": "/src/content/playground/items/armstrong-design-system-cover/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "orbital-cms-concept",
+      "title": "Orbital CMS concept",
+      "alt": "A country table appears beside an Austrian revenue summary.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-cms-concept/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "orbital-mobile",
+      "title": "Orbital Mobile",
+      "alt": "A mobile navigation drawer sits beside a country dashboard.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-mobile/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "instaslots-banner-concept",
+      "title": "instaslots banner concept",
+      "alt": "Wide and narrow casino banners pair illustrations with red buttons.",
+      "media": {
+        "src": "/src/content/playground/items/instaslots-banner-concept/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "instaslots-emoji-concept",
+      "title": "instaslots emoji concept",
+      "alt": "Eight colourful tiles feature symbols including cherries and playing cards.",
+      "media": {
+        "src": "/src/content/playground/items/instaslots-emoji-concept/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "instaslots-brand-concept-02",
+      "title": "instaslots brand concept 02",
+      "alt": "A casino homepage sits beside a cherry icon on a neon street.",
+      "media": {
+        "src": "/src/content/playground/items/instaslots-brand-concept-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "orbital-concept-04",
+      "title": "Orbital concept 04",
+      "alt": "A phone displays a country list beside an orbital logo.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-concept-04/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "klonk-wireframes-01",
+      "title": "Klonk wireframes 01",
+      "alt": "A gaming wireframe shows groups, live games and a chat panel.",
+      "media": {
+        "src": "/src/content/playground/items/klonk-wireframes-01/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "orbital-wireframe-table",
+      "title": "Orbital Wireframe Table",
+      "alt": "A floating action bar overlays selected rows in a country table.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-wireframe-table/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "orbital-wireframe-games",
+      "title": "Orbital Wireframe Games",
+      "alt": "A dark configuration screen groups coloured tags into rows.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-wireframe-games/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "skilling-design-system-styleguide",
+      "title": "Skilling Design System styleguide",
+      "alt": "Style guide panels show type samples, colour scales and gradients.",
+      "project": "skilling-design-system",
+      "media": {
+        "src": "/src/content/playground/items/skilling-design-system-styleguide/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "redmenta-audit-navigation",
+      "title": "Redmenta Audit Navigation",
+      "alt": "Numbered notes highlight navigation and contrast issues in a design audit.",
+      "project": "redmenta-ux-audit",
+      "media": {
+        "src": "/src/content/playground/items/redmenta-audit-navigation/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "redmenta-audit-usability",
+      "title": "Redmenta Audit Usability",
+      "alt": "Five illustrations introduce usability principles on a white slide.",
+      "project": "redmenta-ux-audit",
+      "media": {
+        "src": "/src/content/playground/items/redmenta-audit-usability/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "redmenta-audit-01",
+      "title": "Redmenta Audit 01",
+      "alt": "A blue presentation slide pairs an education platform description with a laptop.",
+      "project": "redmenta-ux-audit",
+      "media": {
+        "src": "/src/content/playground/items/redmenta-audit-01/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "redmenta-audit-homepage",
+      "title": "Redmenta Audit Homepage",
+      "alt": "An annotated homepage sits beside a list of audit findings.",
+      "project": "redmenta-ux-audit",
+      "media": {
+        "src": "/src/content/playground/items/redmenta-audit-homepage/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "pirateplay-deposit-bar",
+      "title": "Pirateplay Deposit Bar",
+      "alt": "A design sheet compares deposit buttons and wallet balances.",
+      "project": "pirateplay",
+      "media": {
+        "src": "/src/content/playground/items/pirateplay-deposit-bar/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "orbital-action-bar-exploration",
+      "title": "Orbital Action Bar exploration",
+      "alt": "A country selector opens above a floating action bar.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-action-bar-exploration/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "orbital-badges",
+      "title": "Orbital Badges",
+      "alt": "Three hexagonal space badges feature different letterforms.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-badges/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "orbital-logo-concept-03",
+      "title": "Orbital Logo concept 03",
+      "alt": "Four app icons show the same orbital mark on different backgrounds.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-logo-concept-03/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "orbital-logo-concept-02",
+      "title": "Orbital Logo concept 02",
+      "alt": "A white orbital symbol overlays rocky terrain beside two green logo variants.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-logo-concept-02/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "orbital-concept-03",
+      "title": "Orbital concept 03",
+      "alt": "A compact navigation bar sits above a casino promotion.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-concept-03/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "orbital-sidemenu",
+      "title": "Orbital Sidemenu",
+      "alt": "Two side menus compare compact icons with expanded labels.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-sidemenu/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "orbital-core-view-01",
+      "title": "Orbital Core View 01",
+      "alt": "A breadcrumb menu opens above a dark three-panel wireframe.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-core-view-01/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "orbital-core-view-09",
+      "title": "Orbital Core View 09",
+      "alt": "A highlighted list row corresponds to a contextual panel on the right.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-core-view-09/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "ods-breadcrumb-nav",
+      "title": "ODS Breadcrumb nav",
+      "alt": "A design canvas shows breadcrumb variants with explanatory notes.",
+      "project": "orbital-design-system",
+      "media": {
+        "src": "/src/content/playground/items/ods-breadcrumb-nav/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "ods-elevations",
+      "title": "ODS Elevations",
+      "alt": "Nested dark rectangles demonstrate changes in surface elevation.",
+      "project": "orbital-design-system",
+      "media": {
+        "src": "/src/content/playground/items/ods-elevations/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "ods-input-text-area",
+      "title": "ODS Input Text Area",
+      "alt": "A grid compares text areas with hints, validation and formatting controls.",
+      "project": "orbital-design-system",
+      "media": {
+        "src": "/src/content/playground/items/ods-input-text-area/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "ods-input-field-select",
+      "title": "ODS Input Field Select",
+      "alt": "Select fields appear in open, closed and validation states.",
+      "project": "orbital-design-system",
+      "media": {
+        "src": "/src/content/playground/items/ods-input-field-select/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "ods-table-dropdown-02",
+      "title": "ODS Table Dropdown 02",
+      "alt": "A column menu opens over a table beside a separate menu example.",
+      "project": "orbital-design-system",
+      "media": {
+        "src": "/src/content/playground/items/ods-table-dropdown-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "ods-table-dropdown",
+      "title": "ODS Table Dropdown",
+      "alt": "Table settings show sorting, views and column switches.",
+      "project": "orbital-design-system",
+      "media": {
+        "src": "/src/content/playground/items/ods-table-dropdown/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "ods-toggle-examples",
+      "title": "ODS Toggle examples",
+      "alt": "A blue canvas displays table settings and labelled switches.",
+      "project": "orbital-design-system",
+      "media": {
+        "src": "/src/content/playground/items/ods-toggle-examples/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "orbital-login",
+      "title": "Orbital Login",
+      "alt": "A login form sits beside an astronaut facing a glowing ring.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-login/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "ods-tokens",
+      "title": "ODS Tokens",
+      "alt": "A colour palette opens beside examples of backdrop blur.",
+      "project": "orbital-design-system",
+      "media": {
+        "src": "/src/content/playground/items/ods-tokens/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "winny-search",
+      "title": "Winny Search",
+      "alt": "Search suggestions appear over rows of casino games.",
+      "project": "winny",
+      "media": {
+        "src": "/src/content/playground/items/winny-search/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "winny-bonus",
+      "title": "Winny Bonus",
+      "alt": "A deposit dialogue offers a first deposit bonus.",
+      "project": "winny",
+      "media": {
+        "src": "/src/content/playground/items/winny-bonus/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "pirateplay-wallet",
+      "title": "Pirateplay Wallet",
+      "alt": "Desktop and mobile headers show a yellow wallet control.",
+      "project": "pirateplay",
+      "media": {
+        "src": "/src/content/playground/items/pirateplay-wallet/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "pirateplay-design-system",
+      "title": "Pirateplay Design System",
+      "alt": "A design canvas compares deposit and balance controls across three boards.",
+      "project": "pirateplay",
+      "media": {
+        "src": "/src/content/playground/items/pirateplay-design-system/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 999,
+      "keep": true
+    },
+    {
+      "id": "dreamz-history",
+      "title": "Dreamz History",
+      "alt": "Three mobile screens show account and game history.",
+      "project": "dreamz",
+      "media": {
+        "src": "/src/content/playground/items/dreamz-history/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "dreamz-brand",
+      "title": "Dreamz Brand",
+      "alt": "A white wordmark floats over a pastel gradient.",
+      "project": "dreamz",
+      "media": {
+        "src": "/src/content/playground/items/dreamz-brand/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "jurianni-watches-brand",
+      "title": "Jurianni Watches brand",
+      "alt": "A watch brand board combines monograms, symbols and packaging motifs.",
+      "media": {
+        "src": "/src/content/playground/items/jurianni-watches-brand/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-crypto-wallet",
+      "title": "Skilling Crypto Wallet",
+      "alt": "Angled wallet screens appear alongside colourful hand-drawn notes.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-crypto-wallet/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-multi-account-signup",
+      "title": "Skilling multi-account signup",
+      "alt": "Identity checks and document uploads appear over a blue onboarding flow.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-multi-account-signup/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-appstore-image-generator",
+      "title": "Skilling AppStore image generator",
+      "alt": "A presentation shows templates for generating app store screenshots.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-appstore-image-generator/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-rebrand-02",
+      "title": "Skilling Rebrand 02",
+      "alt": "A trading platform rebrand pairs a dark login screen with a light landing page.",
+      "project": "skilling-rebrand",
+      "media": {
+        "src": "/src/content/playground/items/skilling-rebrand-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-03",
+      "title": "Skilling 03",
+      "alt": "Trading app mock-ups surround a dropdown component guide.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-03/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "nbc-doodle-04",
+      "title": "NBC Doodle 04",
+      "alt": "A black ink drawing shows dark eyes, long lashes and a looping nose.",
+      "media": {
+        "src": "/src/content/playground/items/nbc-doodle-04/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "nbc-doodle-03",
+      "title": "NBC Doodle 03",
+      "alt": "Three versions of a line drawing show progressively darker facial features.",
+      "media": {
+        "src": "/src/content/playground/items/nbc-doodle-03/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "nbc-doodle-02",
+      "title": "NBC Doodle 02",
+      "alt": "Small abstract drawings fill a face-shaped outline.",
+      "media": {
+        "src": "/src/content/playground/items/nbc-doodle-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "nbc-doodle-01",
+      "title": "NBC Doodle 01",
+      "alt": "Black steps overlap a red circle.",
+      "media": {
+        "src": "/src/content/playground/items/nbc-doodle-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "mbc-logo-animation",
+      "title": "MBC Logo animation",
+      "alt": "Four translucent grey circles overlap in a horizontal row.",
+      "media": {
+        "src": "/src/content/playground/items/mbc-logo-animation/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-web-specs-02",
+      "title": "Kew K1 web specs 02",
+      "alt": "A speaker product page features a swimmer against dark blue water.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-web-specs-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-web-specs",
+      "title": "Kew K1 web specs 01",
+      "alt": "Line drawings and specifications describe a portable speaker.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-web-specs/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-specs-03",
+      "title": "Kew K1 specs 03",
+      "alt": "Dimensioned drawings position a geometric logo on a speaker grille.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-specs-03/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-specs-02",
+      "title": "Kew K1 specs 02",
+      "alt": "Technical drawings show wordmark spacing on the side of a speaker.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-specs-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-specs-01",
+      "title": "Kew K1 specs 01",
+      "alt": "A diagram measures the spacing of speaker controls.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-specs-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-colour-copper",
+      "title": "Kew K1 colour copper",
+      "alt": "A black portable speaker has a copper grille and matching controls.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-colour-copper/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-colour-orange",
+      "title": "Kew K1 colour orange",
+      "alt": "An orange speaker grille sits over radiating flower petals.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-colour-orange/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-grills",
+      "title": "Kew K1 grills",
+      "alt": "Several red and black speaker grille samples lie on a sheet.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-grills/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-labs-logomark",
+      "title": "Kew Labs logomark",
+      "alt": "A thin white geometric mark overlays coloured light trails.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-labs-logomark/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-splash",
+      "title": "Kew K1 Splash",
+      "alt": "A rounded white outline frames a speaker title on a dark textured background.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-splash/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-concept",
+      "title": "Kew K1 concept",
+      "alt": "A copper speaker rests on a reflective surface.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-concept/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-web-concept",
+      "title": "Kew Web concept",
+      "alt": "A product page combines a speaker close-up, feature list and lifestyle photographs.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-web-concept/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-k1-exploded",
+      "title": "Kew K1 Exploded",
+      "alt": "An exploded view separates a speaker casing, drivers and grilles.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-k1-exploded/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-labs-gif",
+      "title": "Kew Labs gif",
+      "alt": "A white square logo overlays flowing green, pink and purple lines.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-labs-gif/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-dashboard-01",
+      "title": "Skilling Dashboard 01",
+      "alt": "A laptop shows a trading dashboard with purple and red charts.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-dashboard-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-component-dropdown-03",
+      "title": "Skilling component Dropdown 03",
+      "alt": "Dropdown templates demonstrate icons, avatars and secondary labels.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-component-dropdown-03/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-component-dropdown-02",
+      "title": "Skilling component Dropdown 02",
+      "alt": "Two design boards compare menu elements and assembled dropdowns.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-component-dropdown-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-component-dropdown-01",
+      "title": "Skilling component Dropdown 01",
+      "alt": "A component sheet groups menu rows into atoms and molecules.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-component-dropdown-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "done-branding",
+      "title": "DONE Branding",
+      "alt": "Gold lettering sits below a black and gold marbled pattern.",
+      "media": {
+        "src": "/src/content/playground/items/done-branding/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "lab-01",
+      "title": "Lab 01",
+      "alt": "Blue and white geometric shapes cross a pink cellular texture.",
+      "media": {
+        "src": "/src/content/playground/items/lab-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-rebrand-concept-06",
+      "title": "Skilling Rebrand concept 06",
+      "alt": "A white trading wordmark overlays folds of blue fabric.",
+      "project": "skilling-rebrand",
+      "media": {
+        "src": "/src/content/playground/items/skilling-rebrand-concept-06/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-rebrand-concept-05",
+      "title": "Skilling Rebrand concept 05",
+      "alt": "Four brand layouts combine coloured circles, type samples and trading screens.",
+      "project": "skilling-rebrand",
+      "media": {
+        "src": "/src/content/playground/items/skilling-rebrand-concept-05/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-rebrand-concept-04",
+      "title": "Skilling Rebrand concept 04",
+      "alt": "A white trading layout mixes balance cards, charts and coloured circles.",
+      "project": "skilling-rebrand",
+      "media": {
+        "src": "/src/content/playground/items/skilling-rebrand-concept-04/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-rebrand-concept-03",
+      "title": "Skilling Rebrand concept 03",
+      "alt": "A phone displaying a trading chart floats between three-dimensional shapes.",
+      "project": "skilling-rebrand",
+      "media": {
+        "src": "/src/content/playground/items/skilling-rebrand-concept-03/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-rebrand-concept-01",
+      "title": "Skilling Rebrand concept 01",
+      "alt": "A dark trading landing page includes charts and angled phone mock-ups.",
+      "project": "skilling-rebrand",
+      "media": {
+        "src": "/src/content/playground/items/skilling-rebrand-concept-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-rebrand-concept-02",
+      "title": "Skilling Rebrand concept 02",
+      "alt": "A long light landing page combines colourful shapes and trading app previews.",
+      "project": "skilling-rebrand",
+      "media": {
+        "src": "/src/content/playground/items/skilling-rebrand-concept-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-open-magnus",
+      "title": "Skilling Open Magnus",
+      "alt": "A chess player sits behind a board alongside campaign graphics.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-open-magnus/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-banner-01",
+      "title": "Skilling Banner 01",
+      "alt": "A trading banner pairs a phone with a blue call to action.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-banner-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-02",
+      "title": "Skilling 02",
+      "alt": "A laptop and handheld phone display trading prices and charts.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-01",
+      "title": "Skilling 01",
+      "alt": "Red and green candlesticks rise from a phone surrounded by company logos.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "scoopbroker-web-landing",
+      "title": "Scoopbroker web landing",
+      "alt": "A long black and red landing page promotes buying and selling footage.",
+      "media": {
+        "src": "/src/content/playground/items/scoopbroker-web-landing/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "scoopbroker-feature-05",
+      "title": "Scoopbroker feature 05",
+      "alt": "A dark map shows locations and a circular search area.",
+      "media": {
+        "src": "/src/content/playground/items/scoopbroker-feature-05/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "scoopbroker-feature-03",
+      "title": "Scoopbroker feature 03",
+      "alt": "A map below a video preview asks for the filming location.",
+      "media": {
+        "src": "/src/content/playground/items/scoopbroker-feature-03/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "scoopbroker-features",
+      "title": "Scoopbroker features",
+      "alt": "Mobile wireframes show a shopping basket and purchase flow.",
+      "media": {
+        "src": "/src/content/playground/items/scoopbroker-features/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "scoopbroker-feature-01",
+      "title": "Scoopbroker feature 01",
+      "alt": "A mobile album view shows image prices and an offer button.",
+      "media": {
+        "src": "/src/content/playground/items/scoopbroker-feature-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "scoopbroker-feature-02",
+      "title": "Scoopbroker feature 02",
+      "alt": "Two phone mock-ups illustrate how to make a counteroffer.",
+      "media": {
+        "src": "/src/content/playground/items/scoopbroker-feature-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "perfecto-digital-lockup",
+      "title": "Perfecto Digital Lockup",
+      "alt": "A white digital agency wordmark overlays a blue photograph.",
+      "media": {
+        "src": "/src/content/playground/items/perfecto-digital-lockup/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "perfecto-digital-brand",
+      "title": "Perfecto Digital Brand",
+      "alt": "Two hands reach towards a black and white corner logo.",
+      "media": {
+        "src": "/src/content/playground/items/perfecto-digital-brand/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "palmeras-property",
+      "title": "Palmeras Property",
+      "alt": "A property development wordmark sits over green palm leaves.",
+      "media": {
+        "src": "/src/content/playground/items/palmeras-property/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "hard-rock-casino-login-concept",
+      "title": "Hard Rock Casino login concept",
+      "alt": "A login form sits beside a running American football player.",
+      "project": "hard-rock-bet",
+      "media": {
+        "src": "/src/content/playground/items/hard-rock-casino-login-concept/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "haus-of-lenny-notebook",
+      "title": "Haus of Lenny Notebook",
+      "alt": "A black spiral notebook carries a gold title.",
+      "media": {
+        "src": "/src/content/playground/items/haus-of-lenny-notebook/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "haus-of-lenny-soap",
+      "title": "Haus of Lenny soap",
+      "alt": "A dark rectangular soap bar has an embossed wordmark.",
+      "media": {
+        "src": "/src/content/playground/items/haus-of-lenny-soap/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "haus-of-lenny-calendar",
+      "title": "Haus of Lenny Calendar",
+      "alt": "A black calendar uses oversized gold lettering above an October grid.",
+      "media": {
+        "src": "/src/content/playground/items/haus-of-lenny-calendar/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "haus-of-lenny-label",
+      "title": "Haus of Lenny Label",
+      "alt": "A woven label with gold lettering is sewn onto black fabric.",
+      "media": {
+        "src": "/src/content/playground/items/haus-of-lenny-label/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "guts-promo-ad",
+      "title": "Guts Promo Ad",
+      "alt": "A red sports advert frames a footballer inside a circular graphic.",
+      "media": {
+        "src": "/src/content/playground/items/guts-promo-ad/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "guts-casino-landing",
+      "title": "Guts Casino Landing",
+      "alt": "A casino homepage pairs an illustrated character with game promotions.",
+      "media": {
+        "src": "/src/content/playground/items/guts-casino-landing/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "gig-affiliates-brands",
+      "title": "GiG Affiliates Brands",
+      "alt": "A vertical series of colourful panels presents several gaming brands.",
+      "media": {
+        "src": "/src/content/playground/items/gig-affiliates-brands/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "gig-superlenny-banner",
+      "title": "SuperLenny Banner",
+      "alt": "A black leather banner carries a gold slogan and wordmark.",
+      "media": {
+        "src": "/src/content/playground/items/gig-superlenny-banner/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "gig-high-roller-casino-presentation-01",
+      "title": "GiG High Roller Casino Presentation 01",
+      "alt": "A slide shows a casino running on a desktop, phone and tablet.",
+      "media": {
+        "src": "/src/content/playground/items/gig-high-roller-casino-presentation-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "gig-high-roller-casino-splash",
+      "title": "GiG High Roller Casino Splash",
+      "alt": "Three cartoon characters stand beneath a yellow casino logo.",
+      "media": {
+        "src": "/src/content/playground/items/gig-high-roller-casino-splash/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "gig-high-roller-casino",
+      "title": "GiG High Roller Casino",
+      "alt": "A crowd of illustrated characters surrounds a yellow wordmark.",
+      "media": {
+        "src": "/src/content/playground/items/gig-high-roller-casino/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "gig-superlenny-hef-banner",
+      "title": "SuperLenny \"Hef\" Banner",
+      "alt": "A narrow red tribute banner carries handwritten yellow lettering.",
+      "media": {
+        "src": "/src/content/playground/items/gig-superlenny-hef-banner/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "ftcs-web-02",
+      "title": "FTCS Web 02",
+      "alt": "A square lettermark sits over a blue forest photograph.",
+      "media": {
+        "src": "/src/content/playground/items/ftcs-web-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "ftcs-web-01",
+      "title": "FTCS Web 01",
+      "alt": "A technology page pairs a drone photograph with a translucent red rectangle.",
+      "media": {
+        "src": "/src/content/playground/items/ftcs-web-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "intergiro-branding",
+      "title": "Intergiro Branding",
+      "alt": "Two angled phones sit between black and blue payment cards.",
+      "media": {
+        "src": "/src/content/playground/items/intergiro-branding/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "armstrong-brand-concept-02",
+      "title": "Armstrong Brand Concept 02",
+      "alt": "A seated figure in a spacesuit separates text from a large stacked heading.",
+      "project": "armstrong-operations",
+      "media": {
+        "src": "/src/content/playground/items/armstrong-brand-concept-02/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "armstrong-brand-concept-01",
+      "title": "Armstrong Brand Concept 01",
+      "alt": "A space-themed website combines lunar phases, an astronaut and oversized lettering.",
+      "project": "armstrong-operations",
+      "media": {
+        "src": "/src/content/playground/items/armstrong-brand-concept-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "the-entrepreneur-03",
+      "title": "The Entrepreneur 03",
+      "alt": "Business education posters line an underground railway platform.",
+      "project": "the-entrepreneur",
+      "media": {
+        "src": "/src/content/playground/items/the-entrepreneur-03/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "the-entrepreneur-icons",
+      "title": "The Entrepreneur Icons",
+      "alt": "A white angular arrow surrounds a purple dot on a dark background.",
+      "project": "the-entrepreneur",
+      "media": {
+        "src": "/src/content/playground/items/the-entrepreneur-icons/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "the-entrepreneur-01",
+      "title": "The Entrepreneur 01",
+      "alt": "A collage of business education pages shows video interviews and articles.",
+      "project": "the-entrepreneur",
+      "media": {
+        "src": "/src/content/playground/items/the-entrepreneur-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "calculator-01",
+      "title": "Calculator 01",
+      "alt": "A dark calculator keypad has a stepped white outline.",
+      "media": {
+        "src": "/src/content/playground/items/calculator-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "orbital-concept-01",
+      "title": "Orbital Concept 01",
+      "alt": "A dark casino dashboard shows a promotional carousel and game tiles.",
+      "project": "orbital",
+      "media": {
+        "src": "/src/content/playground/items/orbital-concept-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 5,
+      "keep": true
+    },
+    {
+      "id": "wader-ps",
+      "title": "Wader Ps",
+      "alt": "An image editor shows a green robotic portrait and its layer stack.",
+      "media": {
+        "src": "/src/content/playground/items/wader-ps/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "armstrong-deposit-bars",
+      "title": "Armstrong Deposit Bars",
+      "alt": "Three panels compare deposit controls across different casino brands.",
+      "project": "armstrong-operations",
+      "media": {
+        "src": "/src/content/playground/items/armstrong-deposit-bars/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "cc0-chains",
+      "title": "CC0 Chains",
+      "alt": "Desktop and mobile layouts present blockchain options surrounded by floating logos.",
+      "media": {
+        "src": "/src/content/playground/items/cc0-chains/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "featured-icons",
+      "title": "Featured Icons",
+      "alt": "Glowing badge icons appear beside two achievement notifications.",
+      "media": {
+        "src": "/src/content/playground/items/featured-icons/media/src.webp"
+      },
+      "featured": true,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "doodle-01",
+      "title": "Doodle 01",
+      "alt": "A cream illustration packs small line drawings inside a rounded face.",
+      "media": {
+        "src": "/src/content/playground/items/doodle-01/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "presentation",
+      "title": "Presentation",
+      "alt": "A design canvas contains rows of monochrome presentation templates.",
+      "media": {
+        "src": "/src/content/playground/items/presentation/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "kew-labs-wallpaper",
+      "title": "Kew Labs wallpaper",
+      "alt": "A white angular logo sits over pink and green light trails.",
+      "project": "kew-labs",
+      "media": {
+        "src": "/src/content/playground/items/kew-labs-wallpaper/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
+      "keep": true
+    },
+    {
+      "id": "skilling-screener",
+      "title": "Skilling Screener",
+      "alt": "A stock screener shows a watchlist, market filters and miniature charts.",
+      "project": "skilling",
+      "media": {
+        "src": "/src/content/playground/items/skilling-screener/media/src.webp"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 99,
       "keep": true
     }
   ]
