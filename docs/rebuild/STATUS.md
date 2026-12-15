@@ -22,7 +22,6 @@ Before the cutover plan, not urgent: a zone export from Cloudflare into `MIGRATE
 
 | Task | Owner | State |
 |---|---|---|
-| Redirects, card clean-up, CV removal | Astra · medium | running |
 | Work history, logos, stack icons, skills list, copy fixes | Astra · medium | running |
 | Playground: 160 public items and the page | Astra · medium | running. Images are reviewed before anything is pushed |
 | Home: ASCII hero, portrait, photo strip, "What I'm known for" | Astra · high | running |
@@ -77,6 +76,7 @@ Merging to `main`, cutover, DNS, edits to the live Framer site, cancelling Frame
 - Parity report done (`PARITY.md`): **ready for the preview gate.** 60 capture sets reviewed, no high or medium defects left, five low ones listed with evidence. Type, layout, wrap (no overflow down to 320 px) and dark-theme audits done. Terra's third pass also stopped short, so I finished it myself (D17); say if you want an independent pass. Four more page-top offset fixes of mine went in with it.
 - Preview Worker created and checked on Cloudflare (2026-12-09): 107 redirect checks pass, 0 fail; budgets, axe and browser pass clean. Gate A accepted 2026-12-15.
 - Content shapes merged (PR #8, Sol, finished by the orchestrator): union-free labs, playground and side projects, plus `icon`, `logo` and `skills`. The ten real side-project rows are in. 36 tests, budgets, end-to-end and the Keystatic round trip pass.
+- URLs and cards merged (PR #19, Astra): every card URL redirects for good, the two Orbital drafts go to `/projects/orbital`, `/projects/tradeify` and `/cv.pdf` are 404s, and Instaslots is gone. Two Skilling cards lose dates that fall after the Skilling role ended. INFO pills are hidden on cards. 37 tests pass.
 
 ## After this
 
