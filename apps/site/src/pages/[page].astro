@@ -17,7 +17,7 @@ const tools = id === "stack" ? (await getCollection("stack")).sort((a,b) => a.da
     <Content components={id === "about" ? { ...blocks, h2: HistoryHeading } : blocks} />
     {id === "stack" && <ul class="tools">{tools.map(({ data }) => <li>
       <span class="tool-name">{data.name}</span>
-      {data.icon && <img src={data.icon.src} alt="" width="120" height="120" loading="lazy" />}
+      {data.icon && <img src={data.icon.src} alt="" width="128" height="128" loading="lazy" />}
       {data.note && <span class="tool-category">{data.note}</span>}
     </li>)}</ul>}
   </article>
