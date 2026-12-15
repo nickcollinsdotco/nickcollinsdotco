@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "id": "fixture-stealth",
+      "name": "Fixture stealth",
+      "mask": "████",
+      "order": 2
+    }
+  ]
+}

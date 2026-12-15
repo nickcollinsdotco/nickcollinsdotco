@@ -4,10 +4,11 @@ import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { test } from "node:test";
+import { brotliCompressSync } from "node:zlib";
 import { load } from "js-yaml";
 import ts from "typescript";
 import { parseItems } from "../src/content/aggregate.mjs";
-import { importOrbital } from "../../../scripts/migrate/import/orbital.mjs";
+import { importProjects, held } from "../../../scripts/migrate/import/projects.mjs";
 import { build, built, content, pathsFrom, site } from "./support.mjs";
 
 test("aggregate rows must have unique top-level string IDs", () => {
@@ -31,40 +32,65 @@ function frozenSlugs(source, constant) {
   }));
 }
 
-test("all content builds under Zod with frozen slugs, canonical pages and zero JavaScript", async () => {
+test("all content builds under Zod with frozen slugs, canonical pages and approved inline scripts", async () => {
   await build();
   const schema = ts.createSourceFile("schema.ts", await readFile(join(content, "schema.ts"), "utf8"), ts.ScriptTarget.Latest);
   const caseStudies = frozenSlugs(schema, "CASE_STUDY_SLUGS");
   const cards = frozenSlugs(schema, "CARD_SLUGS");
   const files = await pathsFrom(join(content, "projects"));
+  const ids = new Set();
   for (const path of files.filter((name) => /\.mdx?$/.test(name))) {
     assert.equal(basename(path), "index.mdx");
     const id = basename(dirname(path));
+    ids.add(id);
     const data = load((await readFile(path, "utf8")).split("---\n")[1]);
     assert.ok((data.kind === "case-study" ? caseStudies : cards).has(id), `Unexpected project ID ${id}`);
   }
+  assert.deepEqual(ids, new Set([...caseStudies, ...cards].filter((slug) => !Object.hasOwn(held, slug))));
   const output = join(site, "dist");
   const dist = (await pathsFrom(output)).map((path) => relative(output, path).replaceAll("\\", "/"));
   const htmlFiles = dist.filter((path) => path.endsWith(".html"));
-  for (const path of ["index.html", "projects.html", "projects/orbital.html", "404.html"]) {
+  for (const path of ["index.html", "projects.html", "projects/orbital.html", "about.html", "stack.html", "contact.html", "404.html"]) {
     assert.ok(htmlFiles.includes(path), `Missing ${path}`);
   }
   assert.ok(dist.every((path) => !/(?:^|\/)(?:keystatic|api)(?:\/|\.|$)|\.(?:mjs|js)$/.test(path)));
+  let themeScript;
   for (const path of htmlFiles) {
     const html = await built(path);
-    assert.doesNotMatch(html, /<script\b|<astro-island\b|(?:href|src)="[^"]*\.(?:m?js)(?:[?"#])/i);
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    assert.equal(scripts.length, path === "404.html" ? 2 : 1, path);
+    const [theme, nearest] = scripts;
+    if (nearest) {
+      assert.match(nearest[1], /id="nearest-match"/);
+      assert.doesNotMatch(nearest[1], /\bsrc=/);
+      assert.ok(brotliCompressSync(nearest[2]).length < 1000, path);
+    }
+    const [, attributes, source] = theme;
+    assert.match(attributes, /id="theme-choice"/);
+    assert.doesNotMatch(attributes, /\bsrc=/);
+    assert.ok(Buffer.byteLength(source) < 2000, path);
+    themeScript ??= source;
+    assert.equal(source, themeScript, path);
+    assert.doesNotMatch(html, /\son\w+=|<astro-island\b|(?:href|src)="[^"]*\.(?:m?js)(?:[?"#])/i);
     assert.match(html, /rel="canonical" href="https:\/\/www\.nickcollins\.co\//);
   }
   const home = await built("index.html");
-  assert.match(home, /<li>████<\/li>/);
-  assert.doesNotMatch(home.match(/<section>\s*<h2>Side projects<\/h2>[\s\S]*?<\/section>/)[0], /s1|stealth|redacted/i);
-  assert.doesNotMatch(home, /\/projects\/orbital/);
-  assert.match(await built("projects.html"), /id="steelhat-studio"/);
-  assert.ok(!htmlFiles.includes("projects/steelhat-studio.html"));
-  assert.match(await built("projects/orbital.html"), /name="robots" content="noindex"/);
+  const side = home.match(/<table aria-label="Side projects">[\s\S]*?<\/table>/)[0];
+  const stealth = JSON.parse(await readFile(join(content, "stealth-projects.json"), "utf8")).items;
+  for (const { name, mask } of stealth) {
+    const row = side.split("<tr").find((part) => part.includes(`>${name}<`));
+    assert.ok(row?.includes(`<p>${mask}</p>`), name);
+    assert.doesNotMatch(row, /<a\b/, name);
+  }
+  const listing = await built("projects.html");
+  for (const card of cards) {
+    assert.equal(listing.includes(`id="${card}"`), !Object.hasOwn(held, card), card);
+  }
+  assert.deepEqual(htmlFiles.filter((file) => file.startsWith("projects/")).sort(),
+    [...caseStudies].map((slug) => `projects/${slug}.html`).sort());
   let total = 0;
   for (const path of dist) total += (await stat(join(output, path))).size;
-  console.log(`Build: ${total} bytes, ${htmlFiles.length} HTML files, 0 JavaScript bytes`);
+  console.log(`Build: ${total} bytes, ${htmlFiles.length} HTML files, ${Buffer.byteLength(themeScript)} inline JavaScript bytes per page`);
 });
 
 test("Orbital import is byte-identical across runs", async () => {
@@ -91,27 +117,26 @@ test("Orbital import is byte-identical across runs", async () => {
     };
     const fields = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, { value }]));
     const index = { assets: [] };
+    const allow = { orbital: {} };
+    const manifest = { assets: [] };
     for (const number of [1, 6, 7]) {
       const url = `https://example.com/image-${number}.png`;
+      allow.orbital[`Image ${number}`] = sha256;
+      manifest.assets.push({ url });
       index.assets.push({ url, sha256, bytes: bytes.length, format: "png" });
       fields[`Image ${number}`] = { value: { url, altText: `Fixture image ${number}` } };
       fields[`Caption ${number}`] = { value: `Fixture caption ${number}.` };
     }
-    const manifest = { assets: [{
-      kind: "video",
-      url: "https://example.com/fixture.mp4",
-      refs: [{ source: "projects", slug: "steelhat-studio", field: "0 Thumbnail VIDEO" }],
-    }] };
     for (const [path, value] of [
       [join(assets, "index.json"), index],
       [join(exportDir, "manifest.json"), manifest],
       [join(exportDir, "collections/projects.json"), { items: [{ slug: "orbital", draft: false, fields }] }],
     ]) await writeFile(path, JSON.stringify(value));
 
-    await importOrbital({ exportDir, siteDir });
+    await importProjects({ exportDir, siteDir, allow });
     const first = await pathsFrom(siteDir);
     const original = await Promise.all(first.map((path) => readFile(path)));
-    await importOrbital({ exportDir, siteDir });
+    await importProjects({ exportDir, siteDir, allow });
     assert.deepEqual(await pathsFrom(siteDir), first);
     assert.deepEqual(await Promise.all(first.map((path) => readFile(path))), original);
     const mdx = (await readFile(join(siteDir, "src/content/projects/orbital/index.mdx"), "utf8"));

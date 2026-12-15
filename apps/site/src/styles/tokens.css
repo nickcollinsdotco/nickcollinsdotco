@@ -1,0 +1,169 @@
+/*
+ * tokens.css: design tokens v1 for nickcollins.co.
+ *
+ * A fidelity port of the Framer site's design language: 105 colour styles and
+ * 22 text styles, reduced to the values the live pages actually use and named
+ * by role. Every value traces to the Framer export, the live site's CSS or
+ * the parity captures; derived values say so. Mapping, contrast and rules:
+ * docs/rebuild/TOKENS.md.
+ *
+ * Two tiers. Palette primitives (--palette-*) hold raw values and exist only
+ * to be referenced here. Components use the semantic tier only.
+ *
+ * Theming. Colours are written once with light-dark(), which follows the
+ * used color-scheme. :root follows the visitor's prefers-color-scheme;
+ * data-theme="light" or "dark" on <html> pins it. Any subtree can also set
+ * color-scheme itself (an always-dark instrument card, say) and every
+ * semantic colour flips with it.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Tier 1: palette ─────────────────────────────────────────────── */
+
+  --palette-black: #000;
+  --palette-white: #fff;
+  --palette-blue: #0011ff;         /* Yeller, light mode */
+  --palette-yellow: #ffee00;       /* Yeller, dark mode; also the smiley mark */
+  --palette-grey-light: #d8d8d8;   /* footer panel, light */
+  --palette-grey-dark: #212121;    /* footer panel, dark */
+  --palette-grey: #525252;         /* stealth status dot */
+  --palette-orange: #ff5500;
+  --palette-teal: #2dd4bf;
+  --palette-cobalt: #2b4bff;
+
+  /* ── Tier 2: colour ──────────────────────────────────────────────── */
+
+  /* Ink and paper. Framer's "White N" ladder was one ink at five opacities. */
+  --color-text: light-dark(var(--palette-black), var(--palette-white));
+  --color-surface: light-dark(var(--palette-white), var(--palette-black));
+
+  /* Surfaces */
+  --color-surface-panel: light-dark(var(--palette-grey-light), var(--palette-grey-dark));
+  --color-surface-translucent: color-mix(in srgb, var(--color-surface) 75%, transparent);
+  --color-fill: color-mix(in srgb, var(--color-text) 10%, transparent);
+
+  /* Text levels */
+  --color-text-secondary: color-mix(in srgb, var(--color-text) 75%, transparent);
+  /* Framer has 50% in both themes. Light is 57% so small text reaches 4.5:1 (D14). */
+  --color-text-muted: light-dark(
+    color-mix(in srgb, var(--palette-black) 57%, transparent),
+    color-mix(in srgb, var(--palette-white) 50%, transparent)
+  );
+  --color-text-faint: color-mix(in srgb, var(--color-text) 25%, transparent);
+
+  /* Lines */
+  --color-border: color-mix(in srgb, var(--color-text) 10%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--color-text) 25%, transparent);
+
+  /* Accent: Yeller flips blue to yellow with the theme */
+  --color-accent: light-dark(var(--palette-blue), var(--palette-yellow));
+  --color-on-accent: var(--color-surface);
+  --color-focus: var(--color-accent);
+
+  /* The smiley mark stays yellow in both themes */
+  --color-mark: var(--palette-yellow);
+
+  /* Status dots (side projects). Fixed across themes, as on the live site. */
+  --color-status-live: var(--palette-yellow);
+  --color-status-beta: var(--palette-cobalt);
+  --color-status-alpha: var(--palette-teal);
+  --color-status-wip: var(--palette-orange);
+  --color-status-stealth: var(--palette-grey);
+
+  /* ── Type ────────────────────────────────────────────────────────── */
+
+  --font-sans: "Open Sauce Sans", "Open Sauce Sans Fallback", Arial, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;          /* <strong> in running text only */
+
+  /*
+   * Sizes. Where Framer stepped between breakpoints, the step becomes one
+   * fluid line from the 390px value to the 1440px value, capped at both ends.
+   */
+  --font-size-display: clamp(7.5rem, 3.3214rem + 17.1429vw, 18.75rem);   /* 120 → 300 */
+  --font-size-title: clamp(2.25rem, 1.4143rem + 3.4286vw, 4.5rem);        /* 36 → 72 */
+  --font-size-heading: clamp(1.625rem, 1.1143rem + 2.0952vw, 3rem);       /* 26 → 48 */
+  --font-size-subheading: clamp(1.5rem, 1.3143rem + 0.7619vw, 2rem);      /* 24 → 32 */
+  --font-size-lead: clamp(1.125rem, 0.9857rem + 0.5714vw, 1.5rem);        /* 18 → 24 */
+  --font-size-item: clamp(1rem, 0.9071rem + 0.381vw, 1.25rem);            /* 16 → 20 */
+  --font-size-body: 1.125rem;                                             /* 18 */
+  --font-size-small: clamp(0.875rem, 0.8286rem + 0.1905vw, 1rem);         /* 14 → 16 */
+  --font-size-caption: 0.875rem;                                          /* 14 */
+
+  /* Mono labels: Geist Mono, uppercase, --tracking-tight */
+  --font-size-label-l: 1.25rem;     /* 20: [VIEW PROJECT] */
+  --font-size-label: 1rem;          /* 16: buttons, badges */
+  --font-size-label-s: 0.875rem;    /* 14: dates, meta */
+  --font-size-label-xs: 0.75rem;    /* 12: fine meta, status pills */
+
+  --leading-solid: 1;               /* display */
+  --leading-tight: 1.1;             /* title */
+  --leading-snug: 1.2;              /* heading, subheading, lead, label-l, label */
+  --leading-normal: 1.3;            /* item, label-s */
+  --leading-relaxed: 1.4;           /* body, small, caption, label-xs */
+
+  --tracking-tight: -0.02em;        /* everything except item and lead */
+  --tracking-normal: 0;             /* item, lead */
+
+  /* ── Space ───────────────────────────────────────────────────────── */
+
+  --space-3xs: 0.125rem;            /* 2 */
+  --space-2xs: 0.25rem;             /* 4 */
+  --space-xs: 0.5rem;               /* 8 */
+  --space-s: 0.75rem;               /* 12 */
+  --space-m: 1rem;                  /* 16 */
+  --space-l: 1.5rem;                /* 24 */
+  --space-xl: 2rem;                 /* 32 */
+  --space-2xl: 2.5rem;              /* 40 */
+  --space-3xl: 5rem;                /* 80 */
+  --space-4xl: 7.5rem;              /* 120 */
+  --space-5xl: 15rem;               /* 240 */
+
+  --space-gutter: clamp(1rem, 0.4429rem + 2.2857vw, 2.5rem);   /* page inline padding, 16 → 40 */
+
+  /* ── Shape ───────────────────────────────────────────────────────── */
+
+  --radius-xs: 4px;
+  --radius-s: 8px;
+  --radius-m: 12px;                 /* cards, buttons */
+  --radius-l: 16px;                 /* case-study images */
+  --radius-xl: 24px;                /* photo strip */
+  --radius-pill: 999px;
+
+  --border-width: 1px;
+  --border-width-focus: 2px;        /* derived: twice the hairline */
+
+  --shadow-popover: 0 1px 2px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.16);
+
+  /* ── Motion ──────────────────────────────────────────────────────── */
+
+  --duration-fast: 150ms;           /* colour and opacity */
+  --duration-base: 200ms;           /* small transforms */
+  --duration-slow: 400ms;           /* state changes; pairs with --ease-spring */
+
+  --ease-standard: ease;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Framer's default spring (duration 0.4s, bounce 0.2) sampled over 400ms */
+  --ease-spring: linear(0, 0.079, 0.249, 0.438, 0.609, 0.748, 0.852, 0.923, 0.969, 0.995, 1.009, 1.014, 1.015, 1.013, 1.01, 1.008, 1.005, 1.003, 1.002, 1.001, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0s;
+    --duration-base: 0s;
+    --duration-slow: 0s;
+  }
+}

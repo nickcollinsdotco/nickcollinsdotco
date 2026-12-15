@@ -76,6 +76,8 @@ export const projectSchema = (image: Image) =>
       /** The one label shown on the card. */
       category: z.string().optional(),
       tags: z.array(z.string().min(1)).default([]),
+      /** What Nick did, as listed on the case study. Empty hides the list. */
+      skills: z.array(z.string().min(1)).default([]),
       /** One or two sentences. Used on cards, in meta descriptions and in RSS. */
       summary: z.string().min(1).max(240),
       thumbnail: z.strictObject({
@@ -184,11 +186,14 @@ export const sideProjectSchema = z.strictObject({
   order: z.number().int().nonnegative(),
 });
 
-/** Separate file and strict keys keep names, descriptions and addresses out of stealth rows. */
+/**
+ * A stealth row may carry its public name, never what the product is. The separate file and
+ * strict keys enforce that: a description, one-liner or address fails the build.
+ */
 export const stealthProjectSchema = z.strictObject({
-  id: z.enum(["s1", "s2", "s3"]),
-  codename: z.enum(["S1", "S2", "S3"]),
-  /** What the row shows instead of text. Generated, never derived from the real name. */
+  id: slug,
+  name: z.string().min(1),
+  /** What the row shows instead of a one-liner. Must say nothing about the product. */
   mask: z.string().min(1).max(40),
   order: z.number().int().nonnegative(),
 });
@@ -258,7 +263,7 @@ export const siteSchema = z.strictObject({
 // Experience: src/content/experience.json, { "items": [...] }. Work and education on /about.
 // ---------------------------------------------------------------------------
 
-export const experienceSchema = z.strictObject({
+export const experienceSchema = (image: Image) => z.strictObject({
   id: slug,
   kind: z.enum(["work", "education"]),
   organisation: z.string().min(1),
@@ -266,6 +271,8 @@ export const experienceSchema = z.strictObject({
   start: period,
   end: z.union([period, z.literal("present")]).optional(),
   summary: z.string().optional(),
+  /** Decorative: the organisation is always written out beside it. */
+  logo: image().optional(),
   order: z.number().int().nonnegative(),
 });
 
@@ -273,11 +280,13 @@ export const experienceSchema = z.strictObject({
 // Stack: src/content/stack.json, { "items": [...] }. Tools on /stack.
 // ---------------------------------------------------------------------------
 
-export const stackItemSchema = z.strictObject({
+export const stackItemSchema = (image: Image) => z.strictObject({
   id: slug,
   name: z.string().min(1),
   note: z.string().optional(),
   url: z.url({ protocol: /^https$/ }).optional(),
+  /** Decorative: the tool name is always written out beside it. */
+  icon: image().optional(),
   order: z.number().int().nonnegative(),
 });
 

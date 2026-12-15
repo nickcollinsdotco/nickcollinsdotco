@@ -1,16 +1,10 @@
 ---
-import { Image } from "astro:assets";
+import StudyImage from "./StudyImage.astro";
 import { blockImage } from "./image";
-
-interface Props {
-  src: string;
-  alt: string;
-  caption?: string;
-}
+interface Props { src: string; alt: string; caption?: string }
 const { src, alt, caption } = Astro.props;
-const image = await blockImage(src);
 ---
 <figure>
-  <Image src={image} alt={alt} width={Math.min(1200, image.width)} format="webp" />
+  <StudyImage src={await blockImage(src)} alt={alt} />
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

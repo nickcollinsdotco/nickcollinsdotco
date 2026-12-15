@@ -14,6 +14,7 @@ npx tsx capture.ts --only about --viewport 390 --theme dark
 npx tsx capture.ts --base http://localhost:4321 --label astro
 npx tsx compare.ts framer astro [--min-score 0.99]
 npx tsx export-public.ts --dry-run                   # orchestrator only, after reviewing images
+npx tsx export-public.ts --label rebuild --fold-only # public fold images only
 ```
 
 `--only` is repeatable. In Git Bash drop the leading slash (`about`, `home`), or MSYS rewrites it into a Windows path.
@@ -38,7 +39,7 @@ On the live site:
 1. By default the colour tokens follow `prefers-color-scheme` (CSS media query).
 2. The `Theme_Switcher` toggle writes `localStorage.currentToggleState` (`light`/`dark`) and overrides the tokens with an inline style on `<body>`. It survives reloads.
 
-The harness sets both: emulated `colorScheme` and that localStorage key. Then it asserts the body background luminance **and** the median luminance down both edges of the full-page PNG (dark < 0.25, light > 0.75). A failure is recorded as an error and no image is kept. A rebuild must honour `prefers-color-scheme` (or that key) to be capturable.
+The harness sets emulated `colorScheme` and both `currentToggleState` (Framer) and `theme` (rebuild) in localStorage. Then it asserts the effective body or root background luminance **and** the median luminance down both edges of the full-page PNG (dark < 0.25, light > 0.75). A failure is recorded as an error and no image is kept.
 
 ## What is done to the page
 

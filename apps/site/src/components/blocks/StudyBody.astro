@@ -1,0 +1,56 @@
+---
+import { parseFragment, serialize, defaultTreeAdapter as tree, type DefaultTreeAdapterTypes as T } from "parse5";
+
+// Work on Astro's rendered slot so nested MDX wrappers and Markdown share one outline.
+interface Props { prioritiseFirstImage?: boolean }
+let prioritiseImage = Astro.props.prioritiseFirstImage;
+const fragment = parseFragment(await Astro.slots.render("default"));
+function outline(parent: T.ParentNode, context: number, decisionLevel?: number) {
+  let level = context;
+  for (const element of parent.childNodes) {
+    if (!tree.isElementNode(element)) continue;
+    if (prioritiseImage && element.tagName === "img") {
+      element.attrs = element.attrs.filter(attr => !["loading", "fetchpriority", "sizes"].includes(attr.name));
+      element.attrs.push({ name: "loading", value: "eager" }, { name: "fetchpriority", value: "high" }, { name: "sizes", value: "100vw" });
+      prioritiseImage = false;
+    }
+    if (/^h[1-6]$/.test(element.tagName)) {
+      const authored = Number(element.tagName.slice(1));
+      level = decisionLevel ? Math.min(6, decisionLevel + 1) : Math.max(2, Math.min(authored, level + 1));
+      element.tagName = element.nodeName = `h${level}`;
+    } else if (element.attrs.some(attr => attr.name === "class" && attr.value === "decision")) {
+      const title = element.childNodes.find(node => tree.isElementNode(node) && node.tagName === "h2");
+      if (title && tree.isElementNode(title)) {
+        const rank = Math.min(6, level + 1);
+        outline(element, level, rank);
+        title.tagName = title.nodeName = `h${rank}`;
+      }
+    } else {
+      level = outline(element, level, decisionLevel);
+    }
+  }
+  return level;
+}
+outline(fragment, 1);
+const nodes = fragment.childNodes.filter(node => !tree.isTextNode(node) || node.value.trim());
+const intro = [];
+while (nodes[0] && tree.isElementNode(nodes[0]) && nodes[0].tagName === "p") intro.push(nodes.shift()!);
+function html(children: T.ChildNode[]) {
+  return serialize({ ...fragment, childNodes: children });
+}
+const sections: { title?: string; children: T.ChildNode[] }[] = [];
+for (const node of nodes) {
+  if (tree.isElementNode(node) && node.tagName === "h2") sections.push({ title: html([node]), children: [] });
+  else {
+    if (!sections.length) sections.push({ children: [] });
+    sections[sections.length - 1].children.push(node);
+  }
+}
+---
+<div class="study-intro">
+  {intro.length > 0 && <div class="study-lead" set:html={html(intro)} />}
+  <slot name="meta" />
+</div>
+{sections.map(({ title, children }) => title
+  ? <section class="study-section study-flow"><Fragment set:html={title} /><Fragment set:html={html(children)} /></section>
+  : <div class="study-flow" set:html={html(children)} />)}

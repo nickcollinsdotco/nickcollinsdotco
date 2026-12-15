@@ -1,12 +1,69 @@
 {
   "items": [
     {
+      "id": "trace",
+      "name": "Trace",
+      "status": "beta",
+      "oneLiner": "Local-first meeting notes, stored as Markdown",
+      "order": 2
+    },
+    {
       "id": "spectral",
       "name": "Spectral",
       "status": "live",
       "url": "https://spctrl.tech",
-      "oneLiner": "An independent side project.",
-      "order": 1
+      "oneLiner": "Product studio and R&D engine",
+      "order": 3
+    },
+    {
+      "id": "botfriendly",
+      "name": "BotFriendly",
+      "status": "live",
+      "url": "https://botfriendly.xyz",
+      "oneLiner": "A directory of APIs, tools and merchants built for machines",
+      "order": 4
+    },
+    {
+      "id": "og-studio",
+      "name": "OG Studio",
+      "status": "alpha",
+      "oneLiner": "Announcement graphics, design-engineered",
+      "order": 5
+    },
+    {
+      "id": "botbase",
+      "name": "BotBase",
+      "status": "wip",
+      "oneLiner": "Marketplace for AI agents",
+      "order": 6
+    },
+    {
+      "id": "film-studio",
+      "name": "Film Studio",
+      "status": "wip",
+      "oneLiner": "Cinematic product films, written in code",
+      "order": 7
+    },
+    {
+      "id": "agent-finance",
+      "name": "Agent Finance",
+      "status": "wip",
+      "oneLiner": "Wallet Management for Agents",
+      "order": 8
+    },
+    {
+      "id": "product-kernel",
+      "name": "Product Kernel",
+      "status": "wip",
+      "oneLiner": "Meta-context framework for vibecoding",
+      "order": 9
+    },
+    {
+      "id": "autonomo-tax-os",
+      "name": "Autónomo Tax OS",
+      "status": "wip",
+      "oneLiner": "Filing-ready taxes for Spanish freelancers",
+      "order": 10
     }
   ]
 }

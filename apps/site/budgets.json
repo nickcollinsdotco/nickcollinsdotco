@@ -1,0 +1,17 @@
+{
+  "origin": "https://www.nickcollins.co",
+  "routes": [
+    { "name": "case-study", "globs": ["/projects/*"], "brotliBytes": 50000, "representative": "/projects/orbital" },
+    { "name": "playground", "globs": ["/playground"], "brotliBytes": 50000, "representative": "/playground" },
+    { "name": "labs", "globs": ["/labs", "/labs/*"], "brotliBytes": null, "representative": "/labs" },
+    { "name": "standard", "globs": ["/**"], "brotliBytes": 30000, "representative": "/" }
+  ],
+  "lighthouse": {
+    "profile": "Moto G4, simulated slow 4G, 4x CPU slowdown",
+    "screenEmulation": { "mobile": true, "width": 360, "height": 640, "deviceScaleFactor": 2, "disabled": false },
+    "throttling": { "rttMs": 150, "throughputKbps": 1638.4, "cpuSlowdownMultiplier": 4 },
+    "runs": 3,
+    "lcpMaxMs": 1500,
+    "clsBelow": 0.05
+  }
+}

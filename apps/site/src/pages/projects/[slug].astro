@@ -1,23 +1,60 @@
 ---
+import { getImage } from "astro:assets";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import Layout from "../../components/Layout.astro";
 import { blocks } from "../../components/blocks";
+import StudyBody from "../../components/blocks/StudyBody.astro";
+import StudyImage from "../../components/blocks/StudyImage.astro";
+import studyStyles from "../../styles/case-study.css?inline";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("projects", ({ data }) =>
-    data.kind === "case-study" && data.visibility !== "delisted");
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  const studies = (await getCollection("projects", ({ data }) =>
+    data.kind === "case-study" && data.visibility !== "delisted")).sort((a, b) => a.data.order - b.data.order);
+  const publicStudies = studies.filter(entry => entry.data.visibility === "public");
+  return studies.map(project => ({
+    params: { slug: project.id },
+    props: { project, related: publicStudies.filter(entry => entry.data.overview?.id === project.id || entry.id === project.data.overview?.id),
+      previous: publicStudies.filter(entry => entry.data.order < project.data.order).at(-1),
+      next: publicStudies.find(entry => entry.data.order > project.data.order) },
+  }));
 }
-interface Props {
-  project: CollectionEntry<"projects">;
-}
-const { project } = Astro.props;
+type Study = CollectionEntry<"projects">;
+interface Props { project: Study; related: Study[]; previous?: Study; next?: Study }
+const { project, related, previous, next } = Astro.props;
 const { data } = project;
+const { thumbnail, timeline } = data;
+const poster = thumbnail.poster && await getImage({ src: thumbnail.poster, width: Math.min(1200, thumbnail.poster.width), format: "webp" });
+const period = (value: string) => value.split("-").reverse().join(" ");
+const meta = [
+  ["Client", data.client], ["My role", data.role], ["Team", data.team],
+  ["Timeline", timeline && [timeline.start, timeline.end].filter((v): v is string => !!v).map(period).join(" to ")],
+  ["Platform", data.platform], ["Category", data.category],
+];
 const { Content } = await render(project);
 ---
 <Layout title={data.seo?.title ?? data.title} description={data.seo?.description ?? data.summary} noindex={data.visibility === "unlisted"}>
-  <article>
-    <h1>{data.title}</h1>
-    <Content components={blocks} />
+  <style is:inline set:html={studyStyles} />
+  <article class="case-study">
+    <header class="study-header">
+      <span class="study-status">{data.status.replace("-", " ")}</span>
+      <div class="study-heading"><h1>{data.title}</h1><p>{data.summary}</p></div>
+      {thumbnail.video && poster
+        ? <video src={thumbnail.video} poster={poster.src} width={poster.attributes.width} height={poster.attributes.height}
+            aria-label={thumbnail.alt || data.title} controls playsinline preload="none"></video>
+        : <StudyImage src={thumbnail.src} alt={thumbnail.alt} priority />}
+    </header>
+    <StudyBody prioritiseFirstImage={!!thumbnail.video}>
+      <Content components={blocks} />
+      <dl class="study-meta" slot="meta">
+        {meta.map(([label, value]) => value && <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </StudyBody>
+    {data.links.length > 0 && <nav aria-label="Project links">{data.links.map(({ href, label }) => <a href={href}>{label}</a>)}</nav>}
+    {related.length > 0 && <nav aria-label="Related case studies">{related.map(entry =>
+      <a href={`/projects/${entry.id}`}><small>{data.overview ? "Overview" : "Deep dive"}</small>{entry.data.title}</a>)}</nav>}
+    <nav aria-label="Case studies">
+      {previous && <a rel="prev" href={`/projects/${previous.id}`}><small>Previous</small>{previous.data.title}</a>}
+      {next && <a rel="next" href={`/projects/${next.id}`}><small>Next</small>{next.data.title}</a>}
+    </nav>
   </article>
 </Layout>

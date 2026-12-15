@@ -8,6 +8,8 @@ export async function probe(map, base, env) {
   const results = [];
   const byPath = new Map(map.rows.map(r => [r.path, r]));
   const liveHost = [new URL(canonicalHost).hostname, new URL(apex).hostname].includes(base.hostname);
+  const gaps = env === "preview" ? await import("../../../apps/site/src/integrations/reviewed-gaps.mjs") : null;
+  const held = gaps?.heldProjectGaps(map) ?? new Map();
   let requested = false;
   async function request(url, method) {
     if (requested) await delay(1000);
@@ -30,7 +32,12 @@ export async function probe(map, base, env) {
       const dest = location === null ? null : new URL(location, url).href;
       const observed = [response.status, dest].filter(Boolean).join(" ");
       const body = method === "GET" && response.status === 200 ? await response.text() : null;
-      if (response.status === expected && dest === (target?.href ?? null)) record("pass", observed);
+      if (body === null) await response.body?.cancel();
+      if (gaps?.playgroundGap.path === row.path && row.disposition === "keep") {
+        const missing = response.status === 404 && dest === null;
+        record(missing ? "expected difference" : "fail", observed + " (expected missing page: " +
+          gaps.playgroundGap.reason + (missing ? ")" : " Remove the exception if the page now exists.)"));
+      } else if (response.status === expected && dest === (target?.href ?? null)) record("pass", observed);
       else {
         const original = row.alias ? byPath.get(row.aliasOf) : row;
         const framerTarget = new URL(original.path + query, base).href;
@@ -72,9 +79,15 @@ export async function probe(map, base, env) {
       }
     }
   }
-  for (const slug of slugs) results.push({ path: "/projects#" + slug,
-    result: env === "framer" ? "skipped" : ids.get(slug) === 1 ? "pass" : "fail",
-    observed: env === "framer" ? "Rebuild only" : (ids.get(slug) ?? 0) + " matching IDs" });
+  for (const slug of slugs) {
+    const path = "/projects#" + slug;
+    const count = ids.get(slug) ?? 0;
+    const reason = held.get(path);
+    if (projects && reason) results.push({ path, result: count ? "fail" : "expected difference",
+      observed: count ? "Remove the exception. The anchor now exists (" + count + " matching IDs)." : reason });
+    else results.push({ path, result: env === "framer" ? "skipped" : count === 1 ? "pass" : "fail",
+      observed: env === "framer" ? "Rebuild only" : count + " matching IDs" });
+  }
 
   const forbidden = new Set(["/404", ...map.rows.filter(r => r.disposition === "redirect").map(r => r.path)]);
   const visited = new Set();

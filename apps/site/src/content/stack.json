@@ -1,3 +1,256 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "figma",
+      "name": "Figma",
+      "note": "Design",
+      "order": 1
+    },
+    {
+      "id": "raycast",
+      "name": "RAYCAST",
+      "note": "Productivity",
+      "order": 2
+    },
+    {
+      "id": "tokens-studio",
+      "name": "Tokens Studio",
+      "note": "Design Tokens",
+      "order": 3
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "note": "Project Management",
+      "order": 4
+    },
+    {
+      "id": "visual-studio",
+      "name": "Visual Studio",
+      "note": "Code",
+      "order": 5
+    },
+    {
+      "id": "storybook",
+      "name": "Storybook",
+      "note": "Design/Dev",
+      "order": 6
+    },
+    {
+      "id": "framer",
+      "name": "Framer",
+      "note": "Websites",
+      "order": 7
+    },
+    {
+      "id": "eagle",
+      "name": "Eagle",
+      "note": "Images",
+      "order": 8
+    },
+    {
+      "id": "cleanshot",
+      "name": "Cleanshot",
+      "note": "Screenshots",
+      "order": 9
+    },
+    {
+      "id": "pixelsnap",
+      "name": "Pixelsnap",
+      "note": "Design",
+      "order": 10
+    },
+    {
+      "id": "fontbase",
+      "name": "Fontbase",
+      "note": "Fonts",
+      "order": 11
+    },
+    {
+      "id": "screen-studio",
+      "name": "Screen Studio",
+      "note": "Recording",
+      "order": 12
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "note": "Notes",
+      "order": 13
+    },
+    {
+      "id": "github",
+      "name": "Github",
+      "note": "Git",
+      "order": 14
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "note": "Productivity",
+      "order": 15
+    },
+    {
+      "id": "creative-cloud",
+      "name": "Creative Cloud",
+      "note": "Design",
+      "order": 16
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "note": "3D",
+      "order": 17
+    },
+    {
+      "id": "spline",
+      "name": "Spline",
+      "note": "3D",
+      "order": 18
+    },
+    {
+      "id": "procreate",
+      "name": "Procreate",
+      "note": "Digital Art",
+      "order": 19
+    },
+    {
+      "id": "aseprite",
+      "name": "Aseprite",
+      "note": "Pixels",
+      "order": 20
+    },
+    {
+      "id": "pixaki",
+      "name": "Pixaki",
+      "note": "Pixels",
+      "order": 21
+    },
+    {
+      "id": "magica-voxel",
+      "name": "Magica Voxel",
+      "note": "Voxels",
+      "order": 22
+    },
+    {
+      "id": "voxedit",
+      "name": "Voxedit",
+      "note": "Voxels",
+      "order": 23
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft",
+      "note": "Voxels",
+      "order": 24
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "note": "Storage",
+      "order": 25
+    },
+    {
+      "id": "loom",
+      "name": "Loom",
+      "note": "Recording",
+      "order": 26
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "note": "Chat",
+      "order": 27
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "note": "Chat",
+      "order": 28
+    },
+    {
+      "id": "webflow",
+      "name": "Webflow",
+      "note": "Web",
+      "order": 29
+    },
+    {
+      "id": "midjourney",
+      "name": "Midjourney",
+      "note": "AI",
+      "order": 30
+    },
+    {
+      "id": "arc",
+      "name": "Arc",
+      "note": "Browser",
+      "order": 31
+    },
+    {
+      "id": "cron",
+      "name": "Cron",
+      "note": "Calendar",
+      "order": 32
+    },
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "note": "AI",
+      "order": 33
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "note": "Music",
+      "order": 34
+    },
+    {
+      "id": "endel",
+      "name": "Endel",
+      "note": "Music",
+      "order": 35
+    },
+    {
+      "id": "soundcloud",
+      "name": "Soundcloud",
+      "note": "Music",
+      "order": 36
+    },
+    {
+      "id": "metamask",
+      "name": "Metamask",
+      "note": "Crypto",
+      "order": 37
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "note": "Crypto",
+      "order": 38
+    },
+    {
+      "id": "rainbow",
+      "name": "Rainbow",
+      "note": "Crypto",
+      "order": 39
+    },
+    {
+      "id": "1password",
+      "name": "1Password",
+      "note": "Security",
+      "order": 40
+    },
+    {
+      "id": "nord",
+      "name": "Nord",
+      "note": "VPN",
+      "order": 41
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "note": "Fun",
+      "order": 42
+    }
+  ]
 }

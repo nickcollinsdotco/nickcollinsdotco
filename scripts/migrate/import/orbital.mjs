@@ -47,6 +47,7 @@ function frontmatter(fields, thumbnail) {
     platform: text(fields, "2 Platform"),
     category: tags[0],
     tags,
+    skills: [],
     summary: text(fields, "1 Short Description"),
     thumbnail: { src: thumbnail.src, alt: thumbnail.alt },
     links: [],

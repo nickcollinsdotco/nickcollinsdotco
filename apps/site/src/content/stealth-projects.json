@@ -1,10 +1,10 @@
 {
   "items": [
     {
-      "id": "s1",
-      "codename": "S1",
-      "mask": "████",
-      "order": 2
+      "id": "task-arena",
+      "name": "Task Arena",
+      "mask": "Under wraps",
+      "order": 1
     }
   ]
 }

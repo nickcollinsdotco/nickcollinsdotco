@@ -1,0 +1,8 @@
+---
+import History from "./History.astro";
+interface Props { id?: string }
+const { id } = Astro.props;
+---
+<h2 id={id}><slot /></h2>
+{id === "work-experience" && <History kind="work" />}
+{id === "education" && <History kind="education" />}

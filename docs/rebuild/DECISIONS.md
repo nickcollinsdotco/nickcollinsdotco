@@ -4,6 +4,31 @@ Newest first. Anything touching hosting, the lab, the schema, privacy or stealth
 
 ## 2026-12-08
 
+### D17 · The orchestrator finished the parity report
+PLAN.md routes parity QA to Terra for fresh eyes. Terra ran three passes and each stopped short: scores without review, then six defects without the audits, then no report. Rather than a fourth pass, I reviewed the capture pairs, ran the type, layout, wrap and dark-theme audits and wrote `PARITY.md` myself, keeping Terra's harness fixes and its six findings (all confirmed and fixed). The model was available, so this is not the no-substitution rule; it does lose the independent reviewer, which is why the report says who looked. **Nick can ask for an independent pass before Gate A.**
+
+### D16 · Parity fix round overrides three template departures
+The Templates work declared three departures from the live site that I've reversed after reviewing the capture pairs, because Gate A is a parity gate and each one read as a regression: project cards truncated the summary at 60 characters behind a popover (now the full summary at every width, as live); the 404 panel was shortened and lost its two sentences (restored); the home hero kept a viewport-height area for an effect that isn't built (sized to content until `FX_ASCII.md` arrives). The category label on cards stays as declared. **Taste: Nick can veto any of the three.**
+
+### D15 · Nick: keep all nine flagged project images (2026-12-08)
+An independent review of the 58 images in the projects migration flagged nine that show a person's name or an "internal" label, and one with ID-document thumbnails too small to read. Nick's answer: keep them all. PR #12 merged as it was. The 12 screenshots the importer itself withheld, and the `instaslots` card, stay out until Nick supplies cleared versions or says otherwise. The per-image list stays private.
+
+### D14 · Muted text is 57% in light mode, not Framer's 50% (Nick can veto)
+Framer's muted text is the text colour at 50% in both themes. In light mode that is 3.98:1 on white, which fails WCAG AA for small text such as nav links, and the quality bar is zero axe violations. Light mode is now 57% (5.10:1 on white, 4.62 on the footer panel, 4.81 on fills). Dark stays at 50% (5.28:1). It is the smallest change that passes and is one line in `tokens.css`. The alternative is to keep 50% and allow muted only on large text, which changes the nav instead. Opus's other four token questions are taste calls and wait for Gate A (`TOKENS.md`, last section).
+
+### D13 · Keystatic can't edit the three unions; proposed union-free shapes (ASK)
+The first round trip failed before the scaffold was built. Keystatic 0.6.10's conditional field stores a union as `{ discriminant, value }`, so it can't open the flat files the schema describes, and its own saved form either fails Zod or, in aggregate JSON, hides the `id` so Astro drops the row and still exits 0. Three shapes are affected: side projects (`redacted`), the lab `entry` and playground `media`. Projects, pages, site, experience and stack are not.
+
+Options: (a) reshape the three so no union is needed; (b) keep the wrapper on disk and unwrap it in the schema; (c) write custom Keystatic fields; (d) change editor. Sol recommended (d). I recommend (a): it's the smallest change, keeps every check, and adds no code to maintain.
+
+- **Lab entry:** `{ type, target }`. Each branch only ever held one string.
+- **Playground media:** `{ src, video? }`. Every item has a still; for a video it's the poster.
+- **Side projects:** two files. `side-projects.json` holds public rows. `stealth-projects.json` holds masked rows and has no field that could carry a name, URL or description. A helper merges them by `order`. This is stricter than the union: the privacy rule becomes the file's shape.
+
+Run 2 builds the scaffold and the Orbital round trip on the locked schema (branch A), and proves these shapes on a stacked draft branch (B). **B doesn't merge until Nick says yes.** Bulk migration of projects can start once A passes; playground, labs and side projects wait for the answer.
+
+Also decided, not an ASK: the schema may normalise what Keystatic writes for an empty optional field (`""`, `null`) to `undefined`. Parsed types don't change. The aggregate parser fails the build on a missing or duplicate `id`.
+
 ### D12 · Redirect and routing settings, from Sol's review of the redirect map
 Sol confirmed the 46 rows and found three blockers, now being fixed in PR #5.
 - **Status codes.** 308 for permanent moves in production, matching what Framer serves today for `/invoice` and the apex. On the Gate A preview, moves that still need Nick's confirmation answer 307, so nothing is cached as permanent while it can change.

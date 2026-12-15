@@ -5,6 +5,8 @@ const content = "src/content";
 const projectDirectory = `${content}/projects`;
 const labDirectory = `${content}/labs`;
 const playgroundDirectory = `${content}/playground`;
+const experienceDirectory = `${content}/experience`;
+const stackDirectory = `${content}/stack`;
 
 const required = (label: string, max?: number) => fields.text({
   label,
@@ -55,7 +57,7 @@ const link = () => fields.object({
   }),
 });
 const links = () => fields.array(link(), { label: "Links", itemLabel: (value) => value.fields.label.value });
-const tags = () => fields.array(required("Tag"), { label: "Tags", itemLabel: (value) => value.value });
+const words = (label: string, item: string) => fields.array(required(item), { label, itemLabel: (value) => value.value });
 const visibility = () => select("Visibility", ["public", "unlisted", "delisted"], "unlisted");
 const seo = () => fields.object({ title: text("SEO title", 70), description: text("SEO description", 170) }, { label: "SEO" });
 const image = (label: string, directory: string, isRequired = true) => fields.image({
@@ -147,7 +149,8 @@ export default config({
         team: text("Team (roles only)"),
         platform: text("Platform"),
         category: text("Category"),
-        tags: tags(),
+        tags: words("Tags", "Tag"),
+        skills: words("Skills", "Skill"),
         summary: required("Summary", 240),
         thumbnail: fields.object({
           src: image("Image", projectDirectory),
@@ -186,7 +189,7 @@ export default config({
           type: select("Type", ["island", "iframe", "url"], "url"),
           target: required("Target"),
         }, { label: "Entry" }),
-        tags: tags(),
+        tags: words("Tags", "Tag"),
         date: fields.date({ label: "Date", validation: { isRequired: true } }),
         summary: required("Summary", 240),
         poster: fields.object({ src: image("Image", labDirectory), alt: alt() }, { label: "Poster" }),
@@ -223,8 +226,9 @@ export default config({
           start: period("Start", false, true),
           end: period("End", true),
           summary: text("Summary"),
+          logo: image("Logo", experienceDirectory, false),
           order: number("Order"),
-        }), { label: "Items", itemLabel: (value) => value.fields.title.value }),
+        }), { label: "Items", slugField: "id", itemLabel: (value) => value.fields.title.value }),
       },
     }),
     stack: singleton({
@@ -237,8 +241,9 @@ export default config({
           name: required("Name"),
           note: text("Note"),
           url: https("URL"),
+          icon: image("Icon", stackDirectory, false),
           order: number("Order"),
-        }), { label: "Items", itemLabel: (value) => value.fields.name.value }),
+        }), { label: "Items", slugField: "id", itemLabel: (value) => value.fields.name.value }),
       },
     }),
     sideProjects: singleton({
@@ -262,11 +267,11 @@ export default config({
       format: "json",
       schema: {
         items: fields.array(fields.object({
-          id: select("ID", ["s1", "s2", "s3"], "s1"),
-          codename: select("Codename", ["S1", "S2", "S3"], "S1"),
+          id: id(),
+          name: required("Name"),
           mask: required("Mask", 40),
           order: number("Order"),
-        }), { label: "Items", itemLabel: (value) => value.fields.codename.value }),
+        }), { label: "Items", itemLabel: (value) => value.fields.name.value }),
       },
     }),
     playground: singleton({
