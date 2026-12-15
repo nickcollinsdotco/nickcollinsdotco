@@ -1,0 +1,151 @@
+main .home { padding-block-start: 0; }
+
+.stage {
+  --inset: var(--space-gutter);
+  color-scheme: dark;
+  color: var(--color-text);
+  background: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100svh - var(--space-3xl) - var(--space-gutter));
+}
+
+.stage .bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface) url(/fx/bg-2560.webp) 10% 65% / cover;
+}
+
+.stage .bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-surface) 40%, transparent);
+}
+
+@media (max-width: 700px) {
+  .stage .bg {
+    background-image: url(/fx/bg-portrait.webp);
+    background-position: 10% 50%;
+  }
+}
+
+/* Shade the full height of each text block, even when the copy wraps.
+   Leave the rule rows between them clear for the lens. */
+.stage > :not(.bg) {
+  position: relative;
+  padding-inline: var(--inset);
+  background: var(--color-surface-translucent);
+}
+
+.intro {
+  display: grid;
+  align-items: start;
+  gap: var(--space-s);
+  padding-block: var(--space-2xl) var(--space-m);
+}
+
+.intro::after, .stage small::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--space-3xl);
+  background: linear-gradient(var(--color-surface-translucent), transparent);
+}
+
+.intro img {
+  width: calc(var(--space-3xl) - var(--space-xs));
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-label-xs);
+  text-align: center;
+}
+
+.intro p span { display: block; }
+.intro h1, .intro p { margin: 0; }
+.intro h1 { font-size: var(--font-size-title); }
+.intro p {
+  font-size: var(--font-size-lead);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+  text-wrap: balance;
+}
+
+.stage small {
+  margin-block-start: var(--space-4xl);
+  padding-block-end: var(--space-l);
+  font: var(--font-size-label-xs) / var(--leading-relaxed) var(--font-mono);
+  text-wrap: balance;
+}
+
+.stage small::before { inset: auto 0 100%; transform: rotate(180deg); }
+.stage small::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: calc(-1 * var(--space-m)) var(--inset) auto;
+  border-top: var(--border-width) solid var(--color-border-strong);
+}
+
+.expertise ul {
+  display: grid;
+  gap: var(--space-l);
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+.expertise li { margin: 0; }
+
+.photos {
+  display: flex;
+  gap: var(--space-l);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.photos img {
+  flex: none;
+  width: min(76vw, calc(var(--space-5xl) * 1.875));
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  scroll-snap-align: start;
+}
+
+/* Keep the raised bicycle in frame. */
+.photos img:last-child { object-position: center top; }
+
+@media (min-width: 48rem) {
+  .intro img { width: calc(var(--space-3xl) + var(--space-2xl) / 2); }
+  .intro { gap: var(--space-l); }
+  .intro p { font-size: var(--font-size-subheading); }
+  .stage small { font-size: var(--font-size-label-s); }
+  .expertise ul { gap: var(--space-2xl); }
+}
+
+@media (min-width: 64.0625rem) {
+  .stage { --inset: var(--space-3xl); }
+  .intro { grid-template-columns: 2fr 3fr; }
+  .intro img { grid-column: 1 / -1; }
+  .intro h1 { font-size: var(--font-size-heading); }
+  .intro p { text-align: end; }
+  .stage small { text-align: end; }
+}
+
+@media (max-width: 64rem) {
+  .home .expertise { display: block; }
+  .expertise ul { margin-block-start: var(--space-2xl); }
+}
+
+@media (max-width: 22rem) {
+  .intro h1 { font-size: var(--font-size-subheading); }
+}

@@ -1,15 +1,40 @@
 ---
 import { getEntry } from "astro:content";
+import { Image } from "astro:assets";
 import Layout from "../components/Layout.astro";
 import ProjectList from "../components/ProjectList.astro";
 import History from "../components/History.astro";
 import { listedProjects, sideProjects, siteSettings } from "../content/site-data";
+import portrait from "../assets/home/portrait.webp";
+import bike from "../assets/home/bike.webp";
+import cats from "../assets/home/cats.webp";
+import hike from "../assets/home/hike.webp";
+import backgammon from "../assets/home/backgammon.webp";
+import "../styles/home.css";
+
+const photos = [
+  { src: hike, alt: "Nick in a red jacket with walking poles across his shoulders below snowy peaks" },
+  { src: cats, alt: "Two cats perched on kitchen bins beneath a hanging wine rack" },
+  { src: backgammon, alt: "Nick playing backgammon on a sunny terrace" },
+  { src: bike, alt: "Nick lifting a road bike above his head in the mountains" },
+];
 const [site, projects, side, about] = await Promise.all([siteSettings(), listedProjects(), sideProjects(), getEntry("pages", "about")]);
 ---
 <Layout title={site.headline}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/fx/bg-portrait.webp" media="(max-width: 700px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/fx/bg-2560.webp" media="(width > 700px)" fetchpriority="high" />
+  </Fragment>
   <div class="home">
-    <!-- Future hero canvas effect slot. -->
-    <section class="hero"><h1>Hi, I'm {site.name.split(" ")[0]} 👋</h1><p>{site.headline}<br />{site.subline}</p><small>{site.availability}</small></section>
+    <section class="stage">
+      <div class="bg" aria-hidden="true"></div>
+      <div class="intro">
+        <Image src={portrait} width={100} densities={[1, 2]} loading="eager" alt={site.name} />
+        <h1>Hi, I'm {site.name.split(" ")[0]} 👋</h1>
+        <p>{site.headline} <span>{site.subline}</span></p>
+      </div>
+      <small>{site.availability.replace(" @ ", " @\u00a0").replace(" ·", "\u00a0·")}</small>
+    </section>
     <section><h2>Side Projects</h2><table aria-label="Side projects"><tbody>
       {side.map(row => <tr>
         <td><span class="pill" data-status={row.status}>{row.status}</span></td>
@@ -19,5 +44,24 @@ const [site, projects, side, about] = await Promise.all([siteSettings(), listedP
     <section><h2>Recent Projects</h2><ProjectList projects={projects.filter(({data}) => data.featured)} featured /><a class="more-projects" href="/projects">More Projects <span aria-hidden="true">↗</span></a></section>
     {about && <section class="split-section teaser"><h2>About</h2><div><p>{about.data.summary}</p><a href="/about">About me ↗</a></div></section>}
     <section class="split-section"><h2>Work Experience</h2><History kind="work" /></section>
+    <section class="split-section expertise">
+      <h2>What I'm known for</h2>
+      <ul>
+        <li>Product Design</li>
+        <li>Product Strategy</li>
+        <li>Design Tokens</li>
+        <li>Design Systems</li>
+        <li>User Interfaces (UI)</li>
+        <li>User Experience (UX)</li>
+        <li>User Research</li>
+        <li>High Fidelity Prototyping</li>
+      </ul>
+    </section>
+    <section class="photos" aria-label="Life outside work" tabindex="0">
+      {photos.map(({ src, alt }) =>
+        <Image src={src} alt={alt} widths={[320, 480, 720, 960]} sizes="min(76vw, 450px)" />
+      )}
+    </section>
   </div>
+  <script is:inline defer src="/fx/bg-fx.js"></script>
 </Layout>
