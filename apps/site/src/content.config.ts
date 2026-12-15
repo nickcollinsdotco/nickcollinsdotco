@@ -10,6 +10,7 @@ import {
   sideProjectSchema,
   siteSchema,
   stackItemSchema,
+  stealthProjectSchema,
 } from "./content/schema";
 
 function entries(collection: string) {
@@ -29,8 +30,9 @@ export const collections = {
     schema: ({ image }) => playgroundItemSchema(image),
   }),
   sideProjects: defineCollection({ loader: checkedFile("./src/content/side-projects.json"), schema: sideProjectSchema }),
-  experience: defineCollection({ loader: checkedFile("./src/content/experience.json"), schema: experienceSchema }),
-  stack: defineCollection({ loader: checkedFile("./src/content/stack.json"), schema: stackItemSchema }),
+  stealthProjects: defineCollection({ loader: checkedFile("./src/content/stealth-projects.json"), schema: stealthProjectSchema }),
+  experience: defineCollection({ loader: checkedFile("./src/content/experience.json"), schema: ({ image }) => experienceSchema(image) }),
+  stack: defineCollection({ loader: checkedFile("./src/content/stack.json"), schema: ({ image }) => stackItemSchema(image) }),
   site: defineCollection({
     loader: checkedFile("./src/content/site.json", (source: string) => ({ site: JSON.parse(source) })),
     schema: siteSchema,

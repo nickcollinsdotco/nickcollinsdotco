@@ -1,3 +1,29 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "fixture-image",
+      "title": "Fixture image",
+      "alt": "",
+      "media": {
+        "src": "/src/content/playground/items/fixture-image/media/src.png"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 1,
+      "keep": true
+    },
+    {
+      "id": "fixture-video",
+      "title": "Fixture video",
+      "alt": "",
+      "media": {
+        "src": "/src/content/playground/items/fixture-video/media/src.png",
+        "video": "https://framerusercontent.com/assets/ZGaahBBbFzJ0UYYyAHSgT2gAVXo.mp4"
+      },
+      "featured": false,
+      "visibility": "public",
+      "order": 2,
+      "keep": true
+    }
+  ]
 }

@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "id": "task-arena",
+      "name": "Task Arena",
+      "mask": "Under wraps",
+      "order": 1
+    }
+  ]
+}

@@ -75,8 +75,13 @@ test("all content builds under Zod with frozen slugs, canonical pages and approv
     assert.match(html, /rel="canonical" href="https:\/\/www\.nickcollins\.co\//);
   }
   const home = await built("index.html");
-  assert.match(home, /<td colspan="2">████<\/td>/);
-  assert.doesNotMatch(home.match(/<table aria-label="Side projects">[\s\S]*?<\/table>/)[0], /s1|stealth|redacted/i);
+  const side = home.match(/<table aria-label="Side projects">[\s\S]*?<\/table>/)[0];
+  const stealth = JSON.parse(await readFile(join(content, "stealth-projects.json"), "utf8")).items;
+  for (const { name, mask } of stealth) {
+    const row = side.split("<tr").find((part) => part.includes(`>${name}<`));
+    assert.ok(row?.includes(`<p>${mask}</p>`), name);
+    assert.doesNotMatch(row, /<a\b/, name);
+  }
   const listing = await built("projects.html");
   for (const card of cards) {
     assert.equal(listing.includes(`id="${card}"`), !Object.hasOwn(held, card), card);

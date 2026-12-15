@@ -51,7 +51,7 @@ function frontmatter(row, slug, order, thumbnail) {
     featured: value(row, "Featured") === true, visibility: "public", order,
     timeline: timeline(field("2 Timeline (Date)")),
     client: ["skilling-rebrand", "skilling-design-system"].includes(slug) ? undefined : field("2 Client"),
-    role: field("2 My Role"), platform: field("2 Platform"), category: tags[0], tags,
+    role: field("2 My Role"), platform: field("2 Platform"), category: tags[0], tags, skills: [],
     summary: summary(field("1 Short Description")), thumbnail,
     links: ["2 Button 1", "2 Button 2"].map(field).filter((url) => url?.startsWith("https://"))
       .map((href) => ({ label: href, href })),

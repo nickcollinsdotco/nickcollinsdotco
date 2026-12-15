@@ -97,6 +97,7 @@ body { overflow-wrap: anywhere; }
 [data-status=wip] { --dot: var(--color-status-wip); }
 [data-status=alpha] { --dot: var(--color-status-alpha); }
 [data-status=beta] { --dot: var(--color-status-beta); }
+[data-status=stealth] { --dot: var(--color-status-stealth); }
 /* Framer draws every project-card dot in the accent, whatever the status. */
 .project .pill { --dot: var(--color-accent); }
 .listing h1, .body-page h1 { max-inline-size: calc(var(--space-5xl) * 4); }
